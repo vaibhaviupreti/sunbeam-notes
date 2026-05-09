@@ -1,0 +1,25 @@
+package com.sunbeam.entity;
+
+public class Patient {
+	int id;
+    String name;
+    String gender;
+    int age;
+    String disease;
+    double bill;
+
+    Patient prev;
+    Patient next;
+
+    Patient(int id, String name, String gender, int age, String disease) {
+        this.id = id;
+        this.name = name;
+        this.gender = gender;
+        this.age = age;
+        this.disease = disease;
+        this.bill = 0;
+        this.prev = null;
+        this.next = null;
+    }
+
+}

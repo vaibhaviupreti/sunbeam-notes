@@ -1,0 +1,148 @@
+package com.sunbeam.tester;
+
+import java.util.Scanner;
+import com.sunbeam.entity.Process;
+import com.sunbeam.entity.DoublyCircularLinkedList;
+import com.sunbeam.entity.Queue;
+
+public class ShortestJobFirst {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        DoublyCircularLinkedList processList = new DoublyCircularLinkedList();
+        Queue executionQueue = new Queue();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Non-Preemptive SJF Scheduling =====");
+            System.out.println("1. Add Process (End)");
+            System.out.println("2. Add Process (Sorted by Arrival)");
+            System.out.println("3. Delete Process by PID");
+            System.out.println("4. Display All Processes");
+            System.out.println("5. Schedule Processes (Non-preemptive SJF)");
+            System.out.println("6. Print Execution Order");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch(choice) {
+                case 1: {
+                    Process p = acceptProcess(sc);
+                    processList.addLast(p);
+                    System.out.println("Process added at end.");
+                    break;
+                }
+                case 2: {
+                    Process p = acceptProcess(sc);
+                    processList.addSorted(p);
+                    System.out.println("Process added in sorted order.");
+                    break;
+                }
+                case 3: {
+                    System.out.print("Enter PID to delete: ");
+                    int pid = sc.nextInt();
+                    boolean deleted = processList.deleteByPid(pid);
+                    System.out.println(deleted ? "Process deleted." : "Process not found.");
+                    break;
+                }
+                case 4:
+                    System.out.println("All Processes:");
+                    processList.display();
+                    break;
+                case 5:
+                    scheduleSJF(processList, executionQueue);
+                    break;
+                case 6:
+                    System.out.println("Execution Order:");
+                    executionQueue.display();
+                    break;
+                case 0:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 0);
+
+        sc.close();
+    }
+
+    private static Process acceptProcess(Scanner sc) {
+        System.out.print("Enter PID: ");
+        int pid = sc.nextInt();
+
+        System.out.print("Enter Name: ");
+        String name = sc.next();
+
+        System.out.print("Enter Arrival Time: ");
+        int arrival = sc.nextInt();
+
+        System.out.print("Enter CPU Burst Time: ");
+        int burst = sc.nextInt();
+
+        return new Process(pid, name, arrival, burst);
+    }
+
+    private static void scheduleSJF(DoublyCircularLinkedList list, Queue execQueue) {
+        if (list.getHead() == null) {
+            System.out.println("No processes to schedule.");
+            return;
+        }
+
+        DoublyCircularLinkedList.Node headNode = list.getHead();
+        DoublyCircularLinkedList.Node currNode = headNode;
+        int currentTime = 0;
+        int totalProcesses = 0;
+
+        // Count total processes
+        do {
+            totalProcesses++;
+            currNode = currNode.next;
+        } while (currNode != headNode);
+
+        boolean[] executed = new boolean[totalProcesses];
+        Process[] processArray = new Process[totalProcesses];
+
+        // Copy processes into array for easier SJF scheduling
+        currNode = headNode;
+        int index = 0;
+        do {
+            processArray[index++] = currNode.data;
+            currNode = currNode.next;
+        } while (currNode != headNode);
+
+        for (int i = 0; i < totalProcesses; i++) {
+            int idx = -1;
+            int minBurst = Integer.MAX_VALUE;
+
+            // Find process with min CPU burst which has arrived and not executed
+            for (int j = 0; j < totalProcesses; j++) {
+                if (!executed[j] && processArray[j].getArrivalTime() <= currentTime) {
+                    if (processArray[j].getCpuBurst() < minBurst) {
+                        minBurst = processArray[j].getCpuBurst();
+                        idx = j;
+                    }
+                }
+            }
+
+            if (idx == -1) {
+                currentTime++; // No process arrived yet
+                i--; 
+                continue;
+            }
+
+            // Calculate waiting and response time
+            processArray[idx].setResponseTime(currentTime - processArray[idx].getArrivalTime());
+            processArray[idx].setWaitingTime(currentTime - processArray[idx].getArrivalTime());
+
+            // Add to execution queue
+            execQueue.enqueue(processArray[idx]);
+
+            currentTime += processArray[idx].getCpuBurst();
+            executed[idx] = true;
+        }
+
+        System.out.println("Scheduling completed. Processes added to execution order.");
+    }
+}

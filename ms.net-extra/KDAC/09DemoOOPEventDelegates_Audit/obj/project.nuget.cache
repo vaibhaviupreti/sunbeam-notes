@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "dgSpecHash": "z23/fHa5uruwW5yOJvo+MeIBFTOa/N8VRiNEMk7dYVpfKsdnI/P5ymEpXGBgnNXBA8m6NSaSXDwkWIwEqqmf6Q==",
+  "success": false,
+  "projectFilePath": "D:\\KDAC_Demos\\KDAC\\09DemoOOPEventDelegates_Audit\\09DemoOOPEventDelegates_Audit.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1105",
+      "level": "Error",
+      "message": "Unable to find project information for 'D:\\KDAC_Demos\\KDAC\\TelerikThirdParty\\TelerikThirdParty.csproj'. If you are using Visual Studio, this may be because the project is unloaded or not part of the current solution so run a restore from the command-line. Otherwise, the project file may be invalid or missing targets required for restore.",
+      "libraryId": "D:\\KDAC_Demos\\KDAC\\TelerikThirdParty\\TelerikThirdParty.csproj",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1105",
+      "level": "Error",
+      "message": "Unable to find project information for 'D:\\KDAC_Demos\\KDAC\\LoggersLib\\LoggersLib.csproj'. If you are using Visual Studio, this may be because the project is unloaded or not part of the current solution so run a restore from the command-line. Otherwise, the project file may be invalid or missing targets required for restore.",
+      "libraryId": "D:\\KDAC_Demos\\KDAC\\LoggersLib\\LoggersLib.csproj",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

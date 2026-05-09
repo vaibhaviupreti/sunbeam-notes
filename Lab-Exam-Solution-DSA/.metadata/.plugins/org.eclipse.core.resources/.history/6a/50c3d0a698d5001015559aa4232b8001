@@ -1,0 +1,89 @@
+package com.sunbeam.entity;
+
+public class DoublyLinkedList {
+    private class Node {
+        private Patient data;
+        private Node next;
+        private Node prev;
+
+        public Node(Patient data) {
+            this.data = data;
+        }
+    }
+
+    private Node head, tail;
+
+    // Add First (For Critical Patients)
+    public void addFirst(Patient data) {
+        Node newNode = new Node(data);
+        if(head == null) {
+            head = tail = newNode;
+        } else {
+            newNode.next = head;
+            head.prev = newNode;
+            head = newNode;
+        }
+    }
+
+    // Add Last (For Regular Patients)
+    public void addLast(Patient data) {
+        Node newNode = new Node(data);
+        if(head == null) {
+            head = tail = newNode;
+        } else {
+            tail.next = newNode;
+            newNode.prev = tail;
+            tail = newNode;
+        }
+    }
+
+    // Delete First (For Serve Operation)
+    public Patient deleteFirst() {
+        if(head == null)
+            return null;
+
+        Patient temp = head.data;
+
+        if(head == tail)
+            head = tail = null;
+        else {
+            head = head.next;
+            head.prev = null;
+        }
+        return temp;
+    }
+
+    // Delete By ID
+    public boolean deleteById(int id) {
+        Node trav = head;
+        while(trav != null) {
+            if(trav.data.getId() == id) {
+                if(trav == head)
+                    deleteFirst();
+                else if(trav == tail) {
+                    tail = tail.prev;
+                    tail.next = null;
+                } else {
+                    trav.prev.next = trav.next;
+                    trav.next.prev = trav.prev;
+                }
+                return true;
+            }
+            trav = trav.next;
+        }
+        return false;
+    }
+
+    // Display Full List
+    public void display() {
+        Node trav = head;
+        while(trav != null) {
+            System.out.println(trav.data);
+            trav = trav.next;
+        }
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+}

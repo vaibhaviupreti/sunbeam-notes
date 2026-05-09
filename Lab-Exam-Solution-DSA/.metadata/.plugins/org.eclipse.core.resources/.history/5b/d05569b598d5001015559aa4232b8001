@@ -1,0 +1,41 @@
+package com.sunbeam.entity;
+
+public class Patient {
+    private int id;
+    private String name;
+    private String gender;
+    private int age;
+    private String disease;
+    private double billAmount;
+
+    public Patient(int id, String name, String gender, int age, String disease, double billAmount) {
+        this.id = id;
+        this.name = name;
+        this.gender = gender;
+        this.age = age;
+        this.disease = disease;
+        this.billAmount = billAmount;
+    }
+
+    public Patient(int id, String name, String gender, int age, String disease) {
+        this(id, name, gender, age, disease, 0.0);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setBillAmount(double billAmount) {
+        this.billAmount = billAmount;
+    }
+
+    public double getBillAmount() {
+        return billAmount;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("ID: %d, Name: %s, Gender: %s, Age: %d, Disease: %s, Bill: %.2f",
+                id, name, gender, age, disease, billAmount);
+    }
+}

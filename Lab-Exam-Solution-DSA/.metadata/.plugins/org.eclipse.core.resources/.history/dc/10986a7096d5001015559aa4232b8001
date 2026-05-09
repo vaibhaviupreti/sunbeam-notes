@@ -1,0 +1,89 @@
+package com.sunbeam.entity;
+
+public class DoublyLinkedList {
+	Patient head, tail;
+
+    // Add First (for critical patients)
+    public void addFirst(Patient p) {
+        if (head == null) {
+            head = tail = p;
+        } else {
+            p.next = head;
+            head.prev = p;
+            head = p;
+        }
+    }
+
+    // Add Last (for regular patients)
+    public void addLast(Patient p) {
+        if (tail == null) {
+            head = tail = p;
+        } else {
+            tail.next = p;
+            p.prev = tail;
+            tail = p;
+        }
+    }
+
+    // Delete First (for serving patient)
+    public Patient deleteFirst() {
+        if (head == null) {
+            return null;
+        }
+        Patient temp = head;
+        if (head == tail) { // only one
+            head = tail = null;
+        } else {
+            head = head.next;
+            head.prev = null;
+        }
+        temp.next = null;
+        return temp;
+    }
+
+    // Delete by ID
+    public boolean deleteById(int id) {
+        Patient temp = head;
+        while (temp != null) {
+            if (temp.id == id) {
+                // head delete
+                if (temp == head) {
+                    deleteFirst();
+                }
+                // tail delete
+                else if (temp == tail) {
+                    tail = tail.prev;
+                    tail.next = null;
+                }
+                // middle delete
+                else {
+                    temp.prev.next = temp.next;
+                    temp.next.prev = temp.prev;
+                }
+                return true;
+            }
+            temp = temp.next;
+        }
+        return false;
+    }
+
+    // Display all patients
+    public void display() {
+        if (head == null) {
+            System.out.println("No patients.");
+            return;
+        }
+        Patient temp = head;
+        while (temp != null) {
+            System.out.println("[ID: " + temp.id + ", Name: " + temp.name +
+                               ", Gender: " + temp.gender + ", Age: " + temp.age +
+                               ", Disease: " + temp.disease + ", Bill: " + temp.bill + "]");
+            temp = temp.next;
+        }
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+
+}
