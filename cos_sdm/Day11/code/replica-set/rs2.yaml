@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs
+spec:
+  # desired count
+  replicas: 5
+
+  # how to select the pods
+  selector:
+    matchLabels:
+      type: frontend
+
+  # if pod does not exist, use this template to create one
+  template:
+    metadata:
+      labels:
+        type: frontend
+    spec:
+      containers:
+        - name: container1
+          image: httpd
+          ports:
+            - containerPort: 80
