@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body onload="getCourses()">
+    <div class="container">
+        <h1>Coures</h1>
+        <div id="cardDiv" class="d-flex">
+
+        </div>
+    </div>
+    <script>
+        async function getCourses() {
+            const token = 'Bearer ' + window.sessionStorage.getItem('token')
+            const cardDiv = document.getElementById('cardDiv')
+            const response = await fetch('http://localhost:4000/course/', {
+                headers: {
+                    authorization: token
+                }
+            })
+            const result = await response.json()
+            if (result.status == 'success') {
+                const courses = result.data
+                console.log(courses)
+                for (c of courses) {
+                    const card = `
+                    <div class="card m-3" style="width: 18rem;">
+                    <img src="http://localhost:4000/image/${c.image}" class="card-img-top" alt="...">
+                            <div class = "card-body" >
+                        <h5 class="card-title">${c.name}</h5>
+                        <p class="card-text">${c.description}</p>
+                        <p class="card-text">Fees : ${c.fees}</p>
+                        <a href="#" class="btn btn-primary">Take ${c.name}</a>
+                    </div >
+                    </div >`
+                    cardDiv.innerHTML += card
+                }
+            }
+            else {
+                window.alert(result.error)
+                window.location.href = 'login.html'
+            }
+
+        }
+    </script>
+</body>
+
+</html>

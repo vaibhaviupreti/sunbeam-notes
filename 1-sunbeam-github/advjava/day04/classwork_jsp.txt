@@ -1,0 +1,36 @@
+##demo01.jsp -- 
+	# Delcaration and field -- int count %!
+	# jspInit() , jspDestroy() 
+	# calling Date 
+	# scriplete one or more java stmt 
+	# calling scriptlet 
+
+##demo02.jsp (Request-parameter demo) (print helloworld using out.println (scriptlet) 
+    #create the form with roll , name , marks ( action - details.jsp) 
+    #create the details.jsp( roll , name , marks) (request object)
+   	
+
+##demo03.jsp 
+   #create the page showerror.jsp ( page isError -- IMP (include first) ) (exc.getM %=) 
+   #<%@ page errorPage="showerror.jsp" %>
+   #Random number 
+   #print Generated number
+
+##demo05next.jsp 
+##demo5.jsp 
+#jsp:forward tag
+
+
+
+##demo06.jsp 
+#table , tr, td 
+  #jsp:include -- header.jsp
+  #include file -- footer.html
+
+##demo07.jsp
+#.jsp file to submit 
+# create CalcBean 
+#calcres.jsp
+#Calculator Using java.beans 
+
+ 	

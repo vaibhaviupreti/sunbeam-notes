@@ -1,0 +1,8 @@
+| Term                  | Meaning                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| **Big Data**          | Extremely large data sets, often unstructured, requiring special tools to process. |
+| **3Vs (or 5Vs)**      | Volume, Velocity, Variety (+ Veracity, Value).                                     |
+| **Batch Processing**  | Process data in chunks (e.g., MapReduce, Hive).                                    |
+| **Stream Processing** | Handle real-time, continuous data (e.g., Spark Streaming, Flink).                  |
+
+

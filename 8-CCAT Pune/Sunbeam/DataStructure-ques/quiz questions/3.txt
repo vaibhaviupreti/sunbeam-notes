@@ -1,0 +1,145 @@
+1. In which data structure element is inserted at one end called Rear and deleted at other end called Front.
+Answers
+1. Stack
+2. Queue-answer
+3. Both
+4. Binary Tree
+
+2. In Linear Queue add operation has ----- time complexity.
+Answers
+1. O(n)
+2. O(n-1)
+3. O(1)-answer
+4. O(n-1)/2
+
+3. Traffic system uses ------
+Answers
+1. Linear Queue
+2. Circular Queue-answer
+3. Priority Queue
+4. DEQueue
+
+4. What will be the sequence of the output if we run the following operations on stack.
+	1. push(11)
+	2. push(22)
+	3. push(33)
+	4.pop()
+	5.push(11)
+	6.pop()
+	7.push(33)
+	8.pop()
+	9.pop()
+	10.pop()
+Answers
+1. 11, 22, 33, 11, 33
+2. 33, 11, 33, 22, 11-answer
+3. 33, 22, 11, 33, 11
+4. 33, 11, 33, 11, 22
+
+5. Evaluate the following postfix expression : 10 5 + 60 6 / * 8 -
+Answers
+1. 284
+2. 142-answer
+3. 213
+4. 71
+
+6. What is the postfix expression of the infix expression .
+(25 + 15) * 4 - 2 * 12 / 5
+Answers
+1. 25  15  +  4  *  2  12  *  5  /  -      //(answer)
+2. 25  15  +  4  *  2  12  *  5  - /
+3. 25  15  *  4  +  2  12  *  5  /  -
+4. 25  15  +  4  *  2  *  12  -  5  /
+
+7. Which of the following real world scenarios would be associated with the stack data structure ?
+Answers
+1. Piling up the chairs one after another.(answer)
+2. Tatkal ticket booking in IRCTC.
+3. People standing at the food counter.
+4. Traffic signal.
+
+8. What does stack underflow mean ?
+Answers
+1. Accessing items from undefined stack.
+2. Adding  items to a full stack.
+3. Deleting items from empty stack.(answer)
+4. Index out of bound exception.
+
+9. The initial value of top in a stack is maintained as:
+Answers
+1. -1   ->answer
+2. 0
+3. 1
+4. garbage
+
+
+10. What is the time complexity to delete an element from the front end of the queue.
+Answers
+1. O(n)
+2. O(1)    ->answer
+3. O(log n)
+4. O(n log n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

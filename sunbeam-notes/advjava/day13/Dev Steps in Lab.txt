@@ -1,0 +1,61 @@
+1. After clnt sends 1st request 
+- http://host:port/ems
+- Render welcome.jsp
+ - Welcome message
+ + <a href="departments/list"> List All Deparments </a>
+
+2. URL 
+http://localhost:8080/ems/departments/list
+Method - GET
+Resp - list of departments
+2.1 DepartmentController
+Depcy -
+ Dept Service
+ add a request handling method
+ - arg Model map
+2.2 Dept Service
+-> Dept dao
+2.3 Dept Dao 
+-> depcy : JPA's EntityManager
+JPQL - 
+2.4 JSP
+/WEB-INF/views/departments/list.jsp
+
+3. After clicking on "Update Link"
+URL - 
+http://localhost:8080/ems/departments/update?uid=1
+
+3.1 Add new method in Department 
+URL - 
+http://localhost:8080/ems/departments/update?uid=1
+query string - dept id
+Method - GET
+Resp -  edit.jsp 
+Display selected dept details
+( render update form pre populated with Model - data from DB)
+
+3.2 After update(edit.jsp) form submission
+URL - http://localhost:8080/ems/departments/update?deptId=1
+Method - POST
+-> DepartmentController 
+add new method
+ updateDeptDetails(3 @ReqParam , RedirectAttributes flashMap)
+-> call service layer method
+ -> dao's method
+  merge XXXXXXXXXX (Try it & find the problem!!!!!)
+ session.find -> setters -> triggers DML - update
+-> redirect -> updated  list page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

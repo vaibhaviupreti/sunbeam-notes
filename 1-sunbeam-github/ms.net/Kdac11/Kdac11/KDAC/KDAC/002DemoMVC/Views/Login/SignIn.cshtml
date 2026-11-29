@@ -1,0 +1,20 @@
+﻿<html>
+    <head>
+        <title>Sign In</title>
+    </head>
+    <body>
+      <center>
+        <form method="post" action="/Login/SignIn">
+            User Name : <input type="text" name="Username" /> <br/>
+            Password : <input type="password" name="Password" /><br/>
+            <hr />
+            <input type="submit" value="Login" name="btnLogin"/>
+            <hr />
+            <p style="color:red">
+                @ViewBag.ErrorMessage
+            </p>
+            <hr />
+        </form>
+      </center>
+    </body>
+</html>

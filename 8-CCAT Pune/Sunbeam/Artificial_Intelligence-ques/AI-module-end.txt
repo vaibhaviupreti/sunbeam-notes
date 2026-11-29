@@ -1,0 +1,148 @@
+1. Artificial neural network is used for 
+I-Classification
+II-Clustering
+III-Pattern recognition
+IV-Robotic
+Answers
+1. I,III,IV
+2. I,II
+3. II,III,IV
+4. I,II,III,IV//ans
+
+2. CNN stands for  _______________ .
+Answers
+1. Convolutional Neutron Networks
+2. Convolutional Neural Networks//ans
+3. Convolutional Natural Networks
+4. Conversion Natural Networks
+
+3. Which of the following is an examples of supervised learning
+Answers
+1. Apriori
+2. Q-Learning
+3. naive bayes classification//ans
+4. PCA
+
+4. The term __________________ refers
+to different processes, though the most common is putting data into ordered
+rows and columns in a matrix format (also called flat-file transformation).
+Answers
+1. Cleansing
+2. Inspecting
+3. Transforming//ans
+4. Modelling
+
+5. Which algorithms is commonly used for sentiment analysis?
+Answers
+1. Linear regression
+2. Logistic regression//ans
+3. K-means clustering
+4. CNN
+
+6. The __________ laws allow robots to work with humans without any risk .
+Answers
+1. two
+2. three
+3. four//ans
+4. six
+
+7. Which of the following is not a major type of Machine learning?
+Answers
+1. Supervised learning
+2. Semi-Supervised learning//ans
+3. Unsupervised learning
+4. Reinforcement learning
+
+8. Algorithm is
+Answers
+1. It uses machine-learning techniques. Here program can learn from past experience and adapt themselves to new situations
+2. Computational procedure that takes some value as input and produces some value as output//ans
+3. Science of making machines performs tasks that would require intelligence when performed by humans
+4. None of these
+
+9. ______________, a pioneering American computer scientist and inventor, earned the title "Father of Artificial Intelligence"
+Answers
+1. Raj Reddy
+2. Nathaniel Rochester
+3. John McCarthy//ans
+4. Marvin Minsky
+
+10. Which statistical measure provides a central tendency of a dataset?
+Answers
+1. Variance
+2. Range
+3. Median//ans
+4. Standard deviation
+
+11. What  is the purpose of a decision tree algorithm ?
+Answers
+1. To classify the data in categorise//ans
+2. To perform clustering analysis
+3. To optimize computational resources
+4. To calculate summery statistics
+
+12. What is the purpose of feature scaling in machine learning?
+Answers
+1. To standardize the range of numerical features//ans
+2. To reduce the dimensionality of the feature space
+3. To convert categorical features into numerical features
+4. To introduce new features into the model
+
+13. Which of the following is the branch of Artificial Intelligence?
+Answers
+1. Cyber security
+2. Network Design
+3. Machine Learning//ans
+4. NPL
+
+14. Which of the following is an example of a dimensionality reduction technique?
+Answers
+1. PCA//ans
+2. SVM
+3. KNN
+4. CNN
+
+15. Bayesian network, which consists of _______ showing how events affect each other.
+Answers
+1. roads
+2. graphs//ans
+3. trees
+4. traffic
+
+16. What is the primary goal of exploratory data analysis?
+Answers
+1. To identifying the cause.
+2. To identify pattern and relationship in data//ans
+3. To check the unseen data
+4. To evaluate result
+
+17. Suppose, your target variable is whether a passenger will have survived or not using Decision Tree.  What type of tree do you need to predict the target variable?
+Answers
+1. classification tree//ans
+2. regression tree
+3. clustering tree
+4. dimensionality reduction tree
+
+18. Which of the following is an example of a supervised learning problem?
+Answers
+1. Image classification//ans
+2. Market segmentation
+3. Fraud detection
+4. Social network analysis
+
+19. Decision trees are used to solve
+I-classification problems
+II-regression problems
+III-to predict continuous outcomes
+Answers
+1. I
+2. II,III
+3. I,III
+4. I,II,III//ans
+
+20. Which of the following is an example of a clustering algorithm?
+Answers
+1. Decision tree
+2. Random forest
+3. K-means//ans
+4. Gradient descent

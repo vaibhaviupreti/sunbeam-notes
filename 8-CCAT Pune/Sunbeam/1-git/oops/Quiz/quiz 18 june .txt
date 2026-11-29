@@ -1,0 +1,95 @@
+1. Why does diamond problem arise due to multiple inheritance?
+Answers
+1. Methods with same name creates ambiguity and conflict-answer
+2. Derived class can’t distinguish the owner class of any derived method
+3. Derived class gets overloaded with more than two class methods
+4. None of above
+
+2. when a derived class object is assigned to base class, the base class contents in the derived object are copied to the base class leaving behind the derived class specific contents. this is referred as
+Answers
+1. RTTI
+2. Object Slicing-answer
+3. Operator Overloading
+4. Both A and B
+
+3. Why do we need to handle exceptions?
+Answers
+1. To prevent abnormal termination of program-answer
+2. To encourage exception prone program
+3. To avoid syntax errors
+4. To save memory
+
+4. What is meant by template parameter?
+Answers
+1. It can be used to pass a type as argument-answer
+2. It can be used to evaluate a type
+3. It can of no return type
+4. None of the mentioned
+
+5. Which of the following member function that is declared within a base class and redefined by derived class?
+Answers
+1. Static function
+2. Friend function
+3. Virtual function-answer
+4. None
+
+6. If we extend abstract class then it is ______________ to override pure virtual function in derived class otherwise
+derived class can be considered as abstract?
+Answers
+1. Mandatory-answer
+2. Optional
+3. Depends on User Requirement
+4. None
+
+7. The process of finding type( data type/ class name ) of object/variable at runtime is called?
+Answers
+1. Runtime Type Information
+2. Runtime Type Identification
+3. Both A and B -answer
+4. Function Overloading
+
+8. At line no. 22 Which type of casting is achived?
+#include <iostream>
+using namespace std;
+class Base 
+{
+public:
+    void baseFunc() 
+    {
+        cout<<"Base Function!"<<endl;
+    }
+};
+class Derived: public Base 
+{
+public:
+    void derivedFunc()
+    {
+        cout<<"Derived Function!"<<endl;
+    }
+};
+int main() 
+{ 
+    Derived dObject;
+    Base *bPntr = &dObject;  //line No-22
+    bPntr -> baseFunc();
+    return 0; 
+}
+Answers
+1. Downcasting
+2. Upcasting-answer
+3. Basecasting
+4. runtime casting
+
+9. Runtime polymorphism is achieved by_____________.
+Answers
+1. friend function
+2. virtual function-answer
+3. operator overloading
+4. function overloading
+
+10. C++ abstract class can contain_______________.
+Answers
+1. Pure virtual functions
+2. Non-virtual functions
+3. virtual functions
+4. pure virtual functions,non-virtual functions,virtual functions -answer

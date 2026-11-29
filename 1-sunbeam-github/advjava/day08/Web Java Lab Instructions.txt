@@ -1,0 +1,91 @@
+1. import hibernate_template in the workspace (I have updated it just now . Git pull again )
+- Force Update Maven Project
+- Run as Maven Build 
+ - Goals : clean compile
+
+2. Mandatory  assignment (best way to learn & underatand)
+
+Add Employee details in DB 
+DB name - sunbeam_ems
+Table name - employees
+
+Typical employee details -
+employee id : Long (auto increment)
+name : string (unique) : varchar(50)
+salary : int
+employment type : enum (FULL_TIME , PART_TIME, CONTRACT)
+birth date : LocalDate
+department : String (varchar 50)
+image : byte[] : blob
+
+2.1 Test bootstrapping of hibernate
+2.2 Test automatic table creation
+2.3 Save employee details.
+
+
+Day 8
+
+Today's Highlight - CRUD in Hibernate , Entity State Transitions with Session API
+
+1. import day8.1 , in your workspace as existing Maven Project
+1.1 Edit DB password from hibernate.cfg.xml
+1.2 drop table users from healthcare db
+1.3 Run TestHibernate.java
+ - It will create the table
+1.4 Insert sample data from
+"day8_data\sample users data.txt"
+
+
+1.5 To revise completely , Trace the code in top down manner
+- Testers -> DAO -> Entity -> DB
+
+
+2. Mandatory  assignment
+
+CRUD operations on Employee 
+
+Dev steps 
+
+2.1 Continue with  your own project of yesterday -with employees
+- or copy it under day8_lab
+(Copy & paste directly in Eclipse & change the name & artifact id in pom.xml)
+
+Solve these objectives (as many as possible !)
+
+ 1. Add a new employee
+i/p - employee details (except id)
+o/p - message (success or failure)
+
+ 2. Display employee details 
+     i/p - employee id 
+o/p - employee details OR error message
+Hint - session.find(Employee.class,empId)
+
+ 3. Display   id , name , salary   of all the employees born before specified date and from specific department name
+i/p - date , department name
+o/p - List of selected employees details
+Hint -Use JPQL & DTO
+
+4. Change employee salary
+   i/p - employee email , salary increment
+   o/p - message
+Hint - select jpql -> in case of no exception -> emp : persistent -> setSalary -> commit
+-------------------------------------
+5. Increment salary of all employees , from specified depratment
+i/p - dept name n salary increment in %
+o/p - message
+
+6. Hard Delete the employees from specified employment type
+i/p - employment type
+o/p - message , including how many employees are deleted.
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // function add(n1, n2) {
+        //     return n1 + n2
+        // }
+        // function mul(n1, n2) {
+        //     return n1 * n2
+        // }
+        // function sub(n1, n2) {
+        //     return n1 - n2
+        // }
+
+        // const res1 = add(10, 20)
+        // console.log("result - " + res1)
+
+        // const res2 = mul(15, 13)
+        // console.log("result - " + res2)
+
+        // const res3 = sub(40, 20)
+        // console.log("result - " + res3)
+
+        function arithmeticExecuter(n1, n2, fn) {
+            const result = fn(n1, n2)
+            console.log('Result - ' + result)
+        }
+
+        arithmeticExecuter(10, 20, (n1, n2) => n1 + n2)
+
+    </script>
+</body>
+
+</html>

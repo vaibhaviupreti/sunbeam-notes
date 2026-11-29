@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        // Higher Order Functions
+        function executer(n1, n2, fn) {
+            const result = fn(n1, n2)
+            console.log('Result - ' + result)
+        }
+
+        executer(10, 20, (n1, n2) => n1 + n2)
+        executer(40, 20, (n1, n2) => n1 - n2)
+        executer(15, 13, (n1, n2) => n1 * n2)
+
+
+    </script>
+</body>
+
+</html>

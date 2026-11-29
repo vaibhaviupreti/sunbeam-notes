@@ -1,0 +1,69 @@
+1. Which of the following topology requires a central controller or hub?
+Answers
+1. Mesh
+2. Bus
+3. Star//ans
+4. Ring
+
+2. The Set of rules that govern data communications is called as?
+Answers
+1. Networking
+2. Sender
+3. Reciever
+4. Protocol//ans
+
+3. Which of the following communication comes under Point - to - Point Connections?
+Answers
+1. Bus Topology
+2. Mesh Toplology
+3. Ring Topology
+4. Both B and C//ans
+
+4. Which of the following medium comes under Guided Media?
+Answers
+1. Coaxial Cable
+2. Twister Cable
+3. Fiber Optic Cable
+4. All of the above//ans
+
+5. In which of the following communication generally the Microwaves are used?
+Answers
+1. Indoor LANS
+2. Wireless LAN Communctions//ans
+3. Communication Between PC and Peripheral Devices
+4. All of the Above
+
+6. Which cable used for long distance communication?
+Answers
+1. Fiber-optic cable//ans
+2. UTP
+3. Coaxial cable
+4. STP
+
+7. Communcation between Computer and keyboard uses?
+Answers
+1. Full duplex
+2. Simplex//ans
+3. Half Duplex
+4. None of the above
+
+8. Which of the following is standard for Ethernet?
+Answers
+1. 802.11
+2. 802.15
+3. 802.3//ans
+4. None of the above
+
+9. NIC stands for
+Answers
+1. National Internet Code
+2. Network Interface Card//ans
+3. Network Isolated Card
+4. Network International Code
+
+10. What is the full-form of TCP?
+Answers
+1. Transistor Control Protocol
+2. Transmission Control Protocol//ans
+3. Technically Correct Protocol
+4. Tele Communication Protocol

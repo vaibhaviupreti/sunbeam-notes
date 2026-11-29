@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @media screen and (min-width:1px) {
+            #mh {
+                display: block;
+            }
+
+            #th,
+            #dh {
+                display: none;
+            }
+
+            body {
+                background-color: antiquewhite;
+            }
+        }
+
+        @media screen and (min-width:500px) {
+            #th {
+                display: block;
+            }
+
+            #mh,
+            #dh {
+                display: none;
+            }
+
+            body {
+                background-color: aqua;
+            }
+        }
+
+        @media screen and (min-width:900px) {
+            #dh {
+                display: block;
+            }
+
+            #mh,
+            #th {
+                display: none;
+            }
+
+            body {
+                background-color: cadetblue;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 id="mh">Mobile Header</h1>
+    <h1 id="th">Tablet Header</h1>
+    <h1 id="dh">Desktop header</h1>
+</body>
+
+</html>

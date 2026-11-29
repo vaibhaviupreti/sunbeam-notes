@@ -1,0 +1,26 @@
+[
+    {
+        "uid": 1,
+        "name": "Anil",
+        "email": "anil@gmail.com",
+        "mobile": "9876543210"
+    },
+    {
+        "uid": 2,
+        "name": "Mukesh",
+        "email": "mukesh@gmail.com",
+        "mobile": "8976543210"
+    },
+    {
+        "uid": 3,
+        "name": "Ramesh",
+        "email": "ramesh@gmail.com",
+        "mobile": "7986543210"
+    },
+    {
+        "uid": 4,
+        "name": "Suresh",
+        "email": "suresh@gmail.com",
+        "mobile": "8796543210"
+    }
+]

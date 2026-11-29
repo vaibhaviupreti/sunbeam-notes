@@ -1,0 +1,68 @@
+Spring  MVC Steps
+1. Either copy & import template project 
+OR
+Create Maven project from scratch & add the dependencies.
+- Force Update Maven Project
+- Build - clean compile
+
+2. Configure Spring supplied Front Controller , to intercept ANY request coming from ANY client (- global interceptor)
+Class - org.springframework.web.servlet.DispatcherServlet
+Add xml tags - web.xml
+servlet-name : spring 
+servlet-class : org.springframework.web.servlet.DispatcherServlet
+load-on-startup : 1
+url-pattern : /
+
+2.1 Job of DispatcherServlet (D.S)
+- To start Spring Container(SC) in web app.
+-Using hybrid approach 
+Defaults
+Main config file - ServletName-servlet.xml (Eg. spring-servlet.xml)
+Location - WEB-INF
+Contents - SC instructions
+
+3. Refer to 
+WEB-INF\spring-servlet.xml
+<mvc:annotation-driven/>
+- Enable MVC annotation based programming
+SC creates an empty Map (imple. class of HandlerMapping)
+- for storing mappings between 
+ incoming request & Handler (request handling controller) method
+- o.s.w.s RequestMappingHandlerMapping 
+
+4. Objective 
+Web clnt -> http://host:port/ctx_path/
+Resp - welcome message.
+
+5. Create HelloWorldController class
+- Configure it as spring bean
+5.1  @Controller : class level annotation
+5.2 Add request handling method
+- Method level annotation
+ @RequestMapping - can intercept GET as well as POST (service)
+ @GetMapping - doGet (GET)
+ @PostMapping - doPost (POST)
+
+
+How does a request travel through Spring MVC blocks ?
+http://localhost:8080/spring_mvc_hibernate/
+
+-> D.S 
+-> H.M : key /
+-> H.M rets HelloWorldController.renderWelcomePage
+-> D.S calls the method - HelloWorldController.renderWelcomePage
+-> Rets LVN -> D.S
+-> D.S sends LVN -> V.R
+-> AVN = prefix+LVN+suffix -> D.S
+-> SC checks for model attributes (result)
+ -> NO
+ -> YES -> SC adds these model attributes under - request scope
+-> forward the request to JSP  -> render the view (adds the resp body: JspWriter)
+-> control comes back to D.S -> sends the resp back to web clnt.
+
+
+
+
+
+
+

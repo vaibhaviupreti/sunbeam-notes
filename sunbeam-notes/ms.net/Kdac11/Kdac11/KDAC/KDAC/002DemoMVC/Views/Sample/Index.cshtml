@@ -1,0 +1,22 @@
+﻿@model _002DemoMVC.Models.Emp
+<html>
+    <head>
+        <title>Demo Bags</title>
+    </head>
+    <body>
+       @*  <h1>Emp No = @Model.No , Emp Name = @Model.Name, EMp Address = @Model.Address</h1> *@
+@*         <h2>Message is @ViewData["MyMessage"]</h2>
+           <h2>User Name is @ViewData["MyUser"]</h2> *@
+@* 
+       <h2>Message is @ViewBag.MyMessage</h2>
+      <h2>User Name is @ViewBag.MyUser.Username</h2>  *@
+
+      <form action="/Sample/Index" method="post">
+        Message is <input type="text" value="@ViewData["MyMessage"]" name="MyMessage"/><br/>
+        UserName is <input type="text" value="@ViewBag.MyUser.Username" name="Username" /><br />
+        <input type="submit" name="btnSubmit" value="Submit"/>
+      </form>
+
+
+    </body>
+</html>

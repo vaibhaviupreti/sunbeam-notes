@@ -1,0 +1,3 @@
+//created vite app
+//completed tailwind configuration
+//added proper folder structure

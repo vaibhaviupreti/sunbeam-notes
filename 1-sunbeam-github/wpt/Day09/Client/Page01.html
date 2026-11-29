@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <button class="btn btn-primary m-3" onclick="getUsers()">Get Users</button>
+    <div class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>uid</th>
+                    <th>name</th>
+                    <th>email</th>
+                    <th>mobile</th>
+                </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+    </div>
+    <script>
+        async function getUsers() {
+            const tbody = document.getElementById('tbody')
+            const response = await fetch('http://localhost:4000/user')
+            console.log(response)
+            const userData = await response.json()
+            console.log(userData)
+            const arr = userData.data
+            if (userData.status == 'success') {
+                for (u of arr) {
+                    const row = `<tr>
+                        <td>${u.uid}</td>
+                        <td>${u.name}</td>
+                        <td>${u.email}</td>
+                        <td>${u.mobile}</td>
+                        </tr>`
+                    tbody.innerHTML += row
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

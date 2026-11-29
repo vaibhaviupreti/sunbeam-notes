@@ -1,0 +1,34 @@
+package com.sunbeam.entity;
+
+public class Process {
+    private int pid;
+    private String name;
+    private int arrivalTime;
+    private int cpuBurst;
+    private int waitingTime;
+    private int responseTime;
+
+    public Process(int pid, String name, int arrivalTime, int cpuBurst) {
+        this.pid = pid;
+        this.name = name;
+        this.arrivalTime = arrivalTime;
+        this.cpuBurst = cpuBurst;
+        this.waitingTime = 0;
+        this.responseTime = 0;
+    }
+
+    public int getPid() { return pid; }
+    public String getName() { return name; }
+    public int getArrivalTime() { return arrivalTime; }
+    public int getCpuBurst() { return cpuBurst; }
+    public int getWaitingTime() { return waitingTime; }
+    public void setWaitingTime(int waitingTime) { this.waitingTime = waitingTime; }
+    public int getResponseTime() { return responseTime; }
+    public void setResponseTime(int responseTime) { this.responseTime = responseTime; }
+
+    @Override
+    public String toString() {
+        return String.format("PID=%d, Name=%s, Arrival=%d, CPU Burst=%d, Response=%d, Waiting=%d",
+                pid, name, arrivalTime, cpuBurst, responseTime, waitingTime);
+    }
+}

@@ -1,0 +1,94 @@
+1. Which of the following CPU scheduling algorithm ensures minimum response time?
+Answers
+1. FCFS
+2. SJF
+3. Round Robin-Answer
+4. Priority
+
+2. ________ CPU scheduling algorithm ensures minimum waiting time.
+Answers
+1. FCFS
+2. SJF-Answer
+3. Priority
+4. Round Robin
+
+3. If the classic semaphore count is -4 how many processes are in the blocking state?
+Answers
+1. log (n)
+2. -4
+3. 4-Answer
+4. None of the above
+
+4. Which deadlock handling strategy involves killing the process to resolve the deadlock?
+Answers
+1. Deadlock Prevention
+2. Deadlock Avoidance
+3. Deadlock Recovery-Answer
+4. Resource Allocation Graph
+
+5. A counting semaphore was initialized to 13. After performing 6 P (wait) operations and 4 V (signal) operations, what is the resulting value of the semaphore?
+Answers
+1. 0
+2. 8
+3. 11-Answer
+4. 12
+
+6. A _______ is a technique for passing information from one program process to another
+Answers
+1. job
+2. pipe-Answer
+3. user
+4. network
+
+7. What is the main advantage of the Round Robin scheduling algorithm?
+Answers
+1. Fair allocation of CPU time-Answer
+2. Minimal context switching
+3. Prioritization of critical tasks
+4. Simple implementation
+
+8. Which of the following conditions must hold simultaneously for a deadlock to occur?
+Answers
+1. Mutual exclusion, Hold and wait, No preemption, Circular wait-Answer
+2. Mutual exclusion, Preemption, Circular wait, Hold and wait
+3. Mutual exclusion, No wait, Preemption, Circular wait
+4. No preemption, Hold and wait, Circular wait, Deadlock detection
+
+9. If a process is in the main memory and waiting for the CPU time then it is considered as in a ______ state.
+Answers
+1. Waiting State
+2. Ready State-Answer
+3. New State
+4. Idle State
+
+10. Consider the following example and Using FCFS algorithm find the waiting time of P4 process.
+
+Process	Arrival Time	CPU Time (Burst Time)	Start Time	Finish Time	Waiting Time
+P1	        0	                3	                0	        3	        0
+P2	        0	                5	                3	        8	        3
+P3	        0	                2	                8	        10	        8
+P4	        0	                4	                10	        14	        10
+Answers
+1. 6
+2. 10-Answer
+3. 8
+4. 5
+
+| P1 | P2 | P3 | P4 |
+0    3    8   10   14
+
+11. Consider the following example and using pre-emptive SJF algorithm find the turnaround time of P1 process.
+Process	Arrival Time	Burst Time
+P1	        1	            8
+P2	        2	            4
+P3	        3	            9
+P4	        4	            5
+
+| P1 | P2 | P4 | P1 | P3 |
+0    1    5   10   17   26
+
+Answers
+1. 17-Answer
+2. 10
+3. 8
+4. 15

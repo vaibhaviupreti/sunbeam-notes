@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Anonymous functions
+        const add = function (n1, n2) {
+            const res = n1 + n2
+            console.log('Addition - ' + res)
+            // return res
+        }
+
+        // Arrow functions
+        const mul = (n1, n2) => {
+            const res = n1 * n2
+            console.log('Multiplication - ' + res)
+        }
+
+
+        // Higher order functions
+        function executer(n1, n2, fn) {
+            fn(n1, n2)
+        }
+
+        add(10, 20)
+        // callback functions
+        // these are the functions that are called by the higher order functions 
+        // after the specific task is complete
+        executer(10, 20, mul)
+    </script>
+</body>
+
+</html>

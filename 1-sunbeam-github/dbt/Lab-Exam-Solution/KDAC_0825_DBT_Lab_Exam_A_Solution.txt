@@ -1,0 +1,280 @@
+Use Joins Database
+
+1. Display the current year and month number when fetching employee names?
+
+   SELECT ename, YEAR(NOW()) AS current_year, MONTH(NOW()) AS current_month
+   FROM emps;
+
+   +--------+--------------+---------------+
+   | ename  | current_year | current_month |
+   +--------+--------------+---------------+
+   | Amit   |         2025 |             9 |
+   | Rahul  |         2025 |             9 |
+   | Nilesh |         2025 |             9 |
+   | Nitin  |         2025 |             9 |
+   | Sarang |         2025 |             9 |
+   +--------+--------------+---------------+
+   5 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+2. Show all meeting topics and their venues.
+
+   SELECT topic, venue FROM meeting;
+
+   +-------------+-------------------+
+   | topic       | venue             |
+   +-------------+-------------------+
+   | Scheduling  | Director Cabin    |
+   | Annual meet | Board Room        |
+   | App Design  | Co-director Cabin |
+   +-------------+-------------------+
+   3 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+3. Find the employee names whose name starts with a consonant.
+
+   SELECT ename
+   FROM emps
+   WHERE UPPER(LEFT(ename,1)) NOT IN ('A','E','I','O','U');
+
+   +--------+
+   | ename  |
+   +--------+
+   | Rahul  |
+   | Nilesh |
+   | Nitin  |
+   | Sarang |
+   +--------+
+   4 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+4. Display employee names and their districts from the addr table.
+
+   SELECT e.ename, a.dist
+   FROM emps e
+   JOIN addr a ON e.empno = a.empno;
+
+   +--------+----------+
+   | ename  | dist     |
+   +--------+----------+
+   | Amit   | Kolhapur |
+   | Rahul  | Satara   |
+   | Nilesh | Pune     |
+   | Nitin  | Satara   |
+   | Sarang | Satara   |
+   +--------+----------+
+   5 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+5. List the names of all employees working in the DEV department.
+
+   SELECT e.ename
+   FROM emps e
+   JOIN depts d ON e.deptno = d.deptno
+   WHERE d.dname = 'DEV';
+
+   +-------+
+   | ename |
+   +-------+
+   | Amit  |
+   | Rahul |
+   +-------+
+   2 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+6. Display each employee’s name and the number of meetings they attended.
+
+   SELECT e.ename, COUNT(em.meetno) AS meetings_attended
+   FROM emps e
+   LEFT JOIN emp_meeting em ON e.empno = em.empno
+   GROUP BY e.ename;
+
+   +--------+-------------------+
+   | ename  | meetings_attended |
+   +--------+-------------------+
+   | Amit   |                 2 |
+   | Rahul  |                 2 |
+   | Nilesh |                 2 |
+   | Nitin  |                 3 |
+   | Sarang |                 1 |
+   +--------+-------------------+
+   5 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+7. Write a query to retrieve the meeting topic (topic) for meetings attended by employees from more than one department?
+
+   SELECT DISTINCT m.topic
+   FROM meeting m
+   JOIN emp_meeting em ON m.meetno = em.meetno
+   JOIN emps e ON em.empno = e.empno
+   GROUP BY m.meetno, m.topic
+   HAVING COUNT(DISTINCT e.deptno) > 1;
+
+   +-------------+
+   | topic       |
+   +-------------+
+   | Annual meet |
+   | App Design  |
+   | Scheduling  |
+   +-------------+
+   3 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+8. Show the employee name and department name for employees in departments with at least two employees. (Using joins)
+
+   SELECT e.ename, d.dname
+   FROM emps e
+   JOIN depts d ON e.deptno = d.deptno
+   WHERE e.deptno IN (SELECT deptno FROM emps GROUP BY deptno HAVING COUNT(*) >= 2);
+
+   +-------+-------+
+   | ename | dname |
+   +-------+-------+
+   | Amit  | DEV   |
+   | Rahul | DEV   |
+   +-------+-------+
+   2 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+9. Write a query to retrieve the employee name and district for employees whose address district is the same as their manager’s district? (Use Join)
+
+   SELECT e.ename, a.dist
+   FROM emps e
+   JOIN addr a ON e.empno = a.empno
+   JOIN emps m ON e.mgr = m.empno
+   JOIN addr ma ON m.empno = ma.empno
+   WHERE a.dist = ma.dist;
+
+   +-------+--------+
+   | ename | dist   |
+   +-------+--------+
+   | Nitin | Satara |
+   +-------+--------+
+   1 row in set (0.00 sec)
+===============================================================================================================================================================
+
+10. Display the meeting topic (topic) for meetings with meetno less than all meetings attended by employees in the DEV department, sorted by topic? (Use Sub query)
+
+   SELECT topic
+   FROM meeting
+   WHERE meetno < ALL (SELECT meetno FROM emp_meeting WHERE empno IN (SELECT empno FROM emps WHERE deptno = (SELECT deptno FROM depts WHERE dname = 'DEV')))
+   ORDER BY topic;
+
+   or
+   
+   SELECT m.topic
+   FROM meeting m
+   WHERE m.meetno < ALL (
+   SELECT em.meetno
+   FROM emp_meeting em
+   JOIN emps e ON em.empno = e.empno
+   JOIN depts d ON e.deptno = d.deptno
+   WHERE d.dname = 'DEV')
+   ORDER BY m.topic;
+
+   +------------+
+   | topic      |
+   +------------+
+   | Scheduling |
+   +------------+
+   1 row in set (0.00 sec)
+
+===============================================================================================================================================================
+===============================================================================================================================================================
+
+Stored Procedure
+
+1. Create a stored procedure named ListDeptEmployeesWithMeetings that takes a department name as input and retrieves the employees from that department
+   along with the meeting topics they have attended.
+
+   DELIMITER //
+   CREATE PROCEDURE ListDeptEmployeesWithMeetings(IN dept_name VARCHAR(20))
+   BEGIN
+   SELECT DISTINCT e.ename, d.dname, m.topic AS meeting_topic
+   FROM emps e
+   JOIN depts d ON e.deptno = d.deptno
+   JOIN emp_meeting em ON e.empno = em.empno
+   JOIN meeting m ON em.meetno = m.meetno
+   WHERE d.dname = dept_name;
+   END //
+   DELIMITER ;
+
+   call ListDeptEmployeesWithMeetings('DEV');
+   +-------+-------+---------------+
+   | ename | dname | meeting_topic |
+   +-------+-------+---------------+
+   | Rahul | DEV   | Annual meet   |
+   | Amit  | DEV   | Annual meet   |
+   | Rahul | DEV   | App Design    |
+   | Amit  | DEV   | App Design    |
+   +-------+-------+---------------+
+   4 rows in set (0.00 sec)
+
+===============================================================================================================================================================
+
+2. Write a stored procedure that accepts a department number as input and returns all employee names from that department.
+
+   DELIMITER //
+   CREATE PROCEDURE GetEmployeesByDept(IN dept_id INT)
+   BEGIN
+   SELECT e.ename
+   FROM emps e
+   WHERE e.deptno = dept_id;
+   END //
+   DELIMITER ;
+
+   CALL GetEmployeesByDept(10);
+   +-------+
+   | ename |
+   +-------+
+   | Amit  |
+   | Rahul |
+   +-------+
+   2 rows in set (0.00 sec)
+===============================================================================================================================================================
+===============================================================================================================================================================
+
+1. Create and use a database using your account (database name LearnPro).
+Ans- 
+use LearnPro
+switched to db LearnPro
+
+2. Create a collection called “Seminars” as per following structure & insert 5 documents
+Ans-
+db.createCollection("Seminars")
+
+db.Seminars.insertMany([
+  { seminar_title: "Big Data Analytics", seminar_id: 601, duration_days: 8, fees: 14000, start_date: "2024-08-10", mentor: "Dr. Kulkarni", location: "Hyderabad" },
+  { seminar_title: "Python for AI", seminar_id: 602, duration_days: 6, fees: 10000, start_date: "2024-09-05", mentor: "Ms. Joshi", location: "Pune" },
+  { seminar_title: "IoT Applications", seminar_id: 603, duration_days: 12, fees: 20000, start_date: "2024-09-25", mentor: "Mr. Singh", location: "Delhi" },
+  { seminar_title: "Cloud Security", seminar_id: 604, duration_days: 9, fees: 16000, start_date: "2024-10-15", mentor: "Mr. Patel", location: "Bangalore" },
+  { seminar_title: "Data Engineering", seminar_id: 605, duration_days: 15, fees: 25000, start_date: "2024-11-02", mentor: "Dr. Nair", location: "Chennai" }
+])
+
+3. Write a MongoDB query to increase the fees by 12% for all seminars where duration is more than 10 days.
+Ans-
+db.Seminars.updateMany(
+  { duration_days: { $gt: 10 } },
+  [ { $set: { fees: { $multiply: [ "$fees", 1.12 ] } } } ]
+)
+
+4. Write a MongoDB query to delete all seminars that start before "2024-09-15".
+Ans-
+db.Seminars.deleteMany({ start_date: { $lt: "2024-09-15" } })
+
+
+5. Write a query to find all seminars conducted in either "Delhi" or "Bangalore" where fees are greater than or equal to 18000.
+Ans-
+db.Seminars.find({
+  location: { $in: ["Delhi", "Bangalore"] },
+  fees: { $gte: 18000 }
+})
+

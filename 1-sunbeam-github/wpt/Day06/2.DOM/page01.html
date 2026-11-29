@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>say hello</h1>
+    <div>from</div>
+    <p>contact : </p>
+    <p>address : </p>
+
+    <button onclick="sayHello()">sayHello</button>
+    <button onclick="fromWho()">from Who?</button>
+    <button onclick="showContact()">Contact</button>
+    <button onclick="showAddress()">Address</button>
+    <script>
+        function sayHello() {
+            const h1 = document.firstElementChild.lastElementChild.firstElementChild
+            h1.innerText = 'HELLO'
+        }
+
+        function fromWho() {
+            const div = document.firstElementChild.lastElementChild.children[1]
+            div.innerText = 'from : sunbeam'
+        }
+
+        function showAddress() {
+            const p = document.firstElementChild.lastElementChild.children[2]
+            // p.innerText = '<b>address : karad near gujar hospital</b>'
+            p.innerHTML = '<b>address : karad near gujar hospital</b>'
+        }
+
+        function showContact() {
+            const p = document.firstElementChild.lastElementChild.children[2]
+            p.innerHTML = '<i>Contact : 9876543210</i>'
+        }
+    </script>
+</body>
+
+</html>

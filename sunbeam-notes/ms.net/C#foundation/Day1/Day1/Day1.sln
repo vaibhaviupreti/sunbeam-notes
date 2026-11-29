@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirstC#Project", "FirstC#Project\FirstC#Project.csproj", "{BB38A63A-6B23-49D1-BEBF-C449A35A9D7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp1", "ConsoleApp1\ConsoleApp1.csproj", "{A71A4700-1A13-4350-AD7B-7ECC2DBD3768}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp2", "ConsoleApp2\ConsoleApp2.csproj", "{9D7C9E59-3F9C-4AC0-B10E-6BE8C2E69D71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NamespaceDemo", "NamespaceDemo\NamespaceDemo.csproj", "{DEE41A99-0F36-4C90-BDCD-2DB717662865}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathsLibrary", "MathsLibrary\MathsLibrary.csproj", "{5AFEA2F9-E455-46FF-A3A4-CE9360CE93AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathsClient", "MathsClient\MathsClient.csproj", "{86AD6F6C-F484-40DA-8AC2-B511E850349E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleInputMethod", "ConsoleInputMethod\ConsoleInputMethod.csproj", "{92C93BF3-F2D0-4FE1-A3A8-90303860CBDD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB38A63A-6B23-49D1-BEBF-C449A35A9D7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB38A63A-6B23-49D1-BEBF-C449A35A9D7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB38A63A-6B23-49D1-BEBF-C449A35A9D7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB38A63A-6B23-49D1-BEBF-C449A35A9D7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A71A4700-1A13-4350-AD7B-7ECC2DBD3768}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A71A4700-1A13-4350-AD7B-7ECC2DBD3768}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A71A4700-1A13-4350-AD7B-7ECC2DBD3768}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A71A4700-1A13-4350-AD7B-7ECC2DBD3768}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D7C9E59-3F9C-4AC0-B10E-6BE8C2E69D71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D7C9E59-3F9C-4AC0-B10E-6BE8C2E69D71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D7C9E59-3F9C-4AC0-B10E-6BE8C2E69D71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D7C9E59-3F9C-4AC0-B10E-6BE8C2E69D71}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEE41A99-0F36-4C90-BDCD-2DB717662865}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEE41A99-0F36-4C90-BDCD-2DB717662865}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEE41A99-0F36-4C90-BDCD-2DB717662865}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEE41A99-0F36-4C90-BDCD-2DB717662865}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AFEA2F9-E455-46FF-A3A4-CE9360CE93AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AFEA2F9-E455-46FF-A3A4-CE9360CE93AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AFEA2F9-E455-46FF-A3A4-CE9360CE93AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AFEA2F9-E455-46FF-A3A4-CE9360CE93AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86AD6F6C-F484-40DA-8AC2-B511E850349E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86AD6F6C-F484-40DA-8AC2-B511E850349E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86AD6F6C-F484-40DA-8AC2-B511E850349E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86AD6F6C-F484-40DA-8AC2-B511E850349E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92C93BF3-F2D0-4FE1-A3A8-90303860CBDD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92C93BF3-F2D0-4FE1-A3A8-90303860CBDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92C93BF3-F2D0-4FE1-A3A8-90303860CBDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92C93BF3-F2D0-4FE1-A3A8-90303860CBDD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {26E7E3CE-99B0-4890-A033-113BDC29340E}
+	EndGlobalSection
+EndGlobal

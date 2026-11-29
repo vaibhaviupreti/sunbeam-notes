@@ -1,0 +1,76 @@
+1. Contiguos memory allocation faces the problem of
+Answers
+1. Memory fragmentation-Answer
+2. Page faults
+3. Minimim throughput
+4. All of the above
+
+2. To format a disk means
+Answers
+1. to erase contents on it
+2. to create a new filesystem on it-Answer
+3. to rearrange contents on it
+4. all of the above
+
+3. In paging, physical memory is divided into fixed size of blocks called as ______.
+Answers
+1. pages
+2. frames-Answer
+3. parititions
+4. all of the above
+
+4. Which of the following is not a disk space allocation method?
+Answers
+1. Linked List allocation
+2. Contiguos allocation
+3. Vector allocation-answer
+4. Index allocation
+
+5. Consider LRU Page Replacement algorithm with page referenced 1 2 3 5 7 3 8 4 3 5 with 3 frames ,find no of page   fault?
+Answers
+1. 4
+2. 5
+3. 6
+4. 8-answer
+
+6. _______ occurs when the memory that remains unused is inside the partition.
+Answers
+1. Internal Fragmentation-answer
+2. Segmentation
+3. Paging
+4. External Fragmentation
+
+7. __________ is used to shift processes so they are contiguous and all free memory is in one block.
+Answers
+1. .Fragmentation
+2. Compaction-answer
+3. External Fragmentation
+4. Division
+
+8. The first fit, best fit, and worst fit are strategies used to select a:
+Answers
+1. Process from a queue to put in memory
+2. Processor to run the next process
+3. Free block of memory from a set of available blocks-answer
+4. All of the mentioned
+
+9. Which component in an operating system is responsible for translating virtual addresses 	to physical addresses in a paging system?
+Answers
+1. CPU
+2. Memory Management Unit-answer
+3. I/O Controller
+4. Disk Scheduler
+
+10. What is the main disadvantage of the First In First Out  page replacement algorithm?
+Answers
+1. It is difficult to implement
+2. It requires additional hardware
+3. It can suffer from Belady’s anomaly-answer
+4. It is not suitable for large memory systems
+
+11. Which of the following page replacement algorithms is based on the principle of replacing the page that will not be used for the longest period of time in the future***?
+Answers
+1. Least Recently Used
+2. First In First Out
+3. Clock Algorithm
+4. Optimal Page Replacement-answer

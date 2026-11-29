@@ -1,0 +1,78 @@
+1. In case of operator overloading, operator function must be ________
+	1. Static member functions
+	2. Non- static member functions
+	3. Friend Functions
+Answers
+1. Only 2
+2. Only 1,3
+3. Only 2,3->Answer
+4. All 1,2,3
+
+2. In case of binary operator overloading with member function, which of following statement should be taken into consideration?
+Answers
+1. Right hand operand must be object.
+2. Left hand operand must be object.->Answer
+3. Both the operands must be objects.
+4. All of these should be considered.
+
+3. Which of the below mentioned can be made constant
+Answers
+1. Member functions of a class
+2. Function arguments
+3. Class data member
+4. All of Above->Answer
+
+4. The static member functions ____________________
+Answers
+1. Can be called using class name->Answer
+2. Can be called using program name
+3. Can be called directly
+4. Can’t be called outside the function
+
+5. Syntax for making member function as Constant is __________.
+Answers
+1. void display()
+2. void display() const ->Answer
+3. const void display()
+4. void const display()
+
+6. When will we use the function overloading?
+Answers
+1. same function name but different number of arguments->Answer
+2. different function name but same number of arguments
+3. same function name but same number of arguments
+4. different function name but different number of arguments
+
+7. Which of the following operator(s) cannot be overloaded?
+Answers
+1. . (Member Access or Dot operator)
+2. ?: (Ternary or Conditional Operator )
+3. :: (Scope Resolution Operator)
+4. All of the above->Answer
+
+8. in c++ there are some operators that we can not overload them using member function as well as friend function?
+
+  I.   member selection operator
+  II.  scope resolution operator
+  III. conditional operator
+  IV.  sizeof 
+  V.   typeid
+Answers
+1. I, II, III and IV
+2. I, II, III, IV and V->Answer
+3. I, II, IV  and V
+4. II, III, IV and V
+
+9. when we declare data member as constant it is compulsory to initialise that data member inside _______________.
+Answers
+1. constructor initializer list->Answer
+2. constructor( using assignment operator inside constructor code)
+3. member function
+4. global function
+
+10. constant object can access  __________ of the class.
+Answers
+1. only constant member function->Answer
+2. only non constant member function
+3. both constant member function  and non constant member function
+4. none of the above

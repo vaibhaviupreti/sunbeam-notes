@@ -1,0 +1,126 @@
+Details
+1. What happens after adding Spring security | What are the defaults offered by Spring security ?
+- Adds authentication lock on all the end points , including swagger
+- Generate a random password (changes upon app restart)
+- Supports only 1 user by the name "user"
+- Supports form based authentication 
+- Generates Login & logout pages 
+- Supports Basic Authentication scheme
+- Offers CSRF protection
+- Creates HttpSession object , to store Security info (SecurityContextHolder) & sends session id in form of a cookie - JSESSIONID , to the client.
+
+2. What is CSRF (Cross Site Request Forgery)
+- Populat security attack
+How it occurs ?
+- User visits some vulnerable (not protected against CSRF) web site 
+ Eg. Bank Site
+- Upon successful login , Web site  sends back jsessionid in form of cookie 
+ - by default stored in web browser cache 
+- Web browser sends it auto in all next requests made to the same web site.
+- Victim (user) visits in the same session , another malicious(hacker's web site)
+- Hacker forges the original request (by adding hacker's own a/c info) , to route the funds to his/her own account 
+- Bank Server is unable to differntiate between genuine vs forged request !
+
+
+
+3. Spring security has enabled CSRF protection implicitly
+-It generate a random CSRF token (_csrf) n sends it to client in form of hiddent form field
+- Web browser DOES NOT auto send it in any further request.
+- JS application has to explicitly send it.
+- Hacker's web site CAN NOT access this CSRF token , meaning it won't be available in hacker's request
+- Spring sec enabled web site -will not grant the access !!!!! (SC 403)
+
+
+4. When is CSRF protection is reauired ?
+Options
+1. Server side web app using HttpSession & jsessionid cookie
+2.  Pure RESTful web service (stateless) Eg using stateless auth token - JWT
+
+Ans - 1
+
+5. Disable CSRF protection
+- otjherwise , you will have to generate CSRF token n send it
+
+
+6. What is Basic Authentication scheme ?
+- Standard in HTTP security
+REST client tries access secured end point (eg. book appointment)
+Spring security(Basic Auth) send HTTP resp header
+- WWW-Authenticate : Basic
+- REST client(postman) sends request header 
+ Authorization - Base64 encoded username:password
+- Spring Security uses BasicAuthentication filter
+ - Decodes encoded username:password & performs authentication
+-In case of success , Spring sec gives access to secured end point
+
+7. BasicAuthFilter decodes incoming Base64 encoded username:password
+ - Adds it under Authentication(i/f)  object
+ (i.e creates instance of UsernamePasswordAuthenticationToken)
+- delegates reuest processing to AuthenticationManager (i/f)
+ - implemented by ProviderManager
+(BasicAuthFilter calls authenticate(Authentication object) method of AuthManager)
+
+8. AuthenticationManager iterates over list of available Auth Providers
+ - Invokes supports(Class ...) 
+  - If it rets false , continues with next auth provider
+  - Rets true 
+   - Calls authenticate(Authentication obj) method on supported AuthProvider
+
+9. Default implementation class of AuthProvider
+ - DaoAuthenticationProvider
+
+10. DaoAuthenticationProvider sends incoming raw password to
+- PasswordEncoder (i.e calls its encode method) - i/f
+- BCryptPasswordEncoder (implemenation class - used randomly generated salt for encryption)
+- configure it as a spring bean (@Bean) 
+- BCryptPasswordEncoder returns encoded password back to DaoAuthenticationProvider
+
+11. DaoAuthenticationProvider uses UserDetailsService
+- to load user details either from memory or DB
+- i.e it calls the method
+ - public UserDetails loadUserByUsername(String username|email) throws UsernameNotFoundException
+
+12. UserDetailsService - i/f
+Implemented by
+ - InMemoryUserDetailsManager class
+ - JdbcUserDetailsManager class
+OR
+ Since there is no readymade support for JPA
+ - Prog has to create custom implementation class.
+
+13. InMemoryUserDetailsManager class
+-public InMemoryUserDetailsManager(UserDetails... details)
+
+14. UserDetails - i/f
+implemented by Spring Security supplied
+ - User class
+public User(String userName|email , String encPassword, Collection<? extends GrantedAuthority> authorities)
+
+15. GrantedAuthority - i/f
+implemented by
+- class SimpleGrantedAuthority(String role)
+
+****
+In spring security , APIs
+authority(hasAuthority | hasAnyAuthority | GrantedAuthority) - ROLE_ as prefix (Eg. ROLE_ADMIN ...)
+role (hasRole | hasAnyRole ...) - directly add role name (ADMIN,PATIENT...)
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+

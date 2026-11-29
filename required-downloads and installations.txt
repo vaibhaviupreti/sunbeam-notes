@@ -1,0 +1,4 @@
+VS code
+--------
+extensions: gitlens,prettier,vs code tricks you might not want to miss(code with harry) 
+	theme

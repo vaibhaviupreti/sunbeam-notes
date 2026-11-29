@@ -1,0 +1,202 @@
+1. #include <stdio.h>
+int main(void)
+{
+	int num=10;
+	int *ptr=&num;
+	++*ptr++;
+	printf("%d",num);
+	printf("%d",*--ptr);
+}
+Answers
+1. lvalue required error
+2. 10  garbage-mm
+3. 11  12
+4. 11  11-A
+
+2. What will be the o/p of the following code
+#include <stdio.h>
+int num=10;
+void update(int *ptr)
+{
+	*ptr+=num;
+}
+int main(void)
+{
+	int num=100;
+	printf("%d\n",num);
+	update(&num);
+	printf("%d\n",num);
+}
+Answers
+1. 100 100
+2. 100 10
+3. 100 110-mm A
+4. 100 garbage
+
+
+3. What will be the o/p of the following code
+#include <stdio.h>
+int main(void)
+{
+
+	int num=10;
+	int *ptr=&num;;
+	int **pptr=NULL;
+
+	pptr=&ptr+1;
+
+	printf("%d",**--pptr+1);
+	return 0;
+}
+Answers
+1. 10
+2. Garbage
+3. Runtime Error-mm
+4. 11-A
+
+4. #include <stdio.h>
+int main(void)
+{
+	char num=256;
+	int *ptr=&num;
+	*ptr++;
+	int *ptr2=--ptr;
+	printf("%d",*(char *)ptr2);
+}
+Answers
+1. Garbage-mm
+2. 10
+3. 0-A
+4. 11
+
+
+
+
+
+5. What will the following code result?
+#include <stdio.h>
+void main()
+{
+int a,b=10;
+printf(" COUNT=");
+a=show(&b);
+printf("\nValue Returned=%d", a);
+}
+int show(int * x)
+{ 
+ printf("%d", *x);
+return 15;
+return 35;
+}
+Answers
+1. Compiler error-mm
+2. COUNT=10 Value Returned=15-A
+3. COUNT=10 Value Returned=35
+4. Run Time Error
+
+6. What will be the output?
+#include <stdio.h>
+int main(void)
+{
+	const int p = 5;
+	int *const ptr = &p;
+	++(*ptr);
+	printf("%d\n",p);
+	return 0;
+}
+Answers
+1. 5
+2. 6-A
+3. Compile  time error
+4. Run time error
+
+
+7. #include <stdio.h>
+ int main()
+ {
+  int arr[10];
+  int *i = &arr[2], *j = &arr[5];
+  int diff = j - i;
+  printf("%d", diff);
+ }
+Answers
+1. 3-A
+2. 6
+3. Garbage Value
+4. Error
+
+
+8. #include <stdio.h>
+char* myfun(char *ptr)
+{
+  ptr+=3;
+  return(ptr);
+}
+int main()
+{
+  char *x,*y;
+  x = "SUNBEAM";
+  y = myfun(x);
+  printf("y = %s",y);
+}
+Answers
+1. Compile time error
+2. UNBEAM
+3. BEAM-A
+4. SUNBEAM
+
+9. #include<stdio.h>
+  int a=3;
+  void n(int x)
+  {
+    x = x*a;
+      printf("%d ",x);
+  }
+  void m(int y)
+  {
+    a =1;
+    a =y-a;
+    n(a);
+    printf("%d ",a);
+  }
+  int main()
+  {
+    m(a);
+  }
+Answers
+1. 6,2
+2. 6,6
+3. 4,2-A
+4. 4,4
+
+
+10. #include <stdio.h>
+void test(int *a, int *b) 
+{ 
+  a = b; 
+  *a = 30; 
+} 
+int x = 30, y = 20; 
+int main() 
+{ 
+  test(&x, &y); 
+  printf("%d %d", x, y);
+  return 0; 
+}
+Answers
+1. 30 30-A
+2. 30 20
+3. 20 20
+4. 20 30
+
+
+
+
+
+
+
+
+
+
+
+

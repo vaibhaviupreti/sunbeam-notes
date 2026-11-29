@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        div {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div1"></div>
+    <button onclick="hideDiv()">hide</button>
+    <button onclick="showDiv()">show</button>
+    <hr>
+    <div id="div2"></div>
+    <button onclick="fadeInDiv()">fadeIn</button>
+    <button onclick="fadeOutDiv()">fadeOut</button>
+    <hr>
+    <div id="div3"></div>
+    <button onclick="slideInDiv()">slideIn</button>
+    <button onclick="slideOutDiv()">slideOut</button>
+    <hr>
+    <div id="div4"></div>
+    <button onclick="startAnimation()">startAnimation</button>
+    <script>
+        function hideDiv() {
+            //document.getElementById('div1').style.display = 'none'
+            $('#div1').hide()
+        }
+
+        function showDiv() {
+            $('#div1').show()
+        }
+
+        function fadeInDiv() {
+            $('#div2').fadeIn()
+        }
+
+        function fadeOutDiv() {
+            $('#div2').fadeOut()
+        }
+        function slideInDiv() {
+            $('#div3').slideUp()
+        }
+
+        function slideOutDiv() {
+            $('#div3').slideDown()
+        }
+
+        function startAnimation() {
+            $('#div4').animate({
+                'width': '200px'
+            }, 2000).animate({
+                'height': '200px'
+            }, 2000)
+        }
+    </script>
+</body>
+
+</html>

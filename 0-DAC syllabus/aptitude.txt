@@ -1,0 +1,35 @@
+1. Number System: Unit Digit, Last Two Digits, Remainder, Divisibility Rules, Cyclicity, Fast Maths, Simplification, LCM, HCF
+2. Ratio & Proportion: Ratio, Proportion
+3. Partnership: Simple Partnership, Profit Sharing
+4. Percentage: Percentage Basics, Increase / Decrease
+5. Profit & Loss: Profit, Loss, Discount
+6. Simple Interest: SI Formula, Applications
+7. Compound Interest: CI Formula, Applications
+8. Time Speed & Distance: Basic TSD, Relative Speed
+9. Trains: Crossing Platforms, Crossing Objects
+10. Time & Work: Work Efficiency, Combined Work
+11. Wages: Work–Wage Distribution
+12. Pipes & Cisterns: Filling Pipes, Emptying Pipes
+13. Boats & Streams: Upstream, Downstream
+14. Averages: Simple Averages, Weighted Averages
+15. Mixtures & Alligations: Mixture Problems, Alligation Rule
+16. Probability: Basic Probability
+17. Permutations & Combinations: Permutations, Combinations
+18. Data Interpretation: Table, Bar Graph, Pie Chart
+19. Data Sufficiency: Statement Based Questions
+20. Problems on Ages: Present Age, Past Age, Future Age
+21. Clock: Angle Problems, Time Gain Loss
+22. Calendar: Odd Days, Leap Year
+23. Series: Number Series, Alphabet Series, Repetitive Series
+24. Blood Relations: Family Tree Based Problems
+25. Coding Decoding: Letter Coding, Number Coding, Mixed Coding
+26. Seating Arrangement: Linear Arrangement, Circular Arrangement
+27. Syllogism: Traditional Syllogism, Logical Conclusions
+28. Venn Diagram: Two Set Problems, Three Set Problems
+29. Alphabetical Reasoning: Alphabet Position, Word Arrangement
+30. Ranking & Order: Rank from Top, Rank from Bottom, Position Based Questions
+31. Direction Sense: Left Turns, Right Turns, Distance, Direction
+32. Puzzles: Logical Puzzles, Arrangement Puzzles
+33. Statements & Arguments: Strong Arguments, Weak Arguments
+34. Statements & Conclusions: Valid Conclusions
+35. Statements & Assumptions: Logical Assumptions

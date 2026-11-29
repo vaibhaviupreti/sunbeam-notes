@@ -1,0 +1,61 @@
+2. scanf() function declared in____________header file..
+A. stdlib.h
+B. ctype.h
+C. stdio.h
+D. stdarg.h
+Answer: C
+
+explanation
+| Header File   | Purpose                                                        |
+| ------------- | -------------------------------------------------------------- |
+| stdio.h     | ✅ Standard Input/Output – contains `scanf()`, `printf()`, etc. |
+| stdlib.h    | General utilities – memory allocation, `exit()`, `atoi()`      |
+| ctype.h     | Character handling – `isalpha()`, `isdigit()` etc.             |
+| stdarg.h    | Variable argument functions – like `va_list`, `va_start()`     |
+
+---------------------------------------------------------------------
+
+3.The errors that can be pointed out by the compiler are?
+A. Syntax errors
+B. Run time error
+C. Logical error
+D. None of the above
+Answer: A
+
+
+1. Syntax error – Invalid code structure, e.g., `int a = ;`
+2. Semantic error – Valid syntax but wrong meaning, e.g., assigning float to int without cast
+3. Runtime error – Error during execution, e.g., `int x = 5/0;`
+4. Logical error – Code runs but gives wrong output, e.g., using `+` instead of `*`
+5. Linker error – Undefined functions or variables, e.g., calling `foo()` without defining it
+6. Compilation error – General errors during compilation phase, includes syntax errors
+7. Type error – Mismatched data types, e.g., passing float to an int function
+8. Array index out of bounds – Accessing outside array limits, e.g., `arr[10]` in an array of size 5
+9. Use of uninitialized variable – Using a variable without assigning a value, e.g., `int x; printf("%d", x);`
+10. Undeclared identifier – Using a variable or function that’s not declared, e.g., `printf("%d", y);` without `int y;`
+
+---------------------------------------------------------------------
+
+
+4.printf returns_____________
+A. Number Of characters printed to the standard output.
+B. Number Of characters excluding the digits,spaces and
+punctuations.
+C. Number of spaces.
+D. None of the above.
+Answer: A
+
+---------------------------------------------------------------------
+
+
+5.Which format specifier is used to print a hexadecimal number in
+lowercase in C?
+A. %x
+B. %X
+C. %o
+D. %h
+Answer: A
+
+note: Always use %p for memory addresses in C.
+
+---------------------------------------------------------------------

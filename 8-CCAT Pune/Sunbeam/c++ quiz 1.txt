@@ -1,0 +1,128 @@
+1. What is  output of this program?                                                                                                                                  class date
+{
+	
+	int day,month,year;
+
+	date()
+	{
+		day=25;
+		month=4;
+		year=2020;
+
+	}
+public:
+	void printDate()
+	{
+		cout<<this->day<<"-"<<this->month<<"-"<<this->year<<endl;
+	}
+};
+
+Int main()
+{
+	date today;
+	today.printDate();
+       return 0;
+}
+
+1. Garbage value
+2. 25-4-2020
+3. Runtime error
+4. Compile time Error
+
+2. Which of following satements is true in context of function overloading?
+Answers
+1. Function defined with same name and different signature within same scope called as function overloading
+2. Except main() function and destructor we can overload all the functions
+3. Function overloading concept implicitly uses mangled name.
+4. Return type is not considered in function overloading.
+5. All of the above
+
+3. Which of following access specifier is used in a structure definition by default?
+Answers
+1. protected
+2. public
+3. private
+4. friend
+
+4. #include <iostream>
+using namespace std;
+namespace na
+{
+int num1 = 10;
+}
+int main( void )
+{
+int num1 = 20;
+using namespace na;
+cout<<"Num1 : "<<num1<<endl; 
+Cout<<"Num1 :”<<na::num1<<endl;
+return 0;
+}
+Answers
+1. 20                                                                                                  20
+2. 10                                                                                     10
+3. 20                                                                                   10
+4. Error
+5. None of the above
+
+5. Which of the following statements is/are correct in context of class?
+
+ 1.Class is a collection of data member and member functions.
+ 2.Class is a physical entity.
+Answers
+1. Only 2 is correct
+2. Only 1 is correct
+3. Both 1 and 2 are correct
+4. None of the above
+
+6. Macro is -------- and inline function is ------------.
+Answers
+1. command , request
+2. request , command
+3. command , command
+4. request , request
+
+7. What will happen when the structure is declared in cpp program?
+Answers
+1. it will not allocate any memory
+2. it will allocate of size of struct
+3. it will be declared and initialized
+4. it will create anonymous sturct
+
+8. What will be the output of the following C++ code? 
+    #include <iostream>
+    using namespace std;
+    int add(int n1 = 32, int n2)
+    {
+        int sum;
+        sum = n1 + n2;
+        return sum;
+    }
+    int main()
+    {
+        cout << add(23);
+        return 0;
+    }
+Answers
+1. 55
+2. 32
+3. 23
+4. compile time error
+
+9. Which of the following best defines a class?
+Answers
+1. Blueprint of an object
+2. Parent of an object
+3. Instance of an object
+4. Scope of an object
+
+10. Pick the incorrect statement for namespaces in C++.                                                                                                 
+  1) Namespace declarations are always global scope
+  2) Keyword namespace is used at the starting of a namespace definition
+  3) Namespace has access specifiers like private or public
+  4) Namespace can be nested
+Answers
+1. 1,2
+2. 2
+3. 3
+4. 1,4

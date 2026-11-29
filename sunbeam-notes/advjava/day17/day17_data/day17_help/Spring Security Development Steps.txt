@@ -1,0 +1,12 @@
+Dev Steps
+1. Add spring security starter to the project.
+2. Run Spring Boot app
+3. Replace spring security generated user name & password
+- by customizing in application.properties file.
+
+4. Create spring secuirty config class 
+- to override the defaults.
+5. Configure PasswordEncoder as spring bean
+- in SpringBootApplication class
+6. Configure UserDetailsService as spring bean 
+- in spring config class

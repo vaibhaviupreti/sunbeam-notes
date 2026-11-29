@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // their are 2 hidden parameters for the functions in js
+        // this and arguments
+
+        // constructor function
+        function Person(name, age) {
+            this.name = name
+            this.age = age
+        }
+
+        const p1 = new Person()
+        console.log(p1)
+
+        const p2 = new Person('Anil', 35)
+        console.log(p2)
+
+        const p3 = new Person('Mukesh', 40)
+        p3.mobile = '9876543210'
+        console.log(p3)
+
+        const p4 = new Person('Ramesh', 45)
+        p4['city'] = 'pune'
+        console.log(p4)
+
+    </script>
+</body>
+
+</html>

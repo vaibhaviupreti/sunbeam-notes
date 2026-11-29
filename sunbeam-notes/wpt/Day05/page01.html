@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const p1 = {
+            name: "Anil",
+            age: 35,
+            mobile: '9876543210'
+        }
+
+        function displayPerson(p) {
+            console.log(`name = ${p.name}`)
+            console.log(`age = ${p.age}`)
+            console.log(`mobile = ${p.mobile}`)
+        }
+
+        const d1 = { day: 1, month: 1, year: 2001 }
+        function displayDate(d) {
+            // return d.day + "/" + d.month + "/" + d.year
+            return `${d.day}/${d.month}/${d.year}`
+        }
+
+        displayPerson(p1)
+    </script>
+</body>
+
+</html>

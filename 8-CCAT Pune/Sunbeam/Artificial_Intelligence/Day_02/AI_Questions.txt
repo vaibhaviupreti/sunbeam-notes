@@ -1,0 +1,56 @@
+which of the following is a mutable datatype?
+A. tuple
+B. dictionary
+C. string
+D. integer
+Ans: B 
+
+
+which of the following is an immutable datatype?
+A. tuple
+B. dictionary
+C. List
+D. set
+Ans: A
+
+Mutable Data Types: Data types in python where the value assigned to a variable can be changed
+Immutable Data Types: Data types in python where the value assigned to a variable cannot be changed
+
+Immutable Data types in Python
+1. Numeric -integers
+2. String
+3. Tuple
+
+Mutable Data types in Python
+1. List
+2. Dictionary
+3. Set
+
+What is the value of the following arithmetic expression : 2*2**10?  2*1024 = 2048
+A. 2048
+B. 40
+C. 1048576
+D. 40000000000
+Ans: A 
+
+What is the value of the following arithmetic expression : 3*2**10?  3*1024 = 3072
+A. 600
+B. 3072
+C. 60466176
+D. 60000000000
+Ans: B
+
++	Addition	x + y	
+-	Subtraction	x - y	
+*	Multiplication	x * y	
+/	Division	x / y	
+%	Modulus	        x % y	
+**	Exponentiation	x ** y	(highest precedence) 
+//	Floor division	x // y  --> divide 2 numbers then round off to nearest whole number.
+15//4 = Q = 3 and R = 3
+
+5/2 = 2.5
+5//2  ---> 2
+
+32/3 --> 10.6666
+32//3  = 10

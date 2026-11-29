@@ -1,0 +1,285 @@
+What is Spring Boot ?
+- Another module / framework/project from Spring Eco System (spring.io)
+- RAD (Rapid Application development ) tool
+- Accelarator for developing spring applications
+
+Why 
+1. Spring boot creates & populates automatically 
+ - pom.xml 
+ - Using the concept of Spring Boot Starters
+1.1
+Spring Boot Starters
+ - Predefined collection of related dependencies
+ - simplifies dependencies in pom.xml.
+Eg. Spring boot web starter, data JPA starter , validation , security , cloud .....
+The earlier efforts of identifying the dependencies & matching their compatible versions
+- is auto managed by spring boot.
+
+
+2. Spring boot provides
+- auto configuration support.
+Eg - 
+1. When you choose Spring Web starter 
+- It will auto configure MVC blocks 
+ - DispatcherServlet , HandlerMapping , ViewResolver 
+- NO need of web.xml , spring-servlet.xml
+2. When you choose Spring Data JPA starter
+ - Configures auto DBCP (default DBCP Vendor - Hikari)
+ (using application.properties | application.yaml) - <resources>
+ - Configures JPA Entity Manager Factory (equivalent of SessionFactory)
+ - Configures Transaction manager bean to support annotation based transactions
+.....
+
+3. Spring boot provides
+- Embedded Tomcat container
+ - to deploy web apps | RESTful web service(backend)
+- NO need of adding any external web server | application server.
+
+Allows programmer to oveeride these defaults 
+- with additional dependencies (pom.xml)
+- with additional configuration
+
+4. Using Spring Boot Actuator  | Micrometer 
+ - It exposes end points 
+ - to check the health of the app
+ - health of spring beans
+ - auditing , profiling , monitoring of the app , in the prod phase becomes easier.
+
+Dev Steps
+
+1. File --New --Spring starter project -- add project name , group id ,artifact id ,base pkg name , keep packaging as JAR for Spring MVC web application.
+
+
+2. Add dependencies 
+web -- web 
+sql -- Spring Data JPA, MYSQL
+dev -- DevTools
+Lombok
+validation
+actuator
+
+
+
+3. src/main/resources - application.properties
+Copy the entries  & edit DB configuration.
+#DB config
+spring.datasource.url=jdbc:mysql://localhost:3306/ums?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+server.servlet.context-path=/ums
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+spring.jpa.open-in-view=false
+spring.jpa.show-sql=true
+spring.jpa.hibernate.ddl-auto=update
+#default server port 8080
+#server.port=9090
+
+
+4.For Spring MVC (with JSP view layer demo) using spring boot project
+
+Add following  dependencies ONLY for Spring MVC with JSP as View Layer in pom.xml
+
+		<!--Additional dependencies for JSP-->
+		
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-jasper</artifactId>
+		</dependency>
+
+		<!-- JSTL support -->
+		<dependency>
+			<groupId>jakarta.servlet.jsp.jstl</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>			
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.web</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl</artifactId>			
+		</dependency>
+
+		<!-- Servlet API provided by the container -->
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+
+
+
+3.5 Spring MVC ViewResolver related
+spring.mvc.view.prefix=/WEB-INF/views
+spring.mvc.view.suffix=.jsp
+
+5. Create under src/main  : /webapp/WEB-INF   folder
+
+OR 
+Simply import 
+- spring_boot_mvc_template 
+- continue
+- Edit DB name , password , context path
+- Update Maven Project
+
+
+5.5 R click on the project -> Run As -> Maven 
+Goals - clean compile
+
+6. R Click on the spring boot project --Run As --Spring Boot App 
+- check for error free console.
+
+7. Port existing project or start from  scratch
+Under the base package
+ - controller
+ - service
+ - dao
+ - entities 
+ - value types 
+ .......
+
+8. Problem observed after porting
+8.1 org.springframework.orm.jpa.JpaSystemException: No CurrentSessionContext configured
+ - In DAO layer 
+ sessionFactory.getCurrentSession
+8.2 Cause
+ -Spring Boot DOES NOT directly support Hibernate native APIs
+ - org.hibernate.SessionFactory , Session , Transaction ....
+
+8.3 Solution 
+Abstract Hibernate by its Specification
+- JPA (Java Persistentce API)
+- In DAO layer 
+Replace 
+org.hibernate by jakarta.persistence(javax.persistence) - JPA
+ SessionFactory by its super interface - EntityManagerFactory
+Session  by its super interface - EntityManager
+
+Meaning - 
+DAO layer's dependency
+@Autowired | JPA annotation - @PersistenceContext - session level cache
+private EntityManager manager;
+
+8.4 Improvise 
+list.jsp
+
+Display grid view , with update & delete actions
+Add New User functionality
+
+
+9. After clicking on update link
+http://localhost:8080/users/update?uid=1  - ctx path is missing
+http://localhost:8080/ums/users/users/update?uid=1 - wrong
+
+Soln -
+use JSTL supplied 
+<c:url>
+http://localhost:8080/ums/users/update?uid=1
+
+http://localhost:8080/ums/users/update;jsessionid=296F95DC5E2E042C217A067B397FC949?uid=1
+
+10. Solve hard delete of User
+URL after clicking on the "Delete" link
+
+http://localhost:8080/ums/users/delete?uid=....
+Trace the flow
+
+-> DispatcherServlet (D.S) sends -> /users/delete?uid=....
+ ->  HandlerMapping(H.M)
+H.M rets -> ......  -> D.S
+D.S calls method of UserController
+.....
+
+10.1 New annotation in Spring web MVC 
+@RequestParam 
+- Method argument level annotation
+- Binds incoming request parameter to method argument
+Eg. @RequestParam Long uid
+SC 
+Long uid=Long.parseLong(request.getParameter("uid"));
+ - view -> model data binding
+
+
+Eg. http://localhost:8080/ums/users/update?uid=1
+@RequestParam("uid") Long uid1
+SC 
+Long uid1=Long.parseLong(request.getParameter("uid1"));
+ - NullPointerException
+
+Suggestion - Simply match request param name with method arg name.
+
+11. How to redirect the client to next page , in the next request ?
+Use keyword - redirect
+Eg. After deleting the user details ,
+return "redirect:/users/list"; //rediect location
+
+SC (WC) 
+- response.sendRedirect(response.encodeRedirectURL("users/list"));
+- WC sends temp redirect repsonse to the clnt
+SC 302 , Header -Location : users/list , Body - empty
+- web browser sends next redirect request
+URL - http://host:port/ctx_path/users/list , Method - GET
+
+12. In order to add session scoped attributes 
+- simply add HttpSession as method argument 
+- Hint to SC -> WC -> Returns NEW | Existing HttpSession object to the caller.
+- IoC using D.I
+- access it from JSP EL syntax
+${sessionScope.attributeName}
+
+
+13. In case of forward view (LVN)
+ -To add results under request scope 
+  use (Model Attribute - Model map)
+ - To remember user details across multiple requests (login -> logout)
+  use HttpSession (session scoped attributes)
+ - To remember results , only till next redirect request 
+  - use sub interface of Model 
+o.s.web.mvc.support.RedirectAttributes
+Method
+- RedirectAttributes addFlashAttribute(String attrName,Object attrValue)
+ - attribute will be added under flash map .
+
+- Add RedirectAttributes as dependency 
+ - as method argument
+SC supplies empty flah map.
+
+To access it from JSP
+- ${requestScope.flashAttrName}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

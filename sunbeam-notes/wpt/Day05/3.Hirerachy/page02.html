@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function Person(name, mobile) {
+            this.name = name;
+            this.mobile = mobile
+        }
+
+        Person.prototype.displayPerson = function () {
+            console.log('name - ' + this.name)
+            console.log('mobile - ' + this.mobile)
+        }
+
+        function Employee(id, name, mobile, salary) {
+            Person.call(this, name, mobile)
+            this.id = id
+            this.salary = salary
+        }
+
+        Object.setPrototypeOf(Employee.prototype, Person.prototype)
+
+        Employee.prototype.displayEmployee = function () {
+            console.log('id - ' + this.id)
+            this.displayPerson()
+            console.log('salary - ' + this.salary)
+        }
+
+        const p1 = new Person('Anil', '9876543210')
+        p1.displayPerson()
+        console.log(p1)
+
+        const e1 = new Employee(1, 'Mukesh', '8976543210', 10000)
+        console.log(e1)
+        // e1.displayPerson()
+        e1.displayEmployee()
+
+    </script>
+</body>
+
+</html>

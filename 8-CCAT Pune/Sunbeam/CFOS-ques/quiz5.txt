@@ -1,0 +1,70 @@
+1. The binary system uses power of
+Answers
+1. 2 -ans
+2. 10
+3. 8
+4. 16
+
+2. IVT(Interrupt Vector Table) contains
+Answers
+1. List of Interrupts
+2. Addresses of Interrupt Service Routines//ans
+3. Priorities of Interrupts
+4. None of the above
+
+3. The smallest unit of data in a computer is _______.
+Answers
+1. Byte
+2. Nibble
+3. Bit //ans
+4. Word
+
+4. Signal sent by the CPU to an IO devices referred as
+Answers
+1. Interrupt
+2. Command //ans
+3. Attenuation
+4. Disturbance
+
+5. ________ is used to reduce speed mismatch between the CPU and RAM.
+Answers
+1. L1 Cache & L2 Cache
+2. Disk Cache
+3. Cache Memory //ans
+4. All of the above
+
+6. In which of the following IO technique utilization of the CPU is maximum?
+Answers
+1. Interrupt IO
+2. Direct Memory Access //ans
+3. Program Driven IO
+4. All of the above
+5. None of the above
+
+7. Which of the following is a non-volatile storage?
+Answers
+1. Backup
+2. Secondary//ans
+3. Primary
+4. Cache
+
+8. Asynchronous IO also known as _________.
+Answers
+1. Direct Memory Access
+2. Program-Driven IO
+3. Interrupt-driven IO//ans
+4. None of the Above
+
+9. One Megabyte memory storage in the form of bytes is equal to
+Answers
+1. 1024 bytes
+2. 1024 kilobytes//ans
+3. 1056 bytes
+4. 1058 kilo bytes
+
+10. What is the purpose of data buffering in an I/O module?
+Answers
+1. To store temporary data during I/O operations //ans
+2. To manage CPU instructions
+3. To control memory allocation
+4. To execute arithmetic operations

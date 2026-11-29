@@ -1,0 +1,133 @@
+What is Spring ?
+- Container
+ - Manages life cycle of spring beans
+ - Spring bean 
+  - ANY java object , whose life cycle will be auto managed by Spring Container(SC)
+  - for configuration
+  Legacy - full xml config 
+OR 
+  Modern - hybrid config (less XML & majority annotations)
+ OR
+  BEST - Spring boot (no xml , Java config class  + annotations)
+
+- Framework of frameworks (multiple modules) 
+ Eg - Spring core , Spring Web MVC , Spring ORM , Spring JDBC , Spring Security , Spring Cloud
+
+2. Tight coupling vs Loose Coupling
+
+Dev steps
+1. import spring template project
+- to download spring dependencies (spring-context)
+2. Create dependent & dependency 
+ - java classes
+3. Add bean config xml 
+- to supply instructions to SC
+
+3.1 Add spring bean xml tags
+<bean>
+important attributes of <bean>
+1. id - mandatory attribute 
+ - unique id for the spring bean
+2. class - 
+- mandatory attribute 
+- Fully qualified spring bean class name
+3. scope - 
+In stand alone application 
+ singleton - SC creates single instance , which will be shared across multiple request from multiple clients
+ - default scope
+OR
+ prototype - SC creates a new bean instance per demand (per request)
+In web scenario
+- additionally
+ - request | session | global session
+ global session - accessible under portlet based web scenario. 
+
+4. lazy-init : boolean attribute
+  default - false (i.e eager)
+   lazy-init - applicable only to singleton scoped beans (i.e singleton & eager - default
+| singleton & lazy - valid)
+Prototype scoped beans are always created LAZILY 
+ - one per demand
+
+Servlet default behaviour - singleton & lazy
+ - can be configured as - singleton & eager
+
+5. init-method
+- to declare name of custom init method
+- public void anyMethodName() throws Exception
+{...}
+- SC calls custom init method
+ - only once - for singleton
+ - once per instance - for prototype scoped beans
+- after D.I (dependency injection)
+
+6. destroy-method
+- to declare name of custom destroy method (typically used for cleaning up of the resources)
+- public void anyMethodName() throws Exception
+{...}
+- SC calls custom destroy method
+ - only  for singleton beans
+ - just before GC(garbage collection)
+
+7. For constructor based D.I
+- add paramterized ctor in the bean class
+- In xml config file
+ - Add a nested tag within <bean>
+ <constructor-arg name|type|index value|ref/>
+one per dependency
+ value - primitive value types 
+ ref - for injecting depcy bean reference 
+</bean>
+  
+
+
+
+Spring Container related API 
+1. Root interface
+org.springframework.beans.factory.BeanFactory
+- super interface to represent SC (as a provider of ready to use spring beans)
+- doesn't support web requirements completely
+
+2. Extended by 
+org.springframework.context.ApplicationContext (sub i/f of BeanFactory)
+- starting point for SC in standalong + web scenario
+
+3. Implemented by
+o.s.context.support.ClasspathXmlApplicationContext
+- Represent a SC
+- loaded from XML based instructions
+- kept in runtime classpath (<resources>)
+- This class is used for starting SC 
+ - in a standalone application
+- implements AutoCloseable
+
+3.1 Constructor 
+public ClasspathXmlApplicationContext(String configFile) throws BeansException
+
+BeansException - unchecked exception.
+
+4. How to get ready to use spring bean from SC ?
+Method inherited BeanFactory i/f
+public <T> T getBean(String beanId,Class<T> beanClass) throws BeansException
+T - type of the spring bean
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

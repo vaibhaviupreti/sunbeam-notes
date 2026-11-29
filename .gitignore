@@ -1,0 +1,10 @@
+node_modules/
+target/
+.vs/
+obj/
+bin/Debug/
+bin/Release/
+*.class
+__pycache__/
+venv/
+.env

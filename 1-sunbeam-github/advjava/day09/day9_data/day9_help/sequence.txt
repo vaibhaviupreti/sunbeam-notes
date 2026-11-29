@@ -1,0 +1,345 @@
+Today’s Objectives
+Q & A
+
+Revise Entity States , auto dirty checking , Session API
+
+
+-
+What will happen if you pass a non transient entity to persist method ?
+Given - 100 emps in db
+Eg. Employee e=new Employee(......);
+sop(e.getId());//1. null
+e.setId(1000l);
+
+empDao->
+session.persist(e);
+tx.commit();
+Hibernate throws 
+- PersistentObjectException
+
+How does hibernate find transient vs persistent ?
+- checks value of the ID property
+- Checks if id==null (def value of the ID property)
+ -> TRANSIENT
+-> DML - insert
+
+What if you pass any not null ID (existing in DB | not existing in DB)
+- persist(e)
+ - PersistentObjectException
+
+persist vs merge 
+
+Session API
+public <T> T merge(T transientOrDetachedEntity)
+Input - transient Or DetachedEntity (insert | update)
+Input arg stays transientOrDetachedEntity itself.
+Returns persistent entity.
+What wil happen ?
+1. Entity with null ID
+Eg. Emp emp=new Emp(....);
+Emp persistentEmp=session.merge(emp);
+- insert 
+
+2. Entity with not null ID(existing in DB) : 100 emps
+Eg. Emp emp=new Emp(....);
+emp.setId(50l);
+Emp persistentEmp=session.merge(emp);
+-  select , update
+persistentEmp.setSalary(emp.getSalary()+1000);
+tx.commit();
+
+3. Entity with not null ID(not existing in DB) : 100 emps
+Eg. Emp emp=new Emp(....);
+emp.setId(500l);
+Emp persistentEmp=session.merge(emp);
+-  select , insert 
+- NOT RECOMMENDED 
+
+
+
+Solve 
+1. Hard Delete (un subscribe) user details
+i/p - user id
+o/p – message
+
+To delete single record -
+Session API 
+public void delete|remove(Object persistentEntity) throws HibernateException
+- Hibernate simply marks this entity for removal.(REMOVED)
+- It is neither removed from L1 cache nor DB
+Upon commit
+- session.flush() -> auto dirty checking
+ - finds entity marked for removal -> DML: delete (removed from DB)
+
+- session.close() -> L1 is destroyed -> entity is removed from L1 cache.
+ -> entity : TRANSIENT
+
+Further when no of references to transient entity reduce to 0 
+-> elligible for GC 
+-> ending entity life cycle (Does Not Exist)
+
+
+2. Solve 
+- Delete all the users under specified role , paying reg amount < specific amount
+- bulk deletion
+jpql - delete from User u where u.userRole=:role and u.regAmount<:amt
+
+
+New Topics 
+1.	Image Handling
+1.1    Lombok annotations
+2.	Advanced Hibernate
+3.     Discuss Health Care E-R 
+4.	JPA Inheritance (Mapped super class)
+5.	Establish association between entities
+
+1.	Image Handling
+1.1 Save user image in DB		
+i/p - user id , image file name(path)
+o/p – message
+
+Steps 
+1. validate user id
+- session.find(...)
+2. null checking 
+- if not null - persistent entity
+3. validate file
+- exists , readable file
+ convert file -> byte[]
+- use FileUtils method
+4. simply call setter 
+- setImage
+5. tx.commit - update
+
+
+
+1.2 Restore user image from DB
+i/p - user email ,new image file name(path) - where the image from DB will be stored
+o/p – message
+
+Instead of using File I/O methods - 
+Use FileUtils class  from Apache supplied , commons-io.jar
+- add dependency in pom.xml (is already added )
+Methods 
+1.	public static byte[] readFileToByteArray(java.io.File file) throws IOException
+Reads the contents of a file into a byte array. The file is closed afterwards.
+
+2. public static void writeByteArrayToFile(File file,byte[] data) throws IOException
+Writes a byte array to a file creating the file if it does not exist. Closes the file later.
+
+
+2.Use Lombok annotations to reduce boilerplate code from Java classes (typically POJOs)
+Refer - " day9_help\readmes\Regarding Lombok.txt"
+Steps 
+1. Copy supplied lombok.jar under <sts home>
+
+2. Edit SpringToolSuite4.ini
+
+"sts-4.30.0.RELEASE\SpringToolSuite4.ini"
+Check the last  line
+-javaagent:.\lombok.jar
+
+3. Add lombok dependency in pom.xml
+ - force update maven project
+ - Run Maven goals - clean compile
+
+	
+Enter advanced hibernate 
+
+1 Refer to HealthCare E-R
+Any common columns ? Yes
+ - id , creation date , last updated date time
+
+What do columns correspond to in Object world ?
+- fields in Entity classes
+So any OOP solution for reusability ?
+- Inheritance
+
+JPA(Hibernate) Inheritance
+ - Supports 4 different inheritance strategies
+- MappedSuperclass 
+
+Apply Inheritance 
+Steps
+1. Create BaseEntity, as  common abstract | concrete super class
+- All other entities can extend from it.
+- No separate table required for it.
+Add common fields.
+Eg . 
+- id
+- creation date
+- updation TimeStamp
+- version field (used in optimistic locking)
+
+Annotations used 
+- @MappedSuperclass
+ - JPA class level annotation.
+Hibernate annotations (field | property- getter)
+- @CreationTimestamp
+ LocalDate | LocalTime | LocalDateTime
+- @UpdateTimestamp
+ LocalDate | LocalTime | LocalDateTime
+
+
+Eg.
+User extends BaseEntity
+Patient extends BaseEntity
+Doctor extends BaseEntity
+Appointment extends BaseEntity
+Later add @Version 
+- for Optimistic locking
+DiagTest extends BaseEntity
+
+
+2. Association between Entities
+Instead of choosing Patient IS-A User (i.e inheritance)
+- Patient HAS-A User (i.e userdetails)
+Why 
+- In order to extend this to microservices(MS) based architecture , where Patient MS can be designed independently from UserMS
+- Meaning there will different DB for different MS
+- In that case since association (aggregation - weaker asso) will be easier to handle rather than inheritance.
+
+
+3. Uni directional association between entities
+Eg - Doctor HAS-A User (user details)
+Patient HAS-A User  (user details)
+Doctor 1-----> 1 User
+ - uni dir one to one association between Doctor & User.
+
+Possible supported options -
+Patient 1---->1 User
+- uni dir one to one association between Patient & User.
+OR
+User 1---->1 Patient
+- uni dir one to one association between User & Patient
+
+OR
+Patient 1<---->1 User
+- bi dir one to one association between Patient & User.
+
+
+Managing uni dir associations is easier than bi dir association.
+So then how do you choose between
+Patient 1---->1 User
+OR
+User 1---->1 Patient
+
+Design choice - depends upon project's data naviagation requirements.
+i.e do you need to access user details from Patient or vice versa ?
+In our healthcare domain
+- Patient entity will be accessed more often to access user details 
+- Instead of adding User HAS-A Patient Details & then User HAS-A Patient Details
+ what is logically clearer ?
+ 
+Uni dir asscoation between Entities
+Patient 1---->1 User
+
+NOTE - There is no explicit rule in one-one assocation. 
+You can configure ANY  side as the owner of the association.
+What the owning side ?
+- The side containing the physical mapping (FK) .
+Eg. Patient HAS-A User
+In Patient class - extends BaseEntity
+- family history , gender....=> patient specific fields
++
+private User userDetails;//getters & setters
+Configure Patient - as the owning side.
+
+1. Problem - After adding associations , Hibernate throws - MappingException
+Cause - Hibernate can't figure out the type of E-R (i.i is it one-one) or many-one
+Solution - Add Mapping annotations
+Options are 
+@OneToOne
+@OneToMany
+@ManyToOne
+@ManyToMany
+
+1.1 To modify id column name as - patient_id
+ Eg . 
+@AttributeOverride(name = "id", column = @Column(name = "patient_id"))
+- optional annotation
+
+2. Problem - Name of FK was decided by hibernate
+To customize FK 
+- @JoinColumn
+ name , nullable ....
+
+3. hbm2ddl.auto=create
+-> Hibernate drops existing tables & creates new tables , upon application restart (i.e while creating SF)
+- use it in dev phase only
+
+4. Establish uni dir association between
+Doctor 1---->1 User
+
+5. Appointment Entity
+- extends BaseEntity
+- add specific fields (eg. status, time slot...)
+- Add associations
+5.1 Uni dir association from 
+-  Appointment * ------> 1 Doctor (many to one)
+	@ManyToOne
+	@JoinColumn(name="doctor_id",nullable = false)
+        private Doctor myDoctor;
+
+5.2 Uni dir association from Appointment * ------> 1 Patient (many to one)
+	// Appointment * ------> 1 Patient (many to one)
+	@ManyToOne
+	@JoinColumn(name="patient_id",nullable = false)
+	private Patient myPatient;
+
+NOTE
+Hibernate developer has to simply identify the associations , add suitable annotations , actual table creation , PK , FK , join tables , not null constraints etc will be auto added by Hibernate (w/o developer going all the way down to DB level)
+- classic example of abstraction 
+- Hibernate solves the issue of impedance mismatch 
+
+6. Many to many , uni  dir association between 
+Patient *------->*   DiagTest
+
+7.
+Problem -  Hibernate throws MappingException
+Cause - It is unable to figure out entity or non entity & doesn't know one-many or many-many
+Solution
+Add mapping annotation
+@ManyToMany
+private Set<DiagTest> diagTests=new HashSet<>();
+
+8. MUST add 
+- equals & hashCode in DiagTest class.
+- using Lombok annotation
+
+9. To customize name of the join table & col names
+- optionally add
+@ManyToMany
+@JoinTable(name="patients_tests",joinColumns=@JoinColumn(name="patient_id")
+,inverseJoinColumns=@JoinColumn(name="test_id"))
+private Set<DiagTest> diagTests=new HashSet<>();
+
+
+
+Solve objectives
+1.	Register Patient 
+- 
+{
+ "userDetails" : 
+ {
+   fn ,ln ,.........
+ }
+ gender, family history....
+}
+i/p - user details + patient specific details
+o/p - message
+DB action - parent rec - : users , using its PK -> child rec instered in patients table . FK 
+
+2.	Login Patient | Doctor
+ - common login with email , password 
+
+3. Book Appointment
+
+4.  View Upcoming appointments
+
+5. Cancel Appointment
+
+
+Excellent Links  for your reference - 
+https://vladmihalcea.com/optimistic-vs-pessimistic-locking/
+https://thorben-janssen.com/ultimate-guide-association-mappings-jpa-hibernate/

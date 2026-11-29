@@ -1,0 +1,413 @@
+/packers-movers
+├── /public
+│   ├── favicon.ico              # App favicon
+│   ├── logo.png                 # App logo
+│   └── manifest.json            # PWA manifest (Phase 7)
+├── /src
+│   ├── /assets                  # Static assets
+│   │   ├── /images              # Images for UI (e.g., icons, backgrounds)
+│   │   ├── /styles              # Global CSS/Tailwind config
+│   │   │   └── tailwind.css     # Tailwind CSS file
+│   │   └── /fonts               # Custom fonts (if any)
+│   ├── /components              # Reusable UI components (Phase 1)
+│   │   ├── /common              # Generic components
+│   │   │   ├── Button.jsx       # Reusable button component
+│   │   │   ├── Input.jsx        # Reusable input component
+│   │   │   ├── Modal.jsx        # Reusable modal component
+│   │   │   ├── Loader.jsx       # Loading spinner
+│   │   │   └── Toast.jsx        # Notification component (Phase 5)
+│   │   ├── /layout              # Layout components
+│   │   │   ├── Navbar.jsx       # Navigation bar
+│   │   │   ├── Sidebar.jsx      # Sidebar for dashboard
+│   │   │   └── Footer.jsx       # Footer component
+│   │   └── /feature             # Feature-specific components
+│   │       ├── /auth            # Auth-related components (Phase 2)
+│   │       │   ├── LoginForm.jsx
+│   │       │   └── SignupForm.jsx
+│   │       ├── /booking         # Booking-related components (Phase 3)
+│   │       │   ├── BookingForm.jsx
+│   │       │   └── BookingList.jsx
+│   │       ├── /customer        # Customer management (Phase 3)
+│   │       │   ├── CustomerForm.jsx
+│   │       │   └── CustomerList.jsx
+│   │       ├── /staff           # Staff management (Phase 3)
+│   │       │   ├── StaffForm.jsx
+│   │       │   └── StaffList.jsx
+│   │       ├── /vehicle         # Vehicle management (Phase 3)
+│   │       │   ├── VehicleForm.jsx
+│   │       │   └── VehicleList.jsx
+│   │       ├── /branch          # Branch management (Phase 3)
+│   │       │   ├── BranchForm.jsx
+│   │       │   └── BranchList.jsx
+│   │       ├── /payment         # Payment components (Phase 4)
+│   │       │   └── PaymentForm.jsx
+│   │       ├── /dashboard       # Dashboard components (Phase 4)
+│   │       │   ├── AnalyticsChart.jsx
+│   │       │   └── DashboardSummary.jsx
+│   │       └── /settings        # Settings & profile components (Phase 6)
+│   │           ├── ProfileForm.jsx
+│   │           └── SettingsForm.jsx
+│   ├── /context                 # React context for state management (Phase 1)
+│   │   ├── AuthContext.jsx      # Authentication context (Phase 2)
+│   │   └── ThemeContext.jsx     # Dark/Light mode context (Phase 5)
+│   ├── /hooks                   # Custom React hooks (Phase 1)
+│   │   ├── useAuth.js           # Auth-related hooks (Phase 2)
+│   │   ├── useApi.js            # API request hooks
+│   │   ├── useForm.js           # Form handling hooks
+│   │   └── useTheme.js          # Theme toggle hook (Phase 5)
+│   ├── /pages                   # Page components (Phase 1)
+│   │   ├── Home.jsx             # Landing page
+│   │   ├── Login.jsx            # Login page (Phase 2)
+│   │   ├── Signup.jsx           # Signup page (Phase 2)
+│   │   ├── Dashboard.jsx        # Main dashboard (Phase 3)
+│   │   ├── Bookings.jsx         # Bookings page (Phase 3)
+│   │   ├── Customers.jsx        # Customers page (Phase 3)
+│   │   ├── Staff.jsx            # Staff page (Phase 3)
+│   │   ├── Vehicles.jsx         # Vehicles page (Phase 3)
+│   │   ├── Branches.jsx         # Branches page (Phase 3)
+│   │   ├── Payment.jsx          # Payment page (Phase 4)
+│   │   ├── Profile.jsx          # User profile page (Phase 6)
+│   │   ├── Settings.jsx         # Settings page (Phase 6)
+│   │   ├── AdminPanel.jsx       # Admin control panel (Phase 6)
+│   │   ├── NotFound.jsx         # 404 page (Phase 5)
+│   │   └── ErrorBoundary.jsx    # Error boundary component (Phase 5)
+│   ├── /services                # API and external service integrations (Phase 1)
+│   │   ├── api.js               # Axios API client setup
+│   │   ├── authService.js       # Auth API calls (Phase 2)
+│   │   ├── bookingService.js    # Booking API calls (Phase 3)
+│   │   ├── customerService.js   # Customer API calls (Phase 3)
+│   │   ├── staffService.js      # Staff API calls (Phase 3)
+│   │   ├── vehicleService.js    # Vehicle API calls (Phase 3)
+│   │   ├── branchService.js     # Branch API calls (Phase 3)
+│   │   ├── paymentService.js    # Payment API calls (Phase 4)
+│   │   ├── mapService.js        # Google Maps integration (Phase 4)
+│   │   ├── pdfService.js        # PDF export service (Phase 4)
+│   │   ├── emailService.js      # Email notifications (Phase 7)
+│   │   ├── smsService.js        # SMS notifications (Phase 7)
+│   │   └── pushService.js       # Push notifications (Phase 7)
+│   ├── /utils                   # Utility functions and helpers
+│   │   ├── constants.js         # App constants (e.g., API endpoints)
+│   │   ├── formatters.js        # Data formatting (e.g., dates, currency)
+│   │   ├── validators.js        # Form validation helpers
+│   │   └── i18n.js              # Multi-language support (Phase 7)
+│   ├── /routes                  # Route definitions (Phase 1)
+│   │   ├── index.jsx            # Main route configuration
+│   │   └── ProtectedRoute.jsx   # Protected route component (Phase 2)
+│   ├── App.jsx                  # Main App component with router
+│   ├── main.jsx                 # Entry point for Vite
+│   └── index.css                # Global styles
+├── /tests                       # Unit and integration tests (Phase 8)
+│   ├── /components              # Component tests
+│   ├── /hooks                   # Hook tests
+│   ├── /services                # Service tests
+│   └── /pages                   # Page tests
+├── .gitignore                   # Git ignore file
+├── package.json                 # Project dependencies and scripts
+├── vite.config.js               # Vite configuration
+├── tailwind.config.js           # Tailwind CSS configuration
+├── README.md                    # Project documentation
+└── vercel.json                  # Vercel deployment config (Phase 8)
+
+
+packers-and-movers/                             # Monorepo root
+│
+├── website/                                    # Public-facing React app (customers)
+│   ├── public/
+│   │   ├── favicon.ico                         # App favicon
+│   │   ├── logo.png                            # App logo
+│   │   └── manifest.json                       # PWA manifest (optional)
+│   │
+│   ├── src/
+│   │   ├── assets/                             # Static assets for website
+│   │   │   ├── images/                         # Hero, banners, placeholders
+│   │   │   ├── icons/                          # SVG/PNG icons
+│   │   │   ├── fonts/                          # Custom fonts
+│   │   │   └── styles/
+│   │   │       ├── tailwind.css                # Tailwind entry (imports @tailwind)
+│   │   │       ├── globals.css                 # Global overrides, utility classes
+│   │   │       └── variables.css               # CSS variables (colors, sizes)
+│   │   │
+│   │   ├── components/                         # Reusable UI components
+│   │   │   ├── common/                         # Core primitives used everywhere
+│   │   │   │   ├── Button.jsx                  # Reusable button
+│   │   │   │   ├── InputField.jsx              # Standard input wrapper + validation UI
+│   │   │   │   ├── Modal.jsx                   # Generic modal
+│   │   │   │   ├── Loader.jsx                  # Spinner / skeleton
+│   │   │   │   ├── Toast.jsx                   # Notification wrapper
+│   │   │   │   ├── ConfirmDialog.jsx           # Delete/confirm dialog
+│   │   │   │   ├── CommonForm.jsx              # Dynamic form renderer (field schema driven)
+│   │   │   │   └── CommonTable.jsx             # Dynamic table renderer (columns/rows)
+│   │   │   │
+│   │   │   ├── layout/                         # Layout components for website
+│   │   │   │   ├── Navbar.jsx                  # Public navbar (links, auth)
+│   │   │   │   ├── Footer.jsx                  # Footer
+│   │   │   │   └── Layout.jsx                  # Page wrapper (header/footer)
+│   │   │   │
+│   │   │   └── feature/                        # Feature-specific small components
+│   │   │       └── BookingCard.jsx
+│   │   │
+│   │   ├── config/                             # Site-specific configs
+│   │   │   └── appConfig.js                    # Titles, feature flags, etc.
+│   │   │
+│   │   ├── context/                            # Contexts (optional small state)
+│   │   │   ├── BookingContext.jsx              # Booking flow state for website
+│   │   │   └── ThemeContext.jsx                # Light/Dark toggle
+│   │   │
+│   │   ├── hooks/                              # Custom hooks
+│   │   │   ├── useFormHandler.js               # Abstraction over CommonForm
+│   │   │   ├── useFetchData.js                 # Fetch + caching helpers
+│   │   │   └── useDebounce.js
+│   │   │
+│   │   ├── pages/                              # Route-level pages (website)
+│   │   │   ├── Home.jsx                        # Landing page
+│   │   │   ├── Services.jsx                    # Services listing
+│   │   │   ├── Pricing.jsx                     # Pricing page
+│   │   │   ├── Booking.jsx                     # Customer booking flow (uses CommonForm)
+│   │   │   ├── Tracking.jsx                    # Shipment tracking + map
+│   │   │   ├── Payment.jsx                     # Payment success/failure pages
+│   │   │   ├── Login.jsx                       # Customer login (token-based)
+│   │   │   ├── Signup.jsx                      # Customer signup
+│   │   │   ├── Profile.jsx                     # Customer profile / bookings
+│   │   │   ├── Terms.jsx
+│   │   │   └── NotFound.jsx
+│   │   │
+│   │   ├── routes/                             # Route configuration & guards
+│   │   │   ├── index.jsx                       # Router entry (token-free + token-protected)
+│   │   │   ├── ProtectedRoute.jsx              # HOC/Wrapper for token-based routes
+│   │   │   └── PublicRoute.jsx                 # For token-free/public routes
+│   │   │
+│   │   ├── services/                           # API integrations for website
+│   │   │   ├── api.js                          # Axios instance + interceptors (attach token)
+│   │   │   ├── authService.js                  # login/logout/refresh
+│   │   │   ├── bookingService.js
+│   │   │   ├── paymentService.js               # Payment gateway client (Razorpay/Stripe)
+│   │   │   ├── mapService.js                   # Google Maps / geocoding wrappers
+│   │   │   └── emailService.js
+│   │   │
+│   │   ├── store/                              # Redux store (optional) + middleware placeholder
+│   │   │   ├── index.js                        # createStore + applyMiddleware
+│   │   │   ├── rootReducer.js
+│   │   │   ├── rootSaga.js                     # placeholder if using redux-saga
+│   │   │   └── middlewares/
+│   │   │       ├── apiMiddleware.js            # common side-effect handler (thunk/saga bridge)
+│   │   │       └── logger.js
+│   │   │
+│   │   ├── utils/                              # Utilities + validators
+│   │   │   ├── constants.js                    # Role names, status codes, endpoints
+│   │   │   ├── validators.js                   # Field validation helpers (Yup wrappers)
+│   │   │   ├── formatters.js                   # Date, currency formatting
+│   │   │   ├── jwt.js                          # token utilities (parse/expiry)
+│   │   │   └── localStorageUtils.js
+│   │   │
+│   │   ├── i18n/                               # Multi-language support (Phase 7)
+│   │   │   └── index.js
+│   │   │
+│   │   ├── App.jsx                             # Root component (wraps Router + Providers)
+│   │   └── main.jsx                            # Vite entry (imports tailwind.css)
+│   │
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── package.json
+│
+├── admin-panel/                                # Admin dashboard React app (internal)
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   └── logo.png
+│   │
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   └── styles/
+│   │   │       ├── tailwind.css
+│   │   │       ├── globals.css
+│   │   │       └── variables.css
+│   │   │
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   │   ├── CommonForm.jsx               # Reused across all admin forms
+│   │   │   │   ├── CommonTable.jsx              # Reused for lists (staff/bookings/etc.)
+│   │   │   │   ├── ConfirmDialog.jsx
+│   │   │   │   └── FileUploader.jsx             # Document/image uploads
+│   │   │   │
+│   │   │   ├── layout/
+│   │   │   │   ├── Sidebar.jsx
+│   │   │   │   ├── Navbar.jsx
+│   │   │   │   └── DashboardLayout.jsx
+│   │   │   │
+│   │   │   └── feature/                         # feature-specific small components
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Auth/
+│   │   │   │   ├── Login.jsx                    # Admin login (role-based)
+│   │   │   │   └── Logout.jsx
+│   │   │   │
+│   │   │   ├── Dashboard/
+│   │   │   │   ├── DashboardHome.jsx
+│   │   │   │   └── Analytics.jsx
+│   │   │   │
+│   │   │   ├── Directors/
+│   │   │   │   ├── DirectorsList.jsx
+│   │   │   │   └── AddDirector.jsx
+│   │   │   │
+│   │   │   ├── Branches/
+│   │   │   │   ├── BranchList.jsx
+│   │   │   │   └── AddBranch.jsx
+│   │   │   │
+│   │   │   ├── Staff/
+│   │   │   │   ├── StaffList.jsx
+│   │   │   │   └── AddStaff.jsx
+│   │   │   │
+│   │   │   ├── Bookings/
+│   │   │   │   ├── BookingList.jsx
+│   │   │   │   └── BookingDetails.jsx
+│   │   │   │
+│   │   │   ├── Vehicles/
+│   │   │   ├── Payments/
+│   │   │   ├── Accounts/
+│   │   │   ├── Reports/
+│   │   │   ├── Settings/
+│   │   │   └── NotFound.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── authService.js
+│   │   │   ├── directorService.js
+│   │   │   ├── branchService.js
+│   │   │   ├── staffService.js
+│   │   │   ├── bookingService.js
+│   │   │   ├── paymentService.js
+│   │   │   └── reportService.js
+│   │   │
+│   │   ├── store/
+│   │   │   ├── index.js
+│   │   │   ├── rootReducer.js
+│   │   │   ├── rootSaga.js                       # If using redux-saga
+│   │   │   └── slices/                           # If using redux-toolkit slices
+│   │   │       ├── authSlice.js
+│   │   │       └── bookingSlice.js
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── AppRouter.jsx
+│   │   │   └── ProtectedRoute.jsx                # role-based route guard
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── validators.js
+│   │   │   ├── permissions.js                     # roles & permission checks
+│   │   │   ├── jwt.js
+│   │   │   └── localStorageUtils.js
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── tailwind.config.js
+│   └── package.json
+│
+├── shared/                                       # Shared code between website & admin-panel
+│   ├── hooks/
+│   │   ├── useAuth.js                             # shared auth logic
+│   │   └── useWindowSize.js
+│   │
+│   ├── utils/
+│   │   ├── formatters.js
+│   │   ├── constants.js                            # central constants (roles, statuses)
+│   │   └── apiErrorHandler.js
+│   │
+│   └── components/                                 # truly cross-app small components
+│       └── Icon.jsx
+│
+├── tests/                                         # Global tests (optional separate test setups)
+│   ├── website/                                   # website tests
+│   └── admin-panel/                               # admin tests
+│
+├── infra/                                         # infra & deployment helpers
+│   ├── docker/                                    # Dockerfiles, compose
+│   │   ├── Dockerfile.website
+│   │   ├── Dockerfile.admin
+│   │   └── docker-compose.yml
+│   ├── cicd/
+│   │   ├── github/
+│   │   │   └── node-ci.yml                        # sample GitHub Actions for build/test/deploy
+│   │   └── vercel.json
+│   └── nginx/                                     # example Nginx conf for prod
+│
+├── docs/                                          # Project documentation & API specs
+│   ├── architecture.md
+│   ├── api-specs.md
+│   └── onboarding.md
+│
+├── .env.example                                   # env template (do not commit secrets)
+├── .gitignore
+├── package.json                                   # monorepo script runner (optional)
+├── README.md
+└── scripts/                                       # helper scripts (seed, migrations)
+    ├── seed-db.js
+    └── generate-skeleton.js
+
+
+
+Quick explanations — where key flows live (short & specific)
+
+Login / Logout / Role-based auth
+
+admin-panel/src/pages/Auth/Login.jsx and website/src/pages/Login.jsx implement UI.
+
+Token handling & refresh: */src/services/authService.js + */src/services/api.js sets axios interceptors to attach tokens.
+
+Token utilities: */src/utils/jwt.js (parse, isExpired).
+
+Guards: */src/routes/ProtectedRoute.jsx enforces token+role checks (redirect to Login if invalid).
+
+Global auth state: */src/context/AuthContext.jsx or Redux authSlice.js.
+
+Token-based vs Token-free routing
+
+ProtectedRoute.jsx = token-based (private).
+
+PublicRoute.jsx (website) = token-free / open pages.
+
+Both routers are configured at */src/routes/index.jsx or AppRouter.jsx.
+
+CommonForm & CommonTable
+
+*/src/components/common/CommonForm.jsx renders fields based on metadata passed from pages.
+
+*/src/components/common/CommonTable.jsx accepts columns, rows, actions and manages pagination / sorting.
+
+Redux + Saga / Thunk
+
+*/src/store/index.js wires store with middleware.
+
+rootSaga.js exists as a placeholder; if you choose saga, implement sagas here; if thunk, replace middleware and use action creators accordingly.
+
+slices/ folder supports redux-toolkit if you go that route.
+
+Validation
+
+Centralized validators in */src/utils/validators.js (recommend using Yup and wrapper helpers to generate schema from CommonForm metadata).
+
+Maps / Payments / PDF
+
+Integration services live under */src/services/mapService.js, paymentService.js, pdfService.js.
+
+UI for these features exists in pages/ (Booking/Tracking/Payment) and small components for map pickers and payment widgets.
+
+Tailwind & CSS
+
+tailwind.css imported in main.jsx. Use Tailwind utility classes for responsiveness.
+
+Put global overrides (fonts, complex media queries) in globals.css.
+
+Avoid per-component CSS files unless a component has very specific non-Tailwind needs; prefer using variables.css for CSS variables if necessary.
+
+Shared
+
+Put cross-app code in shared/ (hooks, small components, constants) to avoid duplication.
+
+Deployment & Infra
+
+infra/ contains Docker, CI templates, Nginx configs; vercel.json or GitHub actions included to ease deployment.
+
+Final checks — what I added beyond your provided diagram

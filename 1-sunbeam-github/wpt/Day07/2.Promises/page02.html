@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>then..catch</title>
+    <script src="./promisebasedinternallibrary.js"></script>
+</head>
+
+<body>
+    <button onclick="getData()">get Data</button>
+    <script>
+        function getData() {
+            getEmployees()
+                .then((data) => {
+                    console.log(data)
+                    return getDepartments()
+                }).then((data) => console.log(data))
+                .catch((error) => alert(error.error))
+
+        }
+    </script>
+</body>
+
+</html>

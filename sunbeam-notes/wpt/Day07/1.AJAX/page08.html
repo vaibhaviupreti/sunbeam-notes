@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetch..async..await-reqres</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        img {
+            width: 100px;
+            height: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button onclick="getUsers()" class="btn btn-primary m-3">Get Data</button>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>uid</th>
+                    <th>name</th>
+                    <th>email</th>
+                    <th>profile photo</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+    <script>
+        async function getUsers() {
+            const tbody = document.getElementById('tbody')
+            try {
+                const response = await fetch('https://reqres.in/api/users', { headers: { 'x-api-key': 'reqres-free-v1' } })
+                const data = await response.json()
+                const userData = data.data
+                for (u of userData) {
+                    const row = `<tr>
+                            <td>${u.id}</td>
+                            <td>${u.first_name}</td>
+                            <td>${u.email}</td>
+                            <td><img src="${u.avatar}"></td>
+                            </tr>`
+                    tbody.innerHTML += row
+                }
+            } catch (error) {
+                console.log(error)
+            }
+        }
+    </script>
+</body>
+
+</html>

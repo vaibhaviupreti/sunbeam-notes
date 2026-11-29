@@ -1,0 +1,221 @@
+1. To Create object of class Employee on stack which of the following syntax is correct.
+Answers
+1. Employee *emp=new Employee();
+2. Employee emp=new Employee();
+3. Employee emp;//answer
+4. None
+
+2. C++ abstract class can contain
+Answers
+1. Pure virtual function
+2. Non-virtual function
+3. Only pure virtual function
+4. pure virtual,non-virtual function,virtual function-answer
+
+3. if able to create an object  of class it is called as _____ class.
+Answers
+1. abstract
+2. concrete-answer
+3. pure abstract
+4. none of above//selected by me
+
+4. Which option is true about the catch block in exception handling?
+    I.   one try block should have at least one catch block.
+    II.  one try block can have multiple catch blocks.
+    III. every try block must have a generic catch.
+    IV.  generic block should be the last catch block.
+Answers
+1. Only III
+2. Both I and II
+3. Both I and IV
+4. I, II and IV-answer
+
+5. What do you mean by down casting ?
+Answers
+1. Storing address of derived class object into base class pointer.
+2. Storing address of derived class object into derived class pointer.
+3. Storing address of base class object into base class pointer.
+4. Storing address of base class object into derived class pointer.-answer
+
+6. class A 
+{};
+class B: public A
+{};
+class C: public B
+{};
+class D: public C
+{};
+
+Which is the type of inheritance in given code ?
+Answers
+1. Multiple
+2. Hybrid
+3. Hierarchical
+4. Multilevel-answer
+
+7. class xyz: public abc,public mnp{}; this is called as
+Answers
+1. Multilevel inheritance
+2. Multiple inheritance-answer
+3. Hybrid inheritance
+4. Hierarchical Inheritance
+
+8. procedure oriented programs are divided into small code units called as ------.
+Answers
+1. functions-answer
+2. class
+3. data types
+4. macro
+
+9. How to calculate the size of an object of the class in cpp ?
+Answers
+1. sum of the size of all non static data members of that class.-answer
+2. sum of the size of all static data members of that class.
+3. sum of the size of all static and non static data members of that class.
+4. sum of the size of all non static data members and member functions of that class.//selected by me
+
+10. When we create object like(e.g Student *student =new Student();) then it is stored object on
+Answers
+1. Stack
+2. Heap-answer
+3. Both A & B
+4. None of the above
+
+11. Friend function speically is used for
+Answers
+1. to access private data memeber of different class-answer
+2. to avoid private data memeber of different class
+3. Both A & B
+4. None of the above
+
+12. Following keyword is used before a function in a base class to be overridden in derived class in C++
+Answers
+1. override
+2. virtual-answer
+3. new override
+4. new
+
+13. Procedure oriented languages follow a -------- approach.
+Answers
+1. Top-down-answer
+2. Bottom-up
+3. Top-down and Bottom-up
+4. None of above
+
+14. If you want to write multiple functions in a class with same name, then what C++ feature will you use?
+Answers
+1. Function overriding//selected by me
+2. Encapsulation
+3. Function overloading-answer
+4. None
+
+15. #include<iostream>
+using namespace std;
+void SWAP(int &n1, int n2)
+{
+    n1=n1*n2;
+    n2=n1/n2;
+    n1=n1/n2;   
+}
+int main()
+{
+    int no1=-1, no2=-2;
+    cout<<" no1="<<no1<<" no2="<<no2<<endl;
+    SWAP(no1, no2);
+    cout<<" no1="<<no1<<" no2="<<no2<<endl;
+    return 0; 
+}
+
+Answers
+1. no1=-1 no2=-2    no1=-2 no2=-2 //answer
+2. no1=-1 no2=-2    no1=-2 no2=-1
+3. no1=-1 no2=-2    no1=-1 no2=-2
+4. no1=-1 no2=-2    no1=-1 no2=-1
+
+16. #include<iostream>
+int main()
+{
+    int x=10,y=0;
+    try
+    {
+        int res=x/y;
+        std::cout<<"res::"<<res<<std::endl;
+    
+    }
+    catch(int)
+    {
+        std::cout<<"Enter Other Than 0"<<std::endl;
+    }
+    catch(...)
+    {
+        std::cout<<"can not divide by zero"<<std::endl;
+    }
+    return 0;
+}
+Answers
+1. program abnormally terminated(run time error).//answer
+2. Enter Other Than 0
+3. can not divide by zero//selected by me
+4. it continues with the code below the catch block.
+
+17. #include<iostream> 
+using namespace std; 
+#include<stdlib.h>
+namespace NPoint
+{
+    class Point 
+    { 
+        int xPosition;
+        int yPosition;
+        public:
+        Point() 
+        { 
+            xPosition=100;
+            yPosition=200;
+            cout << "parameterless constructor called"; 
+        } 
+        void Print()
+        {
+            cout<<"this->xPosition="<<this->xPosition<<endl;
+            cout<<"this->yPosition="<<this->yPosition<<endl;
+
+        }
+    };
+} 
+using namespace NPoint;
+int main() 
+{ 
+   Point *ptr= new Point;
+   return 0; 
+}
+How to access Print member function on pointer ptr?
+Answers
+1. ptr->Print();
+2. (*ptr).Print();
+3. ptr.Print();
+4. both ptr->Print(); and (*ptr).Print();//answer
+
+18. What is true about templates?
+  I.   we can write templates for functions
+  II.  we can write templates for classes.
+  III. we can write templates in multiple files.
+  IV.  we can not write templates in multiple files.
+Answers
+1. I, II and IV.//answer
+2. I and II.
+3. I, II and III.//selected by me
+4. Only II
+
+19. Inheritance is used for achieving ...
+Answers
+1. Class Re-usability
+2. Creating a hierarchy of classes
+3. Extendibility
+4. All of Above//answer
+
+20. cout is a/an
+Answers
+1. operator
+2. function//selected by me
+3. object//answer
+4. macro

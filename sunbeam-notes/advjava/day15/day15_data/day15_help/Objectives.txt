@@ -1,0 +1,120 @@
+1. Complete User REST API
+- update
+
+
+2. Patient Login / Doctor Login(User Login)  common
+
+URL - http://host:port/users/signin
+Method - POST  (for security , JWT generation, JSON payload)
+Eg . Patient Logs in 
+Payload - email , password  
+Success Resp -Sc 200 |201  Auth Resp (user id ,name, email , role , message)
+Failure Resp - SC 401 ApiResp DTO(status :  failure , timestamp , message)
+
+3. Front end(Patient dashboard)  makes a call to backend with user id 
+i/p user id
+o/p Patient Specific Details
+
+
+
+/*
+	 * Design API end point in Patient controller
+	 * Desc -Get Patient Specific Details
+      URI -/patients/{userId}
+      Method - GET 
+      path variable(URI template var) 	 
+*  Response - ResponseEntity<?>
+	 * error resp - SC 404 (in case of invalid user id) + Api resp (DTO) - err mesg
+	 * success - SC 200 + Patient DTO
+	 */
+
+
+
+
+4. Book Appointment
+Request Payload -   
+{
+  "patientId": 3,
+  "doctorId": 5,
+  "appointmentDateTime": "2025-11-05T10:30:00",
+ }
+Resp SC 201
+{
+  "appointmentId": 10,
+  "doctorName": "Dr. Priya Sharma",
+  "appointmentDateTime": "2025-11-05T10:30:00",
+  "status": "SCHEDULED",
+  "message": "Appointment booked successfully appointment id ...."
+}
+
+Error Resp SC 400 | 404
+Api Response - with error message.
+
+/*
+	 * Design API end point in Appointmentcontroller
+	 * Desc -Book Patient's Appointment
+      URI -/appointments
+      Method - POST 
+      Payload - request body - request DTO (patientId , docId, datetime)	 
+*  Response - ResponseEntity<?>
+	 * error resp - SC 400 (invalid doc id | patient id | unavailable appointement) Api resp (DTO) - err mesg
+	 * success - SC 201 + resp dto ( appointmentid , doctorName
+  "appointmentDateTime"  "status": "SCHEDULED",
+  "message")
+	 */
+
+
+
+5. List Upcoming patient appointments
+
+URL - http://host:port/appointments/patients/{patientId}/upcoming
+Method - GET
+Path var- patient id
+Response - list of upcoming appointment dtos
+Eg .
+[{
+    "appointmentId": 1,
+    "appointmentTS": "2025-11-08T10:30:00",
+    "firstName": "Rajiv",
+    "lastName": "Mehta"
+ }]
+
+5.1 
+Instead of writing full service layer , Rest Controller & testing it with postman|swagger
+- Create a unit test to test DAO (Repo) layer's method
+1. Add dependency 
+- Already added by Spring Boot
+- spring-boot-starter-test
+- Ready made support for JUnit & Mockito(testing frameworks)
+2. Create Test Case (class)
+- under <src>/<test>/<java>
+3. Add suitable annotations & dependencies
+
+4. Add test method
+- @Test 
+ - to declare testing method
+
+
+
+6. Patient Registration
+Request -DTO (reg request dto)
+{
+  "userDetails": {
+    "firstName": "string",
+    "lastName": "string",
+    "email": "string",
+    "password": "string",
+    "phone": "string",
+    "dob": "string",
+    "regAmount": 0
+  },
+  "gender": "MALE",
+  "bloodGroup": "A_POSITIVE",
+  "familyHistory": "string"
+}
+
+Resp 
+Api Resp with success | error message
+
+
+

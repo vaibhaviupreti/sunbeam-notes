@@ -1,0 +1,36 @@
+# Functional and non-functional requirements. 
+blueprint for the software..
+..serving as a contract between stakeholders and the development team to ensure the final product aligns with user needs and project goals.  
+
+activities: 
+-----------
+https://www.geeksforgeeks.org/software-engineering/activities-involved-in-software-requirement-analysis/
+//refer this doc to write details.................
+
+problem recognization
+evaluation and synthesis
+modeling 
+specification
+review
+
+SRS Format
+----------
+https://www.geeksforgeeks.org/software-engineering/software-requirement-specification-srs-format/
+
+General description
+Functional Requirements
+Interface Requirements
+Performance Requirements
+Design Constraints
+Non-Functional Attributes
+Preliminary Schedule and Budget
+Appendices
+Uses of SRS document
+FAQs on SRS Format
+Conclusion
+
+what if a new packers and movers comes into the market then how will it sustain first when the big giants already have their claws on the market? secondly what should new one do so that it can rise higher than the existing ones?
+
+packers and movers ppt data
+
+https://www.slideshare.net/slideshow/business-idea-movers-and-packers/244842489#3

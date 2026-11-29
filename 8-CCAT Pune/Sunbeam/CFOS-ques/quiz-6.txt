@@ -1,0 +1,137 @@
+1. A Page Fault occurs ?
+Answers
+1. When the requested page is not in the main memory //ans
+2. When the requested page is in the main memory
+3. When the process enters in blocked state
+4. When the process is in ready state
+
+2. Solution on Starvation is
+Answers
+1. Aging//ans
+2. Caching
+3. Slicing
+4. Priortization
+
+3. What is the full name of FAT?
+Answers
+1. File attribute table
+2. File allocation table//ans
+3. Font attribute table
+4. Format allocation table
+
+4. Which file system is commonly used in Windows operating systems?
+Answers
+1. Unix File System
+2. Fourth Extended File System
+3. New Technology File System//ans
+4. Hierarchical File System Plus
+
+5. Which of the following Primary Input Device?
+Answers
+1. Mouse
+2. Keyboard//ans
+3. Monitor
+4. Scanner
+
+6. In Computer system architecture Address bus is __________ .
+Answers
+1. Unidirectional//ans
+2. Bidirectional
+3. Full Duplex
+4. None of the above
+
+7. In volatile memory The contents of memory are retained even after power is OFF.
+Answers
+1. True
+2. False//ans
+
+8. When we select any scheduling algorithm which response time must be as ________ as possible.
+Answers
+1. Moderate
+2. High
+3. Very High
+4. Minimum//ans
+
+9. Consider LRU Page Replacement algorithm with page referenced 1 2 3 4 1 2 5 1 2 3 4 5 with 3 frames ,find no of page   fault?
+Answers
+1. 4
+2. 5
+3. 6
+4. 10//ans
+
+10. Consider Optimal Page Replacement algorithm with page referenced 1 2 3 4 1 2 5 1 2 3 4 5 with 4 frames ,find no of page fault?
+Answers
+1. 4
+2. 5
+3. 6//ans
+4. 7
+
+11. Consider the following example and Using Round-Robin Scheduling algorithm find the Average Turnaround time of process.(Time Quantum = 10)
+Answers
+1. 45
+2. 55//ans
+3. 50
+4. 35
+
+12. Consider the following example and using  FCFS scheduling algorithm find the avg. waiting time of process
+Answers
+1. 4//ans
+2. 10
+3. 13
+4. 6
+
+13. In a time-sharing operating system, the response time is usually:
+Answers
+1. 1 second
+2. Less than 1 second//ans
+3. More than 1 second
+4. None of the above
+
+14. One that is not an operating system mode is
+Answers
+1. user mode
+2. kernel mode
+3. supervisor mode
+4. command mode//ans
+
+15. What is the primary function of the scheduler in an operating system?
+Answers
+1. To manage hardware resources
+2. To allocate CPU time to processes//ans
+3. To handle memory management
+4. To provide file system services
+
+16. What is Direct Memory Access (DMA)?
+Answers
+1. A method of accessing memory directly by the CPU
+2. A technique for improving memory allocation
+3. A method where peripheral devices access memory independently of the CPU //ans
+4. A type of memory fragmentation
+
+17. What is the process control block?
+Answers
+1. A data structure used by the operating system to store information about processes//ans
+2. A data structure used by the operating system to store information about File.
+3. A hardware register
+4. A part of the memory management unit
+
+18. In which scheduling algorithm does each process receive a fixed time slice or quantum?
+Answers
+1. First-Come, First-Served
+2. Round Robin//ans
+3. Shortest Job Next
+4. Priority Scheduling
+
+19. In a virtual memory system, which of the following conditions can lead to thrashing?
+Answers
+1. High CPU availability
+2. Low page fault rate
+3. High page fault rate//ans
+4. Low memory usage
+
+20. What is the purpose of a page table?
+Answers
+1. To manage file system operations
+2. To map virtual addresses to physical addresses//ans
+3. To handle network communication
+4. To schedule CPU operations

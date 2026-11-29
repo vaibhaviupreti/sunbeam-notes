@@ -1,0 +1,18 @@
+1.Write a structure Student with following members:  
+     string name; bool gender;  int age; 
+int std;  char div; double marks; 
+ Provide following functionality: 
+  Default constructor(?) 
+  Parameterized constructor 
+  Get and Set methods 
+  AcceptDetails() method to accept data from console. 
+  PrintDetails() method to print data to console. 
+ Check the default access specifier for members of structure. 
+ Keep all data members private and all member functions public. 
+
+
+
+Create a C# application using Class Library Template to demonstrate inheritance between Product and ElectronicsProduct classes.
+The base class Product should have properties like ProductId, ProductName, and Price.
+The derived class ElectronicsProduct should include Brand and WarrantyInYears and override a DisplayInfo() method to show all details.
+Test both classes in a console application by creating their objects and displaying their information.

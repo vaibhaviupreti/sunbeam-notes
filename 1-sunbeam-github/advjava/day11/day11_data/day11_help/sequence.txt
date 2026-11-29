@@ -1,0 +1,77 @@
+Q & A
+1. Revise 
+org.hibernate.LazyInitializationException 
+
+Triggers
+one->many
+many->many
+Eg . Doctor 1->m Appointment
+Doctor doctor=session.find(Doctor.class , doctorId);//select - doctors | users | appointments
+Ans - doctors,users (Doctor 1-->1 User => eager)
+Ans - doctors 
+@OneToOne(fetch=FetchType.LAZY)
+private User userDetails;
+
+Doctor doctor=session.find(Doctor.class , doctorId);//select - doctors | users | appointments
+Ans - doctors
+
+DAO returns doctor entity (DETACHED) to the caller(Tester)
+Tester
+Doctor doctor=dao.getDocDetails(docId);
+sop(doctor);//1
+sop(doctor.getUserDetails());//2 - LazyInitExc
+doctor.getAppointments().forEach(System.our::println);//3
+
+Solutions to avoid LazyInitExc (one-many)
+1. Change fetch type - EAGER
+Eg. In Doctor Entity class
+@OneToMany(mappedBy="myDoctor",cascade=CascadeType.ALL, fetch=FetchType.EAGER)
+private List<Appointment> appointments=new ArrayList<>();
+Use case - size of the many is small
+Eg - User HAS-A Roles | BankCustomer HAS-A BankAccounts | Student HAS-A Courses
+In case of size of many is larger(Category  HAS-A Products)
+ - results into performance hit !!!!!!!!!!
+
+OR
+
+2. Keep fetch=FetchType.LAZY (default)
+Add DAO layer solution 
+- Simply access the size of the collection , before closing the session.
+Eg. doctor.getAppointments().size();
+- Hint to hibernate to init the collection (select - appointments table)
+- mutilple select queries !!!!
+
+OR
+
+3. Use join fetch (JPQL)
+Eg . solve 
+i/p - dept name (unique)
+o/p - dept details + emp details (in a single join query)
+Given - Department 1<----->* Employee
+JPQL - select d from Department d left join fetch d.employees  where d.name=:nm
+- left outer join
+
+Given 
+Department 1----->* Employee
+Department 1<-----* Employee
+Efficient  - many(FK: owning)->one 
+why - many side : owning side , hibernate doen't have to fire additional select query to reach the owning side.
+
+Eg . solve 
+i/p - dept name (unique)
+o/p -  emp details from sepcified dept 
+Given - Department 1<-----* Employee
+jpql - select e from Employee e where e.myDept.name=:nm
+
+
+2. JPA value types
+- "day11_data\day11_help\hibernate\Entity vs Value Types.png"
+
+Enter Spring
+
+Refer to 
+- spring_sequence.txt
+
+
+ 
+

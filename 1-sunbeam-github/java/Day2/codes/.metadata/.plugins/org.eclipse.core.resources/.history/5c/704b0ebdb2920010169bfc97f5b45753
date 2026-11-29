@@ -1,0 +1,29 @@
+
+public class Program {
+
+	public static void main(String[] args) {
+		
+	}
+	
+	
+	public static void main1(String[] args) {
+		String course = "DAC";  
+		
+		switch (course) {
+		case "DAC":
+			System.out.println("DAC");
+			break;
+		case "DBDA":
+			System.out.println("DBDA");
+			break;
+		case "KDAC":
+			System.out.println("KDAC");
+			break;
+	
+		default:
+			break;
+		}
+
+	}
+
+}

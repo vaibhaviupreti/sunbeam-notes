@@ -1,0 +1,320 @@
+Today’s Objectives
+Q & A
+
+1.Revise through Code ,in emp based organization.
+
+Are there any common fields ? 
+- id , cr date , update TS
+
+1. Add these common fields in base class
+- abstract | concrete
+- @MappedSuperclass
+- BaseEntity
+
+2. Other JPA Inheritance strategies
+- later
+
+Establish below association mappings
+Department 1<------* Employee
+uni dir , many->one 
+
+Department - one , parent
+
+Employee - many , child , owning (FK)
+
+class Department extends BaseEntity
+-name (unique)
+-loacation
+
+
+class Employee extends BaseEntity
+- email, name, salary 
++
+private Department myDepartment;
+Problem - MappingException
+Cause - Hibernate can't distinguish between one-one | many one
+Soln - add annotation
+
+//Employee *------>1 Departmrnt
+@ManyToOne //owning side
+@JoinColumn(name="dept_id",nullable=false)
+private Department myDepartment;
+
+
+
+
+Employee 1------>1  Address
+
+Employee class
+......+
+//Employee 1------>1  Address
+@OneToOne
+@JoinColumn(name="addr_id")
+private Address empAddress;
+
+Address extends BaseEntity
+street......
+
+
+Employee *<------*  Project
+uni dir many - many
+
+class Project extends BaseEntity
++
+@ManyToMany
+@JoinTable(name="project_emps", joinColumns=@JoinColumn(name="project_id")
+,inverseJoinColumns=@JoinColumn(name="emp_id"))
+private Set<Employee> employees=new HashSet<>();
+
+
+2. Continue with below  objectives
+ Register Patient 
+ i/p - complete Patient details , including user details
+o/p - message
+
+
+
+
+
+
+2.1 Any problem ?
+ Problem - org.hibernate.PropertyValueException
+Cause - No link esatblished between Patient & User 
+(userDetails - null) -> hibernate tries to add FK - null - failes due to not null constraint
+Soln - Establish the link in entities (object world)
+ - call setter
+
+
+2.2 Even after setting the link 
+ Problem - 
+Exception -  org.hibernate.TransientPropertyValueException: Not-null property references a transient value - transient instance must be saved before current operation for entity com.healthcare.entities.Patient.userDetails -> com.healthcare.entities.Use
+
+Cause - While saving patient details , hibernate came across , transient entity (i.e userDetails)
+Solution - EXPLICITLY save user details first (i.e session.persist(patient.getUser()) & then patient details.
+DB Action - parent rec inserted -> uses user's PK as FK & creates child rec.
+
+
+2.3 Instead of EXPLICITLY saving first user  details(parent rec) -> patient details(child) 
+how to tell hibernate to perform this automatically ?
+Solution - Use cascading (in the JPA & not at the table level)
+What is it ?
+It is the ability to propagate any changes from the source entity -> associated target entity (Eg. Patient -> User)
+ - To simplify DAO layer & to reduce boiler plate code.
+
+How ?
+ use attribute of @OneToOne | @OneToMany | @ManyToMany
+cascade=CascadeType[] : data type
+Default value - no cascading
+CascadeType - Enum in JPA(jakarta.persistence)
+with constants - ALL, PERSIST,MERGE,REMOVE,REFRESH,DETACH
+So to cascade ALL opeartions from source entity -> associated target entity
+Eg. In Patient class
+@OneToOne(cascade=CascadeType.ALL)
+@JoinColumn....
+private User userDetails;
+
+
+
+Lab work 
+Hard delete Patient details
+i/p - patient id
+o/p - mesg
+DB action - first patient rec & then user rec should be deleted.
+
+
+ 
+3.	Common Login Patient | Doctor | Admin
+ -  i/ps - email , password 
+ -  o/p : user details or error
+
+3.1 After patient login -> redirect(useNavigate) 
+-> Patient Dashboard
+Display Patient specific Details
+i/p  - user id
+o/p - Patient specific Details (blood grp , family history , gender)
+Hint - Patinet DAO
+session.find(Patient.class,userId);//WRONG!!!!!!!!!!!!!
+
+select p from Patient p  where p.userDetails.id=:userId
+
+4. Book Appointment
+i/p - doctor id , patient id , appointment TS
+o/p - message
+
+1st draft -
+assume appointment slot is available
+
+Use - Appointment dao here.
+
+
+4.1 Check if doctor is available 
+Use More practical approach
+Assume - appointment time slot=30 min
+Then generate the logic
+Eg . If you want to book appoinment at 10'o clock
+appointmentTime >= 9:30 & appointmentTime < 11:00
+- Appointment DAO
+docId , appointmentTS
+
+start = appointmentTS.minusMins(30);//9:30
+end = appointmentTS.plusMins(30);//10:30
+
+jpql - select a.id from Appointment a
+        where a.myDoctor.id=:did and
+          a.status = :sts and
+          a.appointmentDateTime >= :start and
+ 	  a.appointmentDateTime  < :end
+ list not empty - doc un available
+   
+4.2 If available , book appointment.
+
+Problem - From BookAppointment -> checking doc's availability
+Hibernate throws exception - TransactionException
+Cause - Hibernate DOES NOT support nested transactions
+Solution - Begin only single transaction in BookAppointment & continued with the SAME transaction in checking doc's availability
+
+5.  View Upcoming appointments for patient 
+i/p - patient id 
+o/p - list of scheduled appointments (appointment id , TS , doc name )
+ ordered asc as per appointment TS
+			
+
+
+6. Cancel Appointment (Lab work)
+i/p - appointment id , patient id (only for extra validation - patient should be able to cancel its own appointment)
+o/p - message  
+
+
+
+7. Establish bi dir association between Doctor & Appointment
+
+Doctor 1<------>* Appointment
+In Doctor class
+- 
+@OneToMany
+private List<Appointment> appointments=new ArrayList<>();
+
+Problem - In above bi dir association (Doctor 1<------>* Appointment)
+- Hibernate creates EXTRA join table , with doctor_id & appointment_id as composite PK + FK 
+
+Cause - In a bi dir association , hibernate can't figure out
+- which is the owning side (having FK)
+- which is the non owning side i.e inverse side (not having FK)
+
+In one-many association
+one - inverse
+many - owning 
+
+Solution 
+Add new attribute mappedBy in @OneToMany
+Eg . 
+@OneToMany(mappedBy="name of the field as it appers in owning side : myDoctor", cacade=CascadeType.ALL)
+private List<Appointment> appointments=new ArrayList<>();
+
+
+Solve 
+Department 1<---->* Employee
+Given - 
+ Department extends BaseClass
+- name , location
+@OneToMany(mapedBy="myDept",....)
+private List<Emp> emps=new ArrayList<>();
+
+Emp extends BaseClass
+- name , email, salary,.....
+//Emp *---->1 Dept
+@ManyToOne
+@JoinColumn(name="dept_id",nullable=false)
++ private Department myDept;
+
+
+
+8. Solve
+Can you get list of doctor's upcoming appointments in
+-uni dir association (Appointment   *->1 Doctor)
+-bi dir association (Appointment   *<->1 Doctor)
+- both of above 
+- none of above
+
+A - both of above
+uni dir association (Appointment   *->1 Doctor)
+JPQL - 
+
+
+9. Solve 
+bi dir association (Appointment   *<->1 Doctor)
+ Display doctor + list of doctor's upcoming appointments in bi dir association
+i/p - doctor id
+o/p - List<Appointment>
+
+Problem 
+In above case , Hibernate throws 
+- LazyInitializationException , while accessing - appointment details
+Cause
+- JPA (Hibernate) supports default data fetching policies
+one -one : EAGER
+one-many : LAZY
+many-one : EAGER
+many-many : LAZY
+
+In this case one -> many (LAZY)
+=> When you fire a select query on the doctors table (session.find)
+ , Hibernate DOES NOT auto fetch the data from appointments table.
+Why this behavior - for better performance !
+- Hibernate uses a Proxy pattern (using byte-buddy jar) , to represent
+ - un fetched data from DB
+Any time , you are accessing un fetched data (Proxy) , outside the session scope
+- Hibernate throws LazyInitException.
+
+
+Solution
+1. Entity layer solution
+- Change fetching policy from LAZY->EAGER
+- Add fetch=FetchType.EAGER , in @OneToMany
+
+Use case - 
+when the size of many is small.
+
+OR
+
+2. Keep fetching policy LAZY (default)
+- Create DAO layer solution
+Add 2 methods
+- Fetch doctor details
+- Fetch doctor + appointment details
+  - Simply Access size of the collection , within session scope (i.e before commit)
+ 
+Dis advantage -
+Getting complete data (doctor + appointments) in multiple queries.
+
+
+OR
+
+3. Use "join fetch" in JPQL
+jpql- select d from Doctor d left join fetch d.appointments where d.id=:docIdolve 
+
+
+
+10. Excellent Links  for your reference - 
+https://vladmihalcea.com/optimistic-vs-pessimistic-locking/
+https://thorben-janssen.com/ultimate-guide-association-mappings-jpa-hibernate/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

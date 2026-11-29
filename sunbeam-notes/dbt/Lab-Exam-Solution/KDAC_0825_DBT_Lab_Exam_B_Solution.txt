@@ -1,0 +1,285 @@
+1. Display employee names and job titles working in department 20.
+
+   SELECT ename, job FROM emp WHERE deptno = 20;
+
+   +-------+---------+
+   | ename | job     |
+   +-------+---------+
+   | SMITH | CLERK   |
+   | JONES | MANAGER |
+   | SCOTT | ANALYST |
+   | ADAMS | CLERK   |
+   | FORD  | ANALYST |
+   +-------+---------+
+   5 rows in set (0.00 sec)
+
+======================================================================================================================================
+2. Display of List employees with their hire date formatted as 'DD-MMM-YY' and hired before 1982.
+
+   SELECT 
+   ename AS Employee_Name,
+   DATE_FORMAT(hire, '%d-%b-%y') AS Hire_Date
+   FROM emp
+   WHERE hire < '1982-01-01';
+
+   +---------------+-----------+
+   | Employee_Name | Hire_Date |
+   +---------------+-----------+
+   | SMITH         | 17-Dec-80 |
+   | ALLEN         | 20-Feb-81 |
+   | WARD          | 22-Feb-81 |
+   | JONES         | 02-Apr-81 |
+   | MARTIN        | 28-Sep-81 |
+   | BLAKE         | 01-May-81 |
+   | CLARK         | 09-Jun-81 |
+   | KING          | 17-Nov-81 |
+   | TURNER        | 08-Sep-81 |
+   | JAMES         | 03-Dec-81 |
+   | FORD          | 03-Dec-81 |
+   +---------------+-----------+
+   11 rows in set (0.01 sec)
+
+======================================================================================================================================
+3. Display the year and count of employees hired in each year, sorted by year in ascending.
+
+   SELECT 
+   YEAR(hire) AS Hire_Year,
+   COUNT(empno) AS Employee_Count
+   FROM emp
+   GROUP BY YEAR(hire)
+   ORDER BY Hire_Year ASC;
+
+   +----------------+------------------+
+   | YEAR(emp.hire) | COUNT(emp.empno) |
+   +----------------+------------------+
+   |           1980 |                1 |
+   |           1981 |               10 |
+   |           1982 |                2 |
+   |           1983 |                1 |
+   +----------------+------------------+
+   4 rows in set (0.00 sec)
+
+======================================================================================================================================
+4. Display the month name, count of employees hired in that month and show the earliest hire date in that month,
+   sorted by earliest hire date.
+
+   SELECT MONTHNAME(emp.hire) as Hire_Month, COUNT(emp.empno) as Emp_Count, MIN(emp.hire) as Earliest_Hire_Date
+   FROM emp
+   GROUP BY Hire_Month
+   ORDER BY Earliest_Hire_Date ASC;
+
+   +------------+-----------+--------------------+
+   | Hire_Month | Emp_Count | Earliest_Hire_Date |
+   +------------+-----------+--------------------+
+   | December   |         4 | 1980-12-17         |
+   | February   |         2 | 1981-02-20         |
+   | April      |         1 | 1981-04-02         |
+   | May        |         1 | 1981-05-01         |
+   | June       |         1 | 1981-06-09         |
+   | September  |         2 | 1981-09-08         |
+   | November   |         1 | 1981-11-17         |
+   | January    |         2 | 1982-01-23         |
+   +------------+-----------+--------------------+
+   8 rows in set (0.00 sec)
+
+======================================================================================================================================
+5. Write a query to display the count of books by subject in ascending order of count, 
+   where the price of the book is greater than the price of any book written by 'Herbert Schildt'.
+ 
+   SELECT subject, COUNT(*) AS book_count
+   FROM books
+   WHERE price > ANY ( SELECT price FROM books WHERE author = 'Herbert Schildt' )
+   GROUP BY subject ORDER BY COUNT(*);
+
+   +-------------------+------------+
+   | subject           | book_count |
+   +-------------------+------------+
+   | C++ Programming   |        2   |
+   | Operating Systems |        2   |
+   | Java Programming  |        3   |
+   +-------------------+------------+
+   3 rows in set (0.01 sec)
+
+
+======================================================================================================================================
+6. Display employee names, their job, and department name. (Use Join)
+
+   SELECT e.ename, e.job, d.dname
+   FROM emp e
+   JOIN dept d ON e.deptno = d.deptno;
+
+   +--------+-----------+------------+
+   | ename  | job       | dname      |
+   +--------+-----------+------------+
+   | SMITH  | CLERK     | RESEARCH   |
+   | ALLEN  | SALESMAN  | SALES      |
+   | WARD   | SALESMAN  | SALES      |
+   | JONES  | MANAGER   | RESEARCH   |
+   | MARTIN | SALESMAN  | SALES      |
+   | BLAKE  | MANAGER   | SALES      |
+   | CLARK  | MANAGER   | ACCOUNTING |
+   | SCOTT  | ANALYST   | RESEARCH   |
+   | KING   | PRESIDENT | ACCOUNTING |
+   | TURNER | SALESMAN  | SALES      |
+   | ADAMS  | CLERK     | RESEARCH   |
+   | JAMES  | CLERK     | SALES      |
+   | FORD   | ANALYST   | RESEARCH   |
+   | MILLER | CLERK     | ACCOUNTING |
+   +--------+-----------+------------+
+   14 rows in set (0.00 sec)
+
+======================================================================================================================================
+7. Display employee name, job, department name, and salary grade together.(Use Join)
+
+   SELECT e.ename, e.job, d.dname, s.grade
+   FROM emp e JOIN dept d
+   ON e.deptno = d.deptno
+   JOIN salgrade s
+   ON e.sal BETWEEN s.losal AND s.hisal;
+
+   +--------+-----------+------------+-------+
+   | ename  | job       | dname      | grade |
+   +--------+-----------+------------+-------+
+   | JAMES  | CLERK     | SALES      |     1 |
+   | ADAMS  | CLERK     | RESEARCH   |     1 |
+   | SMITH  | CLERK     | RESEARCH   |     1 |
+   | MILLER | CLERK     | ACCOUNTING |     2 |
+   | MARTIN | SALESMAN  | SALES      |     2 |
+   | WARD   | SALESMAN  | SALES      |     2 |
+   | TURNER | SALESMAN  | SALES      |     3 |
+   | ALLEN  | SALESMAN  | SALES      |     3 |
+   | FORD   | ANALYST   | RESEARCH   |     4 |
+   | SCOTT  | ANALYST   | RESEARCH   |     4 |
+   | CLARK  | MANAGER   | ACCOUNTING |     4 |
+   | BLAKE  | MANAGER   | SALES      |     4 |
+   | JONES  | MANAGER   | RESEARCH   |     4 |
+   | KING   | PRESIDENT | ACCOUNTING |     5 |
+   +--------+-----------+------------+-------+
+   14 rows in set (0.00 sec)
+
+======================================================================================================================================
+8. Display the names of employees who earn the maximum salary in their department. (Subquery)
+
+   SELECT ename, sal, deptno
+   FROM emp e
+   WHERE sal = (
+   SELECT MAX(sal)
+   FROM emp
+   WHERE deptno = e.deptno);
+
++-------+---------+--------+
+| ename | sal     | deptno |
++-------+---------+--------+
+| BLAKE | 2850.00 |     30 |
+| SCOTT | 3000.00 |     20 |
+| KING  | 5000.00 |     10 |
+| FORD  | 3000.00 |     20 |
++-------+---------+--------+
+4 rows in set (0.00 sec)
+
+======================================================================================================================================
+9. Display and Find employees who earn the second-highest salary in their department, with department name and grade? (Use Correlated Subquery)
+
+   SELECT e.ename, e.sal, d.dname, s.grade
+   FROM emp e
+   JOIN dept d ON e.deptno = d.deptno
+   JOIN salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+   WHERE e.sal = (
+   SELECT MAX(e2.sal)
+   FROM emp e2
+   WHERE e2.deptno = e.deptno
+   AND e2.sal < (
+   SELECT MAX(e3.sal)
+   FROM emp e3
+   WHERE e3.deptno = e.deptno));
+
+   +-------+---------+------------+-------+
+   | ename | sal     | dname      | grade |
+   +-------+---------+------------+-------+
+   | ALLEN | 1600.00 | SALES      |     3 |
+   | CLARK | 2450.00 | ACCOUNTING |     4 |
+   | JONES | 2975.00 | RESEARCH   |     4 |
+   +-------+---------+------------+-------+
+   3 rows in set (0.01 sec)
+
+======================================================================================================================================
+10. Write a query to display the names, commission and department name of employees whose commission is not null and is greater than
+    the average commission of all salesmen working in the 'SALES' department.
+
+   SELECT e.ename, e.comm, d.dname
+   FROM emp e JOIN dept d
+   ON e.deptno = d.deptno
+   WHERE e.comm IS NOT NULL
+   AND
+   e.comm > (
+   SELECT AVG(e2.comm)
+   FROM emp e2 JOIN dept d2
+   ON e2.deptno = d2.deptno
+   WHERE
+   e2.comm IS NOT Null
+   AND
+   e2.job = 'SALESMAN'
+   AND
+   d2.dname = 'SALES');
+
++--------+---------+-------+
+| ename  | comm    | dname |
++--------+---------+-------+
+| MARTIN | 1400.00 | SALES |
++--------+---------+-------+
+1 row in set (0.01 sec)
+
+======================================================================================================================================
+======================================================================================================================================
+Stored Procedure
+
+1. Write a stored procedure GetDeptEmployees(IN dno INT) that accepts a department number and returns employee names and their jobs
+   from that department.
+
+   DELIMITER //
+
+   CREATE PROCEDURE GetDeptEmployees(IN dno INT)
+   BEGIN
+   
+   SELECT ename AS Employee_Name, job   AS Job_Title
+   FROM emp
+   WHERE deptno = dno;
+   
+   END//
+
+   DELIMITER ;
+
+   CALL GetDeptEmployees(30);
+
+======================================================================================================================================
+2. Write a procedure that accepts a department number and a rank N, and returns the employee(s) earning the Nth highest salary in that
+   department, with their department name and salary grade.
+
+   DELIMITER //
+
+   CREATE PROCEDURE GetNthHighestSalary(IN dno INT, IN N INT)
+   BEGIN
+   SELECT e.ename, e.sal, d.dname, s.grade
+   FROM emp e
+   JOIN dept d ON e.deptno = d.deptno
+   JOIN salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+   WHERE e.deptno = dno
+   AND (SELECT COUNT(DISTINCT e2.sal)
+   FROM emp e2
+   WHERE e2.deptno = e.deptno
+   AND e2.sal >= e.sal) = N;
+
+   END//
+
+   DELIMITER ;
+
+======================================================================================================================================
+======================================================================================================================================
+MongoDB
+
+1. Create and use a database
+2. Create a collection called “books” as per following keys {id, name, author, subject, price} & insert 5 documents.
+3. Delete the document-holding name as "Exploring C"
+4. Find all books whose author name ends with ‘r’ and price is less than 200.
+5. Find no. of books of each author & sort output by name.
+

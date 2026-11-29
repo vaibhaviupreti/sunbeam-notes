@@ -1,0 +1,60 @@
+Problem Statement
+- Job Portal  (Only for Company & Job)
+
+Design and implement a Job Portal Management Service using Spring Boot, Spring Data JPA, and REST APIs, where companies can post jobs , change the job status etc.
+
+Company (Represents an organization that can post job openings)
+
+Attributes 
+ - id (Long - PK) - auto increment
+ - name (unique)
+ - email (unique)
+ - location
+ - industry (enum - Education , Pharmaceutical , Hospitality , Information Technology (IT)  Banking , Healthcare)
+ - created on :  date
+ 
+Job (Represents a job opening posted by a company)
+Attributes
+-	id (Long, PK)  - auto increment
+-	title 
+-	description
+-	salary
+-	location
+-	jobType (enum FULL_TIME / PART_TIME / CONTRACT)
+-	postedDate
+-        status (enum - AVAILABLE | UNAVAILABLE)
+-	company (Many-to-One)
+
+
+Add sample data for some  companies (directly in DB)
+
+Objectives
+APIs 
+1.  List all companies by specified industry type & location
+
+2.  Post new job opening
+Payload
+ company id , title , description ,salary,location, jobType
+
+3. List all job openings posted by companies , from the specified location
+Input  - location
+
+4. Delete all jobs of the specified job type , of specified company
+ Input - job type , company name
+
+5. Update salaries of the job , posted by a specific company , for specific job title
+Input - company id , job title
+
+6. List all the jobs , from specific industry type & having minimum specified salary.
+Input - industry type , min salary
+
+7. Comany needs to update a job status to unavailable (position filled)
+Input - company name & job title
+
+-	Use MySQL Relational Database to save resource.
+- None of the fields in jobs table are Nullable.
+-	Rest URL should be named as per REST best practices.
+-	Response codes should be as per REST guidelines (201 for resource creation, 404 for not found, 200 for ok...)
+-	Error handling in case of failures. (Optional : Global Exception Handling)
+Note:- You have to test all API's on Postman or Swagger
+

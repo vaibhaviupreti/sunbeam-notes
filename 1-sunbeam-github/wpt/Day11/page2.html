@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page 2</title>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <button id="btnChangeCase" onclick="toggleCase()">Toggle Case</button>
+    <div id="root2"></div>
+    <script>
+      const root1 = document.getElementById("root1");
+      const h1 = document.createElement("h1");
+      h1.innerText = "Browser DOM";
+      root1.appendChild(h1);
+
+      const root2 = document.getElementById("root2");
+      const h4 = document.createElement("h4");
+      h4.innerText = "Document Object Model";
+      root2.appendChild(h4);
+      const p = document.createElement("p");
+      p.innerText =
+        "The Browser DOM (Document Object Model) is a programming interface for web documents. It represents the structure of a web page as a logical tree, where each element, attribute, and text content within the HTML or XML document is represented as a node in the tree.";
+      root2.appendChild(p);
+
+      const ul = document.createElement("ul");
+      root2.appendChild(ul);
+      for (let i = 1; i <= 1000; i++) {
+        const li = document.createElement("li");
+        li.innerText = `DAC ${i}`;
+        ul.appendChild(li);
+      }
+
+      let upperCase = true;
+      function toggleCase() {
+        for (const li of ul.children) {
+          if (upperCase) {
+            li.innerText = li.innerText.toLowerCase();
+          } else {
+            li.innerText = li.innerText.toUpperCase();
+          }
+        }
+        upperCase = !upperCase;
+      }
+    </script>
+  </body>
+</html>

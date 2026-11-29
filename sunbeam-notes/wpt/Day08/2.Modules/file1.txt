@@ -1,0 +1,1 @@
+JavaScript is single-threaded, but it has the unique ability to handle asynchronous tasks in a non-blocking manner.

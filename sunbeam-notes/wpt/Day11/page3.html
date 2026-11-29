@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page 3</title>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <div id="root2"></div>
+    <script>
+      // Basic Example - h1
+      const root1 = ReactDOM.createRoot(document.getElementById("root1"));
+      const h1 = React.createElement("h1", null, "Hello React!");
+      root1.render(h1);
+
+      // Hierarchy Example
+      //    div --> h4, p
+      const root2 = ReactDOM.createRoot(document.getElementById("root2"));
+
+      const h4 = React.createElement(
+        "h4",
+        null,
+        "The library for web and native user interfaces"
+      );
+      const p = React.createElement(
+        "p",
+        null,
+        "React lets you build user interfaces out of individual pieces called components. Create your own React components like Thumbnail, LikeButton, and Video. Then combine them into entire screens, pages, and apps."
+      );
+      const container = React.createElement("div", null, h4, p);
+      root2.render(container);
+    </script>
+  </body>
+</html>

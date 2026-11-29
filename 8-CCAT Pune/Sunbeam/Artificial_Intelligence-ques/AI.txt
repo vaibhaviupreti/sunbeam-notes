@@ -1,0 +1,79 @@
+1. Which of the following is an examples of supervised learning ?
+Answers
+1. SVM (Support Vector Machine) //ans
+2. PCA (Principal Component Analysis)
+3. apriori algorithm
+4. K mean clustering
+
+2. RNN Stands for _______.
+Answers
+1. Recurring Neural Network
+2. Recursive Neural Network
+3. Removable Neural Network
+4. Recurrent Neural Network///ans
+
+3. Which of the following is not the goal of exploratory data analysis?
+Answers
+1. To identifying the cause.//ans
+2. To identify pattern in data
+3. To identify relationship in data
+4. To do unbiased evaluation
+
+4. Which is true for neural networks? 
+I-It has set of nodes and connections
+II-Each node computes it’s weighted input
+III-It is neurally implemented mathematical model
+Answers
+1. III,II
+2. I
+3. I,II
+4. I,II,III//ans
+
+5. Natural Language processing is used in
+I-Text classification
+II-Topic modelling
+III-Chatbots
+Answers
+1. III
+2. I,II
+3. I,III
+4. I,II,III//ans
+
+6. Which of the following is a common approach to reducing dimensionality in machine learning?
+Answers
+1. Feature selection
+2. Feature extraction//ans
+3. Feature scaling
+4. Feature engineering
+
+7. Which algo is used for text classification?
+Answers
+1. K means clustering
+2. Naïve bayes//ans
+3. PCA
+4. Linear regression
+
+8. Which  of the following is not correct in case of advantage of AI?
+Answers
+1. It’s fast
+2. It reduces human error
+3. Implementation of it is cheaper//ans
+4. High availability
+
+9. The main and most important feature of RNN is _________.
+Answers
+1. Visible State
+2. Hidden state//ans
+3. Present State
+4. developed State
+
+10. Data can be visualized using?
+I-graphs
+II-rings
+III-charts
+IV-maps
+Answers
+1. I,II,III
+2. II,III,IV
+3. I,III,IV//ans
+4. I,II,III,IV

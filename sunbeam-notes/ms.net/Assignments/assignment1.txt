@@ -1,0 +1,15 @@
+1. Write Simple Hello World program using C#.
+
+2. Create a basic four-function calculator. Take two numbers input from command line along with the operation to be performed. Use switch case.
+
+3.Create two namespaces:
+
+College.StudentInfo
+
+School.StudentInfo
+
+In both namespaces, define a class named Student with a method ShowDetails() that displays a message identifying which namespace it belongs to.
+
+In the Main() method, create objects of both Student classes and call their ShowDetails() methods.
+
+Use fully qualified names or the using alias directive to access both classes in the same file

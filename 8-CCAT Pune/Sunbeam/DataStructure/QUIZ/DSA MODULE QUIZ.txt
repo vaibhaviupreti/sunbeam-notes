@@ -1,0 +1,155 @@
+1. How is Data in a queue accessed
+Answers
+1. First in First out
+2. First in last out
+3. Last in First out
+4. None of these
+
+2. The dequeue process removes data from the front of the single ended queue
+Answers
+1. TRUE
+2. FALSE
+3. None of these
+
+3. What Member function places a new node at the end of the linked list?
+Answers
+1. addNode
+2. append Node
+3. DisplayNode
+4. StructNode
+
+4. A full binary tree with 2n+1 nodes contain
+Answers
+1. n leaf nodes
+2. n non-leaf nodes
+3. (n-1) leaf nodes
+4. (n-1) non-leaf nodes
+
+5. A full binary tree with n leaves contains
+Answers
+1. n nodes.
+2. (log2 n)nodes.
+3. (2n-1) nodes.
+4. 2^n nodes
+
+6. A Binary Tree can have
+Answers
+1. Can have 2 children
+2. Can have 1 children
+3. Can have 0 children
+4. All of the above
+
+7. A graph is said to be __________ if the vertices can be split into two sets V1 and V2 such that there are no edges between the vertices of V1 or between the vertices of V2.
+Answers
+1. Partite
+2. Rooted
+3. Bi-Partite
+4. Di-Graph
+
+8. Which of the following is useful when data has to be stored and retrieved in reverse order.
+Answers
+1. Stack
+2. Queue
+3. Linked List
+4. Tree
+
+9. The five items: A, B, C, D, and E are pushed in a stack, one after another starting from A. The stack is popped with four items and each element is inserted in a queue. The two elements are deleted from the queue and pushed back on the stack. Now one item has popped from the stack. The popped item is
+Answers
+1. A
+2. B
+3. C
+4. D
+
+10. Which of the following data structures is required to convert arithmetic expression in infix to its equivalent postfix notation?
+Answers
+1. Linked List
+2. Queue
+3. Tree
+4. None of the Above
+
+11. Consider the array arr = {1,2,3,4,5}. If we perform bubble sort using the flag and selection sort on this array, what will be the number of iterations respectively ?
+Answers
+1. Bubble = 5 Selection = 4
+2. Bubble = 4 Selection = 4
+3. Bubble = 1 Selection = 4
+4. Bubble = 0 Selection = 4
+
+12. Which of the following is not an in-place algorithm ?
+Answers
+1. Bubble Sort
+2. Insertion Sort
+3. Selection Sort
+4. Merge Sort
+
+13. An algorithm is ____________
+Answers
+1. A stepwise solution to a problem
+2. A problem
+3. A real life mathematical problem
+4. A Pictorial representation of stepwise solution to problem
+
+14. Which traversal of the Binary search tree is in ascending order.
+I) Pre-Order Traversal
+II) Post-Order Traversal
+III) In-Order Traversal
+Answers
+1. Only I
+2. Only II
+3. I and II
+4. Only III
+
+15. Breadth First Search Traversal follows which functionality?
+Answers
+1. LIFO
+2. FIFO
+3. Pre-Order
+4. Recursive
+
+16. A pivot element to partition unsorted list is used in which sorting algorithm?
+Answers
+1. Merge Sort
+2. Quick Sort
+3. Insertion Sort
+4. Selection Sort
+
+17. What is the space complexity of deleting the entire linked list.
+Answers
+1. O(1)
+2. O(n)
+3. O(log n)
+4. Either O(1) or O(n)
+
+18. 1. Two main measures for the efficiency of an algorithm are
+Answers
+1. Time and space
+2. Data and space
+3. Complexity and capacity
+4. Processor and memory
+
+19. The total number of comparisons in a bubble sort is
+Answers
+1. O(n log n)
+2. O(n^2)
+3. O(2n)
+4. None of the above
+
+20. In doubly linked lists, traversal can be performed?
+Answers
+1. Only in forward direction
+2. Only in reverse direction
+3. In both directions
+4. None
+
+21. In a priority queue, insertion and deletion takes place at _______
+Answers
+1. front, rear end
+2. only at rear end
+3. only at front end
+4. any position
+
+22. In a circular linked list
+Answers
+1. Components are all linked together in some sequential manner.
+2. There is no beginning and no end.
+3. Components are arranged hierarchically.
+4. Forward and backward traversal within the list is permitted

@@ -1,0 +1,342 @@
+1. import hibernate_template in the workspace (I have updated it just now . Git pull again )
+- Force Update Maven Project
+- Run as Maven Build 
+ - Goals : clean compile
+
+2. Mandatory  assignment (best way to learn & underatand)
+
+Add Employee details in DB 
+DB name - sunbeam_ems
+Table name - employees
+
+Typical employee details -
+employee id : Long (auto increment)
+name : string (unique) : varchar(50)
+salary : int
+employment type : enum (FULL_TIME , PART_TIME, CONTRACT)
+birth date : LocalDate
+department : String (varchar 50)
+image : byte[] : blob
+
+2.1 Test bootstrapping of hibernate
+2.2 Test automatic table creation
+2.3 Save employee details.
+
+
+Day 8
+
+Today's Highlight - CRUD in Hibernate , Entity State Transitions with Session API
+
+1. import day8.1 , in your workspace as existing Maven Project
+1.1 Edit DB password from hibernate.cfg.xml
+1.2 drop table users from healthcare db
+1.3 Run TestHibernate.java
+ - It will create the table
+1.4 Insert sample data from
+"day8_data\sample users data.txt"
+
+
+1.5 To revise completely , Trace the code in top down manner
+- Testers -> DAO -> Entity -> DB
+
+
+2. Mandatory  assignment
+
+CRUD operations on Employee 
+
+Dev steps 
+
+2.1 Continue with  your own project of yesterday -with employees
+- or copy it under day8_lab
+(Copy & paste directly in Eclipse & change the name & artifact id in pom.xml)
+
+Solve these objectives (as many as possible !)
+
+ 1. Add a new employee
+i/p - employee details (except id)
+o/p - message (success or failure)
+
+ 2. Display employee details 
+     i/p - employee id 
+o/p - employee details OR error message
+Hint - session.find(Employee.class,empId)
+
+ 3. Display   id , name , salary   of all the employees born before specified date and from specific department name
+i/p - date , department name
+o/p - List of selected employees details
+Hint -Use JPQL & DTO
+
+4. Change employee salary
+   i/p - employee email , salary increment
+   o/p - message
+Hint - select jpql -> in case of no exception -> emp : persistent -> setSalary -> commit
+
+5. Increment salary of all employees , from specified depratment
+i/p - dept name n salary increment in %
+o/p - message
+
+6. Hard Delete the employees from specified employment type
+i/p - employment type
+o/p - message , including how many employees are deleted.
+
+
+
+Day 9
+
+IMPORTANT day in advanced java training !(from project objective)
+
+1. import day9.2 in your workspace.
+- edit DB password
+- Force Update Maven Project
+- Run Maven Build 
+ Goals - clean compile
+(It should show you lombok jar , under Maven Dependencies)
+
+
+Revise
+Inheritance strategy - mapped superclass
+one-one
+many-one
+many-many
+
+Refer - 
+Today's sequence along with code , for complete understanding .
+
+
+2. Integrate Hibernate in Web Application
+Steps
+2.1 Copy under your workspace 
+ - "template Project\web_mvc_hibernate_template"
+It is a dynamic web project , using Maven dependencies.
+
+- import it as existing Maven Project
+- Force Update Maven Project
+- Run as Maven Build 
+- Goals : clean compile
+
+2.2 Trace the flow
+From Login to Logout
+
+2.3 Add Hibenate Based DAO layer
+ - only non boilerplate code.
+
+2.4 Test it.
+
+3. import day9.1 in your workspace.
+- edit DB password
+- Force Update Maven Project
+- Run Maven Build 
+ Goals - clean compile
+Revise
+Image handling.
+
+
+4. Optional Assignment (Day 9)
+Try this with new DB
+ - ems_1
+
+For this you can continue with 
+- hibernate template project (standalone project)
+
+1. Department Details 
+ - id , creation date , last updated ,name(unique) , location 
+
+2. Continue with Employee class .
+Remove 
+ - department name.
+Must have 
+- id , creation date , last updated
++ earlier details
+
+3. Address 
+- id , creation date , last updated
+street , city , state , zip code
+
+4. Project
+- id , creation date , last updated
+ - start date , end date 
+
+Establish below association mappings
+
+Department 1<------* Employee
+Employee 1------>1  Address
+
+Employee *<------*  Project
+
+Test Table creations.
+
+
+Day 10
+1. Copy day10.1 under your workspace.
+- import as existing Maven Project
+- Edit DB password
+- Force update Maven
+- Maven Build
+ Goals - clean compile
+
+2. drop database healtcare_1
+
+3. copy & paste the sample data from 
+"day10_data\healthcare sql.txt"
+
+Now you will have sample data in 
+- users, doctors, patients, diagnostic_tests
+
+4. Revise completely
+- advanced hibernate
+- with complete code walk through (from Tester -> DAO -> Entities)
+
+5. Solve 
+Display doctor details
+i/p - doctor id
+o/p - error or doctor details
+We will understand LazyInitException & solutions here.
+
+
+6. Optional assignment
+- Create departments , emps ,address , projects ,project_emps tables 
+as discussed earlier (Using entities & annotations)
+Try completely first with uni directional associations
+(Refer to today's sequence for help)
+
+Empolyee *----->1 Department
+
+solve
+6.1 Add new department
+i/p - department name , location
+o/p - message
+DB action - a record inserted in deparments table
+
+6.2 IMPORTANT 
+Add emp to department
+i/p - deparement id , emp details
+o/p - message
+DB action - a record inserted in emps table + FK -> dept _id 
+
+6.3 Display emp details for specific department
+i/p - department name
+o/p - List of emps
+
+6.4 Assign emp address
+i/p - emp id & address details
+o/p - message
+DB action - a record inserted in address table 
+emps table updated with a FK ->addr_id
+
+
+
+Day 11
+
+1. copy n import "day11_spring" , in your workspace
+ - as existing Maven project
+ - force update maven project
+ - Maven build - clean compile
+ - It should download spring dependencies.
+
+1.1 Open
+1. tester.TestSpringContainer
+2. bean-config.xml
+ - bean tags attributes
+ - constructor based D.I 
+3. dependency beans (teachers)
+4. dependent bean (Public school)
+5. Revise bean life cycle n D.I
+
+2. copy n import "day11.1" , in your workspace
+ - as existing Maven project
+ - force update maven project
+ - Maven build - clean compile
+- It is Maven based Hibernate project
+- Revise JPA value types
+ @Embeddable
+ @ElementCollection
+ @CollectionTable
+
+
+3. Complete pending work
+
+
+Day 12
+
+1. Extract , copy & import 
+- "git\advjava\template Project\spring_mvc_hibernate.zip"
+
+2. Follow all the spring MVC development steps
+
+3. Solve (Mandatory)
+3.1 Test Spring MVC flow
+3.2 Test ModelAndView
+3.3 Test Model Map
+3.4 Integrate it with Hibernate
+- Create Controller , Service & DAO , Entity layer
+
+Display all departments 
+
+
+Day 13
+1. Extract , copy & import 
+- "git\advjava\template Project\spring_boot_mvc_template.7z"
+- Edit DB name ( , password , context path
+- Update Maven Project
+
+
+2.  R click on the project -> Run As -> Maven 
+Goals - clean compile
+
+3. R Click on the spring boot project --Run As --Spring Boot App 
+- check for error free console.
+
+4. We will discuss & build from scratch
+Mandatory assignment
+ - Department management Service(CRUD) from scratch.
+
+5. I have already shared readymade JSPs ("git\day13_data\readymade view layer JSP")
+ - for view layer.
+ - We will continue with the same.
+
+
+Day 14
+
+1. Copy & import 
+- "git\advjava\users_backend
+- Edit DB  password 
+- Force Update Maven Project
+- Maven Build
+  clean compile
+
+2. Revise completely 
+RestController - Service - Spring Data based DAO layer - Entities
+ - List Users
+
+2.1 Use ResponseEntity
+
+3. Add new User
+
+4. Delete User details
+4.1 Hard delete 
+4.2 Better design practice : Instead of returning a  plain string message to the front end , wrap it in the java object (ApiResponse:DTO) & then send it to front end
+
+5. Update User details 
+5.1 Get existing user details By Id(from the back end) : GET
+5.2 Update user details : PUT
+
+6. Test all the endpoints  with
+- postman or swagger
+
+7. Finally 
+Download & extract
+- "git\advjava\template Project\React Frontend.7z"
+-  npm install (to download node dependencies)
+- To run the react app on dev server 
+npm run dev
+
+Test Full stack application
+
+8. In extra time (only for CCEE, Not the project objective)
+
+import "git\day14_data\code\ems_boot"
+- Revise Spring form tag library (for 2 way data binding)
+- @ModelAttribute
+
+
+

@@ -1,0 +1,53 @@
+JetBrains Rider Setup Guide for macOS
+====================================
+
+Step 1 – Install .NET SDK
+-------------------------
+1. Open a browser and go to https://dotnet.microsoft.com/download
+2. Choose macOS and download the .NET SDK Installer (not just the runtime).
+3. Run the installer and follow the prompts.
+4. After installation, open Terminal and type:
+   dotnet --version
+   If a version number appears, .NET SDK is ready.
+
+Step 2 – Download JetBrains Rider
+---------------------------------
+1. Go to https://www.jetbrains.com/rider/
+2. Click Download → macOS.
+3. After the download finishes, open the .dmg file.
+4. Drag Rider.app into your Applications folder.
+
+Step 3 – Launch Rider
+---------------------
+1. Open Rider from Launchpad or Finder.
+2. Sign in with a JetBrains Account.
+   - You can use the 30-day free trial or a Student License (if eligible).
+3. Wait for Rider to detect your .NET SDK automatically.
+
+Step 4 – Create a New Project
+-----------------------------
+1. On the welcome screen, click New Solution.
+2. Choose .NET → Console Application (or Web, Blazor, etc.).
+3. Enter a project name and location.
+4. Click Create.
+
+Step 5 – Run the Application
+----------------------------
+1. Click the green Run (▶️) button at the top-right.
+2. The output appears in the Run window at the bottom.
+3. To debug, click Debug (🐞) instead of Run and set breakpoints.
+
+Step 6 – Use Built-in Tools (optional)
+--------------------------------------
+- Open View → Tool Windows to access
+  - Git integration
+  - NuGet Package Manager
+  - Database Explorer
+- Use them as needed.
+
+Step 7 – Keep Updated
+---------------------
+- Update Rider from Rider → Check for Updates.
+- Download new .NET SDK versions from the .NET site when available.
+
+You now have JetBrains Rider fully set up on macOS and can start building .NET applications.

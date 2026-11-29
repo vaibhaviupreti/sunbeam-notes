@@ -1,0 +1,12 @@
+2
+What are the entities whose values can be changed called?
+A. Constants
+B. Variables //answer
+C. Modules
+D. Tokens
+
+Terms	
+Constants	Fixed values that cannot change during execution
+Variables	Named storage that can change values during execution ✅
+Modules	Logical pieces of a program (like functions, files)
+Tokens	Smallest elements in C (keywords, identifiers, literals, etc.)

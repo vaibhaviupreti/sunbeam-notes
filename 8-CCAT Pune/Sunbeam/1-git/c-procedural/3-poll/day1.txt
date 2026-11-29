@@ -1,0 +1,43 @@
+Day01_Poll_Questions
+1. At which organization was the C programming language
+developed?
+A. IBM
+B. Microsoft
+C. Bell Labs
+D. Apple
+Answer: C
+2.What is the primary function of an IDE in C programming?
+A. To execute binary files
+B. To manage databases
+C. To provide a comprehensive environment for code writing ,
+debugging and compiling
+D. To browse the internet
+Answer: C
+3.The C programming language was initially developed as a
+system programming language for which operating system?
+A. Windows
+B. Unix
+C. Linux
+D. MS-DOS
+Answer: B
+4.The symbol ellipse denotes _______
+A. I/O
+B. Flow
+C. Terminal
+D. Decision
+Answer: C
+5.The diamon box denotes?
+A. Decision
+B. Initiation
+C. Initialization
+D. I/O
+Answer: A
+
+✅ Oval: Start/Stop
+
+✅ Diamond: Condition/decison 
+if, if-else, while, switch, etc.
+
+✅ Parallelogram: scanf / printf i/p o/p
+
+✅ Rectangle: Any processing (a = b + c)

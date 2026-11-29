@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h2>Registration Form</h2>
+        <form action="">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label for="firstName">First Name</label>
+                        </td>
+                        <td>
+                            : <input id="firstName" type="text" name="firstName">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="lastName">Last Name</label>
+                        </td>
+                        <td>
+                            : <input id="lastName" type="text" name="lastName">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="email">Email</label>
+                        </td>
+                        <td>
+                            : <input id="email" type="email" name="email" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="password">Password</label>
+                        </td>
+                        <td>
+                            : <input id="password" type="password" name="password" required minlength="4">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="phone">Phone</label>
+                        </td>
+                        <td>
+                            : <input id="phone" type="tel" name="phone">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="gender">Gender</label>
+                        </td>
+                        <td>
+                            : <input id="gender" type="radio" name="gender" value="male"> Male
+                            <input type="radio" name="gender" value="female"> Female
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="city">City</label>
+                        </td>
+                        <td>
+                            : <select name="city" id="city">
+                                <option>Pune</option>
+                                <option>Mumbai</option>
+                                <option>Delhi</option>
+                                <option>Banglore</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="submit" value="save">
+                            <input type="reset" value="clear">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</body>
+
+</html>

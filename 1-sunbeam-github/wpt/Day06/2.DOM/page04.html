@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+    <table>
+        <tbody>
+            <tr>
+                <td>
+                    <label for="">Name</label>
+                </td>
+                <td>
+                    : <input id="firstName" type="text">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="">Age</label>
+                </td>
+                <td>
+                    : <input id="inputAge" type="number">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="">Email</label>
+                </td>
+                <td>
+                    : <input id="inputEmail" type="email">
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button onclick="save()">Save</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        function save() {
+            const email = document.getElementById('inputEmail').value
+            if (email == '')
+                alert('email cannot be empty')
+            else {
+                const firstName = document.getElementById('firstName')
+                console.dir(firstName.value)
+                const age = document.getElementById('inputAge').value
+                console.log(age)
+            }
+        }
+    </script>
+</body>
+
+</html>

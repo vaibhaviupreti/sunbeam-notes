@@ -1,0 +1,153 @@
+Today's Topics
+
+- Server side Presentation logic validation
+- Global exception handling 
+- Spring Boot Testing
+ - unit testing
+ - service layer integration testing
+- Spring AOP
+
+
+
+1. Have you solved ?
+Doctor wants to cancel appointment
+i/p -  doctorId , appointmentId 
+URI - /appointments/{appoinmentId}/doctors/{docId}/cancel
+Method - PATCH
+Error Response - SC 400
+Success Response - SC 200 + Apiresp - success mesg
+
+
+
+2. What will happen if you dont' add email or password , for user sign  in ?
+Observe n conclude.
+
+- The error is dected directly at DB level .
+Ideally  , since it's a presentation logic failure, it should be detected at Controller | RestController.
+
+2 types of server side validations
+ 1. B.L validations (eg. dup email , appointment full , start date < end date...)
+ - Service layer
+
+ 2. Presentation Logic validations 
+    - Controller Layer
+    - P.L validations - annotations (added in DTO layer | request param | path variable)
+
+2.1  How will you add server side P.L validations ?
+Refer - Regarding spring boot exc handling n validations.txt"
+
+Development Steps :
+1. add dependency : spring boot validation stater
+(already added in pom.xml)
+ Specifications - jakarta (Java EE)
+ Implementation - Hibernate validation framework
+
+2. For validating Request Body(JSON payload)
+eg : Add these field level annotations in DTO or Entity ?
+ - DTO
+@NotEmpty(Strings cannot be null and must have at least one character including whitespace, for collections must contain at least 1 element) , 
+
+@NotBlank(strings not null & must contain some content after whitespace trimming) ,
+
+@NotNull(simply not null) - non  string field (eg LocalDate)
+
+@Pattern(regex="regular expression") , 
+@Min,@Max, @Range - number range validations
+@Positive - positive number
+@Size - min , max attributes (can be applied to strings , collections ,maps, arrays)
+@Email - well formed email address
+,@Future ,@Past,@PastOrPresent - date |time|datetime
+
+
+3. Add @RequestBody(de-serial , JSON -> Java)  + @Valid on the method argument  of POST/PUT/PATCH request handling method
+
+In case of P.L validation failures , SC throws -
+MethodArgumentNotValidException
+SC sends status code -
+ SC 400 => BAD REQUEST
+- complete error stack trace
+
+4. For validating -  path variables or request params
+Additionally add -
+@Validated on  RestController class level annotation
++
+@NotBlank , @NotNull , @Pattern, @Min,@Max, @Range, @Length....
+on request parameters or path variables
+SC throws Exception :  ConstraintViolationException
+
+
+3.  Why do we need to add centralized(Global) exception handling ?
+3.1 Spring boot supplies a default exception handler
+which sends JSON error object containing -
+timestamp , error code , error mesg n error stack trace to the clnt (which is totally un desirable)
+You can't even catch P.L failures(validation failures) , using try-catch block.
+3.2 In case of Business Logic (B.L) failures (detected in service layer & delegated to controller)
+ - you need to  add a try- catch block in every req handling method of the rest controller .
+But it will lead to too many try catch blocks in RestController methods
+3.3 Common solution - 
+ - Add custom global exception handler
+
+How will you add it ?
+Development steps
+1. Create a separate global exception handler class -
+Add class level annotation
+@ControllerAdvice | @RestControllerAdvice
+@RestControllerAdvice = @ControllerAdvice + @ResponseBody implicitly added over all exception handling methods.
+=> Spring bean containing common exception handling advice .
+This exc handler is supplying a common advice to all REST controllers saying ,
+Do Not Add exception handling logic separately BUT add it ONLY in this class.
+2. Add method level annotation per exception handling method/s
+eg : ResourceNotFoundException
+@ExceptionHandler(ResourceNotFoundException.class)
+public ResponseEntity<?> handleResourceNotFoundException(ResourceNotFoundException e)
+{
+return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse(e.getMessage()));
+}
+Or you can add a common exception handling method (equivalent to catch-all)
+
+4. Patient Registration
+Request -DTO (reg request dto)
+{
+  "userDetails": {
+    "firstName": "string",
+    "lastName": "string",
+    "email": "string",
+    "password": "string",
+    "phone": "string",
+    "dob": "string",
+    "regAmount": 0
+  },
+  "gender": "MALE",
+  "bloodGroup": "A_POSITIVE",
+  "familyHistory": "string"
+}
+
+Resp 
+Success -SC 201 , ApiResp with success message
+Failure - Dup email - SC 409 (conflict) ApiResp with error message
+or SC 400 ApiResp with error message
+
+
+5. 
+Spring Boot Testing
+
+5.1 How to add a unit test for DAO layer ?
+-Add Spring Boot test dependency 
+ - implicitly added.
+- Supports JUnit 5 (Jupiter) & Mockito testing frameworks.
+
+
+Write unit test for
+ - list patient's appointments
+Write integration test for 
+- book appointment service layer logic
+
+
+6. Spring AOP
+- Aspect Oriented Programming
+ - Exam objective
+
+- worthy of proejct addition !
+
+
+

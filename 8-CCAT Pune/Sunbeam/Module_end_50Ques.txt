@@ -1,0 +1,402 @@
+1. Choose the option that is closest as the meaning for the word given in question.
+
+DUBIOUS
+Answers
+1. fishy//ans
+2. loyal
+3. certain
+4. steady
+
+2. Choose the option that is closest as the meaning for the word given in question.
+
+SWIFT
+Answers
+1. slow
+2. rapid
+3. fast//ans
+4. lonely
+
+3. Choose the option that is opposite in its meaning to the word given in question.
+
+REPRIMAND
+Answers
+1. blame
+2. compliment//ans
+3. reproach
+4. apprehend
+
+4. Choose the option that is opposite in its meaning to the word given in question.
+
+PRUDENT
+Answers
+1. tactful
+2. judicious
+3. indiscreet//ans
+4. practical
+
+5. Given below are some idioms/phrases followed by four alternatives meaning to each. Choose the alternative which best expresses the meaning of the idiom/phrase.
+
+Roll your sleeves up
+Answers
+1. To prepare for wrestling
+2. To prepare for hard work//ans
+3. To make someone work for you
+4. To work with others
+
+6. Given below are some idioms/phrases followed by four alternatives meaning to each. Choose the alternative which best expresses the meaning of the idiom/phrase.
+
+To set one's face against
+Answers
+1. To oppose with determination//ans
+2. To judge by appearance
+3. To get out of difficulty
+4. To look at one steadily
+
+7. Careful is to cautious as boastful is to
+Answers
+1. arrogant//ans
+2. humble
+3. joyful
+4. suspicious
+
+8. Veena who is the sister-in-law of Ashok, is the daughter-in-law of Kalyani, Dheeraj is the father of Sudeep who is the only brother of Ashok. How Kalyani is related to Ashok?
+Answers
+1. Mother
+2. Uncle
+3. Cousin
+4. Father
+
+9. Rohit walked 25m towards south. Then he turned to his left and walked 20m. He then turned to his left and walked 25m. He again turned to his right and walked 15m. At what distance is he from the starting point and in which direction?
+Answers
+1. 35m East//ans
+2. 35m West
+3. 30m East
+4. 25m South-west
+
+10. Arrange the given words in the sequence in which they appear in the dictionary and then choose the correct sequence.
+
+1. Cloth  2. Cinema  3. Chronic  4. Christmas  5. Create
+Answers
+1. 4,3,2,1,5//ans
+2. 1,2,4,5,3
+3. 2,1,5,4,3
+4. 2,5,4,1,3
+
+11. In a certain code , TRIPPLE is written as SQHOOKD. How is DISPOSE written in that code?
+Answers
+1. CHRONRD//ans
+2. DSOESPI
+3. ESJTPTF
+4. ESOPSID
+
+12. Find the next number in the series: 
+
+       24, 36, 60, 84, 132,156, ?
+Answers
+1. 184
+2. 204//ans
+3. 220
+4. 192
+
+13. The average of 8 consecutive odd numbers is 18. Find the largest of these numbers
+Answers
+1. 11
+2. 25//ans
+3. 28
+4. 14
+
+14. X and Y together can finish work in 15 days. X alone can do it in 20 days. In how many days can Y alone finish the work?
+Answers
+1. 30 days
+2. 45 days
+3. 23 days
+4. 60 days//ans
+
+15. The wall clock takes 6 seconds to strike 4, how much time it will take to strike 12?
+Answers
+1. 12 seconds
+2. 20 seconds
+3. 22 seconds//ans
+4. 11 seconds
+
+16. The salaries of A, B and C are in the ratio 1 : 3 : 4. If the salaries are increased by 5%, 10% and 15% respectively, then the increased salaries will be in the ratio
+Answers
+1. 20 : 66 : 95
+2. 21 : 66 : 96
+3. 21 : 66 : 92//ans
+4. 19 : 66 : 92
+
+17. A and B can do piece of work in 18 days, B and C in 24 days and A and C in 36 days. In what time can they do it, all working together?
+Answers
+1. 30 days
+2. 45 days
+3. 12 days
+4. 16 days//ans
+
+18. By selling a bag at Rs. 230, a profit of 15% is made. At what price bag should be sold to make a profit of 20% ?
+Answers
+1. Rs. 240//ans
+2. Rs. 320
+3. Rs. 280
+4. Rs. 275
+
+19. Rs. 4000 amounts to Rs. 5000 in 8 years, in what time will Rs. 2100 amount to Rs. 2800 at the same rate?
+Answers
+1. 10.8 years//ans
+2. 7.4 years
+3. 3.12 years
+4. 8.5 years
+
+20. A started a business with ₹25,000 and is joined afterwards by B with ₹40,000. After how many months did B join if the profits at the end of the year are divided equally?
+Answers
+1. 3 months
+2. 2.2 months
+3. 4.5 months//ans
+4. 6 months
+
+21. Which of these parts would interpret a program's instructions to initiate the control operations?
+Answers
+1. Logic unit
+2. Control unit//ans
+3. Storage unit
+4. Input
+
+22. Which of the following programs enables you to calculate numbers related to rows and columns?
+Answers
+1. Window program
+2. Spreadsheet program//ans
+3. Graphics program
+4. Word program
+
+23. A compiler is a translating program which ___
+Answers
+1. Translates instruction of a high level language into low level language
+2. Translates entire source code into low level language code
+3. It reports the syntax errors in the program.
+4. All of the above//ans
+
+24. Microprocessors as switching devices are from which generation computers.
+Answers
+1. First Generation
+2. Second Generation
+3. Third Generation
+4. Fourth Generation//ans
+
+25. What is the full form of the EEPROM?
+Answers
+1. Electrically Erasable Process Read-Only Memory
+2. Electrically Erasable Programmable Read-Only Memory//ans
+3. Electrical Erase Program Read-Only Memory
+4. Electron Erase Program Read-Only Memory
+
+26. _____ is known as frequency of failure and network recovery time after a failure.
+Answers
+1. Performance
+2. Reliability//ans
+3. Security
+4. Feasibility
+
+27. In ---- transmission, the channel capacity is shared by both communicating devices at all times simultaneously.
+Answers
+1. Simplex
+2. Half Duplex
+3. Full Duplex//ans
+4. Half Simplex
+
+28. What will be the output of the following C Code?
+
+int main()
+{
+   unsigned char x = 300;
+   printf("x = %d \n",x);
+   return 0;
+}
+Answers
+1. 300
+2. 44//ans
+3. Garbage
+4. 0
+
+29. What will be the output of below code?
+int main()
+{
+    1 < 2 ? return 1 : return 2;
+    return 0;
+}
+Answers
+1. returns 0
+2. returns 1
+3. returns 2
+4. Compile Time Error//ans
+
+30. What will be the output of below code?
+int main()
+{
+    int i=1,j=3;
+    {
+        int i=4,j=3;
+        printf("%d %d",i,j++);
+    }
+    printf("%d %d",i,j);
+}
+Answers
+1. 4 3 1 3//ans
+2. 4 3 1 4
+3. 4 4 3 3
+4. 4 4 3 4
+
+31. What will be the output of below code?
+void print(int i)
+{
+    if (i > 3)
+        return;
+    printf("%d",i);
+    return print((i++,i));
+}
+int main()
+{
+    print(1);
+}
+Answers
+1. Logical Error
+2. Compile Time Error
+3. Runtime Error
+4. 123//ans
+
+32. Directives are translated by the
+Answers
+1. Compiler
+2. Pre-Processor//ans
+3. Editor
+4. Linker
+
+33. What will be the output of the following C code?
+int main()
+{
+printf("%d",(! (25>25)));
+}
+Answers
+1. 0
+2. 1//ans
+3. 2
+4. 3
+
+34. Which of the following is real word analogy for a queue?
+Answers
+1. Stack of plates
+2. Deck of cards
+3. Line of people waiting for bus//ans
+4. Random Access Memory
+
+35. In binary search what happens if target element is not present in the array?
+Answers
+1. The algorithm terminates successfully.
+2. The algorithm enters an infinite times.
+3. The algorithm returns an error.
+4. The algorithm returns -1 or a similar indicator to conclude key is not present in array.
+
+36. Which of the following is not a collusion method used in open addressing?
+Answers
+1. Linear Probing
+2. Quadratic Probing
+3. Periodic Probing//ans
+4. Double Hashing
+
+
+37. In binary trees, node with no successor are called as ----- .
+Answers
+1. Leaf nodes//ans
+2. non-leaf nodes
+3. root nodes
+4. internal nodes
+
+38. Which sorting algorithm divides the array into a sorted and unsorted region and repeatedly selects the key element to add to the sorted region?
+Answers
+1. Insertion Sort//ans
+2. Selection Sort
+3. Merge Sort
+4. Heap Sort
+
+39. Inheritance in OOPs
+Answers
+1. Re-Use of existing code//ans
+2. creation of new data types
+3. Hiding Data
+4. Overloading Operators
+
+40. Which concept refers to the ability of a function to act in different ways based on the context?
+Answers
+1. Abstraction
+2. Polymorphism//ans
+3. Inheritance
+4. Encapsulation
+
+41. Which of the following best describes about constructors in OOPS?
+Answers
+1. A function called at the beginning of program
+2. A function called at the end of an object's lifetime
+3. A function that must be explicitly called by the programmer
+4. A function that initializes data members automatically when object is created
+
+42. Which type of inheritance involves a single class inheriting from multiple classes?
+Answers
+1. Single Inheritance
+2. Multiple Inheritance//ans
+3. Multilevel Inheritance
+4. Hierarchical Inheritance
+
+43. Friend functions in C++ can access :
+Answers
+1. Only public members of the class
+2. Only private members of the class
+3. All members of the class//ans
+4. Only protected members of the class
+
+44. Amount of memory required for a process is available but it is not contiguous. This scenario is called
+Answers
+1. Internal Fragmentation
+2. External Fragmentation//ans
+3. Runtime Fragmentation
+4. Compile time Fragmentation
+
+45. FIFO scheduling is _
+Answers
+1. Pre-emptive  Scheduling
+2. Non Preemptive Scheduling//ans
+3. Deadline Scheduling
+4. Fair share Scheduling
+
+46. Which OS allows multiple users to use it, without direct communication between them.
+Answers
+1. Dual Boot OS
+2. Time Sharing OS//ans
+3. Real Time OS
+4. Batch OS
+
+47. What type of data does OLTP primarily handle?
+Answers
+1. Historical Data
+2. Real-time Transactional Data//ans
+3. Analytical Data
+4. Predictive Data
+
+48. Which of the following scenarios is best suited for using a document-oriented NOSQL database?
+Answers
+1. Storing social network connections and relationships
+2. Managing product catalogs with varying attributes//ans
+3. Analyzing complex network structures and connections
+4. Handling high-volume time-series data
+
+49. What is the value of the following arithmetic expression : 3*2**10
+Answers
+1. 600
+2. 3072//ans
+3. 60466176
+4. 60000000000
+
+50. What is the purpose of a neural network in AI?
+Answers
+1. To mimic the human brain//ans
+2. To automate repetitive tasks
+3. To store and retrieve data
+4. To generate random numbers

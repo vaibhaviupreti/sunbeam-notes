@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page 4</title>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/@babel/standalone/babel.min.js"
+    ></script>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <div id="root2"></div>
+    <script type="text/babel">
+      // Basic Example
+      const root1 = ReactDOM.createRoot(document.getElementById("root1"));
+      function Hdr1() {
+        return <h1>Hello React!</h1>;
+      }
+      root1.render(<Hdr1 />);
+
+      // Hierarchy Example
+      const root2 = ReactDOM.createRoot(document.getElementById("root2"));
+      function Container() {
+        return (
+          <div>
+            <h4>The library for web and native user interfaces</h4>
+            <p>
+              React lets you build user interfaces out of individual pieces
+              called components. Create your own React components like
+              Thumbnail, LikeButton, and Video. Then combine them into entire
+              screens, pages, and apps.
+            </p>
+          </div>
+        );
+      }
+      root2.render(<Container />);
+    </script>
+  </body>
+</html>

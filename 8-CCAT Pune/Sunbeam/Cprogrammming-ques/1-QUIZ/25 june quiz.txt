@@ -1,0 +1,162 @@
+1. Which file will get closed through the fclose() in the following program?void main()
+	{		
+		FILE *fp, *ft;
+	       fp = fopen("pune.txt", "r");
+	       ft = fopen("karad.txt", "r");
+	       fclose(fp,ft);
+	}
+Answers
+1. pune.txt
+2. karad.txt
+3. Both
+4. Error in fclose() function._ans
+
+2. What is output of following programme?int main()
+{
+    char c;
+    FILE *fp;
+    fp=fopen("sunbeam.txt","r");
+    while((c=fgetc(fp))!=EOF)
+         printf("%c",c);
+    fclose(fp);
+    return 0;
+}
+Answers
+1. It will print the content of file sunbeam.txt _ans
+2. It will print the content of file till it encouter new line character
+3. Compilation Error
+4. None of the above
+
+3. Select a function which is used to write a string to a file…
+Answers
+1. pits()
+2. putc()
+3. fputs() _ans
+4. fgets()
+
+4. What is the operator used to make 1's One's compliment.?
+Answers
+1. & Bitwise AND Operator
+2. | Bitwise OR operator
+3. ~ Bitwise Negate Operator _ans
+4. ^ Bitwise Exclusive OR
+
+5. What is output of following Code?int main(){
+
+int a,b,c;
+a=4;
+b=2;
+c=a<<b && a>>b;
+printf("%d",c);
+}
+Answers
+1. 1  _ans
+2. 0
+3. 4
+4. 2
+
+6. What is output of following Code?        int main()
+{
+int a,b,c;
+a=~2;
+b=2;
+c=a<<b;
+for(;;)
+    printf("%d",c);
+     }
+Answers
+1. It will print -12.
+2. It will print -12 infinite time.  _ans
+3. It will print -12 two times.
+4. compile time error.
+
+7. what will the output of following program ?  
+------------t1.txt--------------------
+ABCDEFGHIJKLMNOP
+-----------------------------------------
+#include <stdio.h>
+int main( void )
+{
+	int i,start,end;
+	FILE *fp=NULL;
+	char buf;
+	fp = fopen("t1.txt", "r");
+	fseek(fp, 0, SEEK_SET);
+	start=ftell(fp);
+	fseek(fp, -1L, SEEK_END);
+	end=ftell(fp);
+	start -=2;
+
+	while(end != start)
+	{
+		buf=fgetc(fp);
+		printf("%c\t",buf);
+		fseek(fp, end, SEEK_SET);
+		end--;
+	}
+	fclose(fp);
+	return 0;
+}
+Answers
+1. Data prints in forward order.
+2. Data prints in reverse order. _ans
+3. Data prints with in forward order with some garbage
+4. Data prints with in reverse order with some garbage
+
+8. what will be the output of this code? 
+and will be entered for scanf statement will be 
+//sunbeamdac                                       
+//sunbeamdmc
+#include<stdio.h> 
+int main() 
+{ 
+    int i, n=2; 
+    char str[50];  
+    FILE *fptr = fopen("t3.txt", "w"); 
+    
+    for (i=0; i<n; i++) 
+    { 
+        puts("Enter a name"); 
+        scanf("%*c%s",str); 
+       fprintf(fptr,"%d].%s\n", i, str+2); 
+    } 
+    fclose(fptr);   
+    return 0; 
+}
+Answers
+1. Compiler error
+2. 0].beamdac   1].nbeamdmc _ans
+3. 0].beamdac   1].beamdmc
+4. 0].sunbeamdac   1].sunbeamdmc
+
+9. if we want add the record in existing file at end of file,  what should preferred mode ?
+Answers
+1. r
+2. w
+3. r+
+4. a  _ans
+
+10. #include<stdio.h>
+ int fun(char *str1)
+{
+    char *str2 = str1;
+    while (*++str1);
+    return (str1 - str2);
+}
+int main()
+{
+    char *str = "Sunbeam Pune And Karad";
+    FILE *file = fopen("sunbeam.txt", "w");
+    if (file != NULL) 
+    {
+    fprintf(file, "%d",fun(str));
+    fclose(file);
+    }
+    return 0;
+}
+
+Answers
+1. 22  _ans
+2. Sunbeam Pune And Karad
+3. 7
+4. 18

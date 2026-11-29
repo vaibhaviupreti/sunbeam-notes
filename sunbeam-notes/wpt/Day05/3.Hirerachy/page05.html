@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        class Person {
+            constructor(name, mobile) {
+                this.name = name
+                this.mobile = mobile
+            }
+
+            display() {
+                console.log('name - ' + this.name)
+                console.log('mobile - ' + this.mobile)
+            }
+        }
+
+        class Employee extends Person {
+            constructor(id, name, mobile, salary) {
+                super(name, mobile)
+                this.id = id
+                this.salary = salary
+            }
+            display() {
+                console.log('id - ' + this.id)
+                super.display()
+                console.log('salary - ' + this.salary)
+            }
+        }
+
+        const p1 = new Person('Anil', '9876543210')
+        p1.display()
+        console.log(p1)
+
+        const e1 = new Employee(1, 'Mukesh', '8976543210', 10000)
+        e1.display()
+        console.log(e1)
+    </script>
+</body>
+
+</html>

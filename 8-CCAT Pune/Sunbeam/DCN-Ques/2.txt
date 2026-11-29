@@ -1,0 +1,69 @@
+#1. Which of the following protocol is used to associate a logical address with a physical address?
+Answers
+1. Reverse Address Resolution Protocol
+2. Internet Control Message Protocol
+3. Address Resolution Protocol//ans
+4. Internet Group Message Protocol
+
+2. Routers operate on which layer of OSI model?
+Answers
+1. Network Layer//ans
+2. Physical Layer  
+3. Session Layer
+4. Transport Layer
+
+3. How many bits does IPv4 address has?
+Answers
+1. 64
+2. 128
+3. 8
+4. 32//ans
+
+4. Which class provides the largest number of hosts per network?
+Answers
+1. Class A//ans
+2. Class B
+3. Class C
+4. Class D
+
+5. Which of the following protocols is used in E-mail
+Answers
+1. IMAP
+2. POP3
+3. SMTP
+4. All of the above//ans
+
+6. Which layer is responsible for Encryption and decryption in the OSI model?
+Answers
+1. Session Layer
+2. Presentation Layer//ans
+3. Application Layer
+4. Transport Layer
+
+7. Which is end-user layer in OSI model?
+Answers
+1. Session Layer
+2. Network Layer
+3. Transport Layer
+4. Application Layer//ans
+
+#8. TCP and UDP protocols are operated on which layer of TCP/IP?
+Answers
+1. Transport Layer
+2. Network Layer
+3. Data Link Layer
+4. Application Layer//ans
+
+9. Transmission mode used at Phyical layer can be ?
+Answers
+1. Simplex
+2. Half Duplex
+3. Full Duplex
+4. All of the Above//ans
+
+10. Which of the following layer enables the user, whether human or software, to access the network in OSI model?
+Answers
+1. Presentation layer
+2. Application Layer//ans
+3. Network Layer
+4. None of the Above

@@ -1,0 +1,48 @@
+Any Specific Questions
+
+1. Revise different types of D.I in spring
+2. Enter auto wiring - with XML 
+
+3. For hybrid approach  (lesser xml & majority annotations)
+Refer -
+3.1 "day12-data\day12_help\spring sequence for annotations.txt"
+3.2 "Spring Reference Material\diagrams\xml vs annotations.png"
+
+
+@Autowired - has attribute required="true|false"
+Default value=true (implying depcy is mandatory -> SC throws the exception -NoSuchBeanDefinitionException & aborts!)
+To specify optional depcy , required=false(NOT RECOMMENDED!!!!!)
+
+
+@Autowired - at field level 
+- SC creates dependent object first & then resolves the depcy
+- not reco.
+Spring recommends 
+- Constructor based D.I
+
+
+Note this !
+Field level D.I (no setters n no paramterized ctor)
+1. @Autowired //=> autowire=byType
+private Teacher myTeacher;
+In case of no match - SC throws the exception - NoSuchBeanDefinitionException
+In case multiple matches - NoUniqueBeanDefinitioException
+In case exact match - no exceptions --B.L works using dependenices .
+
+2. @Autowired(required=false) //=> autowire=byType
+private Teacher myTeacher;
+In case of no match - B.L failure (NPExc) 
+In case multiple matches - NoUniqueBeanDefinitioExc
+In case exact match - no exceptions --B.L works using dependenices .
+
+
+3. @Autowired //=> autowire=byType
+@Qualifier("eng") //=byName
+private Teacher myTeacher;
+
+In case of no match - SC throws the exception - NoSuchBeanDefinitionException
+In case multiple matches - NoUniqueBeanDefinitioExc
+In case exact match - no excs --B.L works using dependenices .
+
+4. Enter Spring MVC
+- Refer to Spring MVC Steps.

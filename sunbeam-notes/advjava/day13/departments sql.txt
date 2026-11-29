@@ -1,0 +1,6 @@
+INSERT INTO departments (created_on, last_updated, dept_name, location)
+VALUES
+(CURDATE(), NOW(), 'Human Resources', 'Pune'),
+(CURDATE(), NOW(), 'Information Technology', 'Bangalore'),
+(CURDATE(), NOW(), 'Finance', 'Mumbai'),
+(CURDATE(), NOW(), 'Marketing', 'Delhi');

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>async..await</title>
+    <script src="./promisebasedinternallibrary.js"></script>
+</head>
+
+<body>
+    <button onclick="getData()">get Data</button>
+    <script>
+        async function getData() {
+            try {
+                const empData = await getEmployees()
+                console.log(empData)
+                const deptData = await getDepartments()
+                console.log(deptData)
+            } catch (error) {
+                window.alert(error.error)
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+1. The physical layer concerns with
+Answers
+1. bits//ans
+2. frames
+3. packets
+4. None of the above
+
+2. Which standard TCP port is assigned for HTTP?
+Answers
+1. Port 21
+2. Port 80//ans
+3. Port 23
+4. Port 24
+
+3. ____________receive the signal and noise at their input separate out the signal from noise and regenerate the signal which is free from noise.
+Answers
+1. Repeaters//ans
+2. Amplifiers
+3. Routers
+4. Separators
+
+4. Which layer needs ports or service access points?
+Answers
+1. Transport//ans
+2. Session
+3. Presentation
+4. Physical
+
+5. Which Protocol is based on end-to-end delivery?
+Answers
+1. TCP//ans
+2. DNS
+3. IP
+4. FTP
+
+6. which class of network specifies, the first 16 bits a particular network, and the last 16 bits  a particular host.
+Answers
+1. class A
+2. class C
+3. class B//ans
+4. class D
+
+7. Bridges operates in which layer of the OSI model?
+Answers
+1. Presentation layer
+2. Data link layer//ans
+3. Network layer
+4. Transport layer
+
+8. Which of the following functions does UDP perform?
+Answers
+1. Process to process communication//ans
+2. Host to host communication
+3. End-to-end reliable data delivery
+4. interface to interface communication
+
+9. Which of the following protocol is/are defined in Transport layer?
+Answers
+1. FTP
+2. TCP
+3. UDP
+4. Option B & C//ans
+
+10. In OSI network architecture the routing is performed by
+Answers
+1. Network//ans
+2. Data Link
+3. Transport
+4. Session
+
+11. 172.31.25.151 is an example of_______________ IP Address.
+Answers
+1. Public
+2. Private//ans
+3. Class A
+4. Class E
+
+12. What is the function of Network Interface Cards?
+Answers
+1. connects the clients, servers and peripherals to the network through a port//ans
+2. allows you to segment a large network into smaller, efficient networks
+3. connects networks with different protocols like TCP/IP
+4. boost the signal between two cable segments or wireless access points
+
+13. Which of the following Switching technique requires Communication establishment between source and destination?
+Answers
+1. Packet switching
+2. Circuit switching//ans
+3. Message switching
+4. None of above
+
+14. In which  of the following is WAN used
+Answers
+1. ARPANET
+2. Internet
+3. ERNET
+4. All of the above//ans
+
+15. The system crucially depends on host node if it fails entire network fails" is scenario in which of the following topology?
+Answers
+1. Ring Topology
+2. Star Topology//ans
+3. Completely Connected
+4. None
+
+16. Half-duplex Communication can transmit data in _______  but in ________ at a time?
+Answers
+1. Single direction, one direction
+2. Both   direction, one direction//ans
+3. Single direction, both direction
+4. None
+
+17. IPV6 uses ?
+Answers
+1. 16 Bit address space
+2. 32 Bit address space
+3. 128 Bit address space//ans
+4. 74 Bit address space
+
+18. Encoding,decoding,Compression and decompression is done at which of the following layer?
+Answers
+1. Transport Layer
+2. Network Layer
+3. Physical Layer
+4. Presentation Layer//ans
+
+19. Which of the following protocols are used at Application layer?
+Answers
+1. FTP
+2. rlogin
+3. X.400
+4. All of the above//ans
+
+20. Bridge operates at
+Answers
+1. Physical layer
+2. Datalink layer//ans
+3. Application layer
+4. Both A and B 

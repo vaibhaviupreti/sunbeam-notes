@@ -1,0 +1,7 @@
+VSCode Extensions
+==========================================================
+1. [Auto Import] (https://marketplace.visualstudio.com/items?itemName=NuclleaR.vscode-extension-auto-import)
+2. [Auto Rename Tag] (https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
+3. [ES7 React Snippets] (https://marketplace.visualstudio.com/items?itemName=rodrigovallades.es7-react-js-snippets)
+4. [Code Spell Checker] (https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) -- Optional
+5. [HTML5 Boilerplate] (https://marketplace.visualstudio.com/items?itemName=sidthesloth.html5-boilerplate) -- Optional

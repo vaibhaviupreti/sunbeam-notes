@@ -1,0 +1,213 @@
+SECTION A - 40+
+SECTION B - 25+
+study then questions
+
+SECTION A 
+----------
+ENGLISH:[15]
+============
+synonyms
+antonyms
+reading comprehension(passage)-in the end
+sentence correction, 
+prepositions(of,by,on,at,with..),
+articles,
+arrangement of sentences
+
+study also in the end
+indiabix(all), freetest4u, examveda(for more questions),word power made easy()
+yt-Study smart
+
+
+QUANT-APTI[15]
+==============
+no systems
+hcf & lcm-calculation
+percentage
+average
+profit loss
+area(vol,surface)
+si,ci(interest)
+ratio proportion-calculation
+time and work
+time and distance
+train
+boat streams
+calendar,clock
+mixture allegation
+
+wifi study, adda 24/7
+indiabix, freetest4u,examveda
+yt: feel free to learn, Study smart
+
+CRITICAL REASONING:[10]
+=======================
+blood relation
+directions sense
+sitting arrangement(circular table, straight line)
+coding decoding
+puzzle test
+data sufficiency
+syllogism(2,3 stmts and conclusion)
+number series
+indiabix
+
+COMPUTER FUNDAMENTALS:[5]
+=========================
+units of cpu: cu,mu,cache,main primary memory,ram
+process names, bits asked
+networking part bhi hai isme
+pradeep sinha,preeti sinha book
+tutorials point, javatpoint
+
+CONCEPTS OF PROGRAMMING:[5]
+
+SECTION B
+---------
+C PROGRAMMING[10]
+=================
+data types,operators,loops 
+functions:userdef,passby value, reference
+pointers:void,null, functional
+strings:length..
+arrays:1d,2d,static/dynamic, memory allocation
+pre-processors
+structure,union,
+enum
+typeof,macro
+
+notes, study in depth, with compiler
+
+let us C(yashwant),dennis ritchie
+yt:naresh IT,mySirG,code with harry,neso academy
+sanfoundry,indiabix,freetests4u,programizz
+  
+DATA STRUCTURE[10]
+===================
+algorithm
+time complexity-worst
+sort and search-solve,sort:bubble,insertion,search:binary,linear 
+stack:operations,applications
+queue:types
+linkedlist:single,doubly,(code dekhlo) circular
+tree:binary,avl,spanning
+graph:terms
+fifo,lifo kisme lagta hai
+
+starting topics se depth questions(stack,queue,arr,str,sort,search,time complexity),last topics:simple Q(graph,tree height)
+bubble sort(iteration level),merge sort(time complexity),bubble(time complexity)pair question-table
+precat course
+they will provide case and ask data structure neede for that
+jenny, saurabh shukla, sunbeam black book(all numericals seggrigated here)
+linked list, tree(orders)
+indiabix, sanfoundry, allindiaexams,examveda
+
+OOPS USING C++[10]
+==================
+class,object
+inspectors,mutators,constructors & destructors
+cin,cout,malloc,default args,inline funct
+func overloading,operator overloading
+basic q:pillars(polymorphism,inheritance, abstraction, encapsulation)
+friend function& class, private func(theory must)
+data member, member func, access specifier
+
+sometimes snippet comes(ek baar sirf c++ se snippets aaye)
+search topic wise, less code snippets
+project:constr,destructor,func call, obj create
+test your c++ skills(yashwant), blackbook,tutorials points
+notes,pillars(polymorphism,inheritance(little code and ask concept), abstraction, encapsulation)
+yt:mySirg
+india bix sanfoundry
+
+OPERATING SYSTEMS[5]
+====================
+memory management
+page faults
+segmentation paging
+deadlock
+fragmentation
+unix/linux(general q)
+process states
+dispatcher threads
+
+numerical can also come: semaphore, real time OS
+galvin,sunbeam-blackbook
+theory questions mostly
+gate smashers*,indiabix, sanfoundry, allindiaexams,examveda
+
+DCN-NETWORKING[5]
+==================
+luck(out of context bhi jata hai)
+
+BASICS OF BIG DATA[5]
+======================
+
+ARTIFICIAL INTELLIGENCE[5]
+
+
+english 10min
+logical 15
+aptitude 20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Select folder -->open git bash 
+
+give following command
+
+git clone https://github.com/PreCAT-PH35/Aptitude.git
+
+Access Token Key:
+REMOVED_TOKEN
+
+username : sunbeamprecat9
+password : REMOVED_TOKEN
+
+
+
+
+Dear Student for DS data 
+
+Select folder -->open git bash 
+
+give following url for git clone for DS module
+git clone https://github.com/PreCAT-PH35/DataStructure.git
+
+*Access Token Key:
+REMOVED_TOKEN
+
+
+
+
+
+
+
+
+

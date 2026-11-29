@@ -1,0 +1,87 @@
+1. _____ algorithm follows divide and conquer strategy.
+Answers
+1. Merge sort-ans
+2. Insertion sort
+3. Bubble sort
+4. All of the above
+
+
+2. In_____ sort largest element gets bouble out and then 2nd largest element gets bouble out to get ascending ordered sorted list of elements.
+Answers
+1. Insertion Sort
+2. Selection Sort
+3. Bubble Sort-ans
+4. None of the above
+
+3. How Many iterations will it takes to find 38 from an given array using binary search arr = {10,20,38,57,100}.
+Answers
+1. 4
+2. 2
+3. 3
+4. 1-ans
+
+4. What is the Worst case time complexity of bubble sort?
+Answers
+1. O(n log(n))
+2. O(n n!)
+3. O(n^2)-ans
+4. Ω(n)
+
+5. What is the average case time complexity of selectoin sort?
+Answers
+1. O(n n!)
+2. O(n log(n))
+3. Ω(n)
+4. O(n^2)-ans
+
+6. What is time complexity of Binary search?
+Answers
+1. O( log(n))-ans
+2. O(n n!)
+3. Ω(n)
+4. O(n)
+
+7. Constant time is as order growth 1,
+ select statement which proves the same
+Answers
+1. for ( i= 1 ; i<=5*i; i++){ printf("i = %d" , i); }
+2. int n=5; for ( i= 1 ; i<=n; i++){ printf("i = %d" , i); }
+3. c = a + b-ans
+4. none of these
+
+8. What is the exit condition of the binary search when "start" is the beginning and "end" is the ending of the sorted array ?
+Answers
+1. start != end
+2. end == start
+3. end  >  start
+4. end < start-ans
+
+9. Sort the following list in ascending order by using selection sort.
+12  17  33  13  24  10
+What will be the sequence after 3rd pass?
+Answers
+1. 10  12  17  33  24  13
+2. 10  12  13  33  24  17-ans
+3. 10  12  13  17  24  33
+4. 10  12  13  17  33  24
+
+10. The time complexity when determining the efficiency of an algorithm is measured by :
+Answers
+1. Counting the micro seconds.
+2. Counting the bytes of algorithm.
+3. Counting the number of statements.
+4. Counting the number of key operations.-ans
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,33 @@
+package com.ums.repository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import com.ums.dtos.UserDTO;
+import com.ums.entities.User;
+import com.ums.entities.UserRole;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+	/*
+	 * Get All Users from specified role , with reg amount <= specified amount
+	 */
+	List<User> findByUserRoleAndRegAmountIsLessThanEqual(UserRole role, int amount);
+
+	/*
+	 * Return count of users born after specified date
+	 */
+	int countByDobAfter(LocalDate date);
+	/*
+	 *  Delete all users from specified role
+	 */
+	int  deleteByUserRole(UserRole role);
+	/*
+	 * 5. Get firstname , last name , dob of users  from specified role , born between specified start & end date 
+	 */
+	@Query("select new com.ums.dtos.UserDTO(u.firstName,u.lastName,u.dob)  from User u where u.userRole=:rl and u.dob between :start and :end")
+	List<UserDTO> getSelectedUserDetails(@Param("rl") UserRole role,@Param("start") LocalDate strt,@Param("end") LocalDate end1);
+}

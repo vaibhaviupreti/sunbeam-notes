@@ -1,0 +1,382 @@
+1. Conventional method to store raw address in C programming which of the following is used
+Answers
+1. Integer Pointer(me_attempted)
+2. Null pointer
+3. Void pointer-answer
+4. All of the Above
+
+2. What will be the o/p of the following program 
+
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+	int a=11;
+	if(a>10)
+		printf("Value of a is %d ",a);
+		printf("Value is greater than 10");
+	else
+		printf("Value is less than 10");
+        printf("Outside the if statement");
+}
+Answers
+1. Value of a is 10
+  Value is greater than 10
+2. Value of a is 10
+  Outside the if statement
+3. Compile time Error -answer
+4. Value is greater than 10
+  Outside the if statement
+
+  3. What will be the o/p of the following statment 
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+
+	int a=10;
+	int b=20;
+
+	if(a==100)
+	if(b==20)
+	printf("Match 1");
+	else
+	printf("Match 2");
+}
+Answers
+1. Match 2
+2. Compiletime error(my selection)
+3. Runtime Error
+4. No Output-answer
+
+4. What will be the o/p of the following code
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+	int result=0;
+	result = printf(" ");
+	switch (result)
+	{
+		case 0:
+			printf("Hello 0 ");
+			break;
+		case 1:
+			printf("Hello 1 ");
+			break;
+		default:
+			printf("Default case");
+			break;
+	}
+}
+
+Answers
+1. Hello 0
+2. Default case
+3. No Output
+4. Hello 1-answer
+
+5. What will be the o/p of the following code
+#include<stdio.h>
+int main()
+{
+	int num=10;
+	int * const ptr = NULL;
+	ptr=&num;
+	printf("%d",*ptr);
+	printf("%d",num);
+}
+Answers
+1. 10 10
+2. 10 0
+3. Compile time Error-answer
+4. 0 0
+
+6. What is constant in the following snippet
+  int * const ptr;
+Answers
+1. value is constant
+2. Both value and pointer is constant
+3. Pointer is constant-answer
+4. No such declaration allowed
+
+7. What will be the o/p of the following code
+#include<stdio.h>
+void show(void);
+int main(void)
+{
+	int i;
+	for (i = 0;i<=5; ++i)
+	{
+		if(i==5)
+			goto display;
+		printf("%d",i++);
+	}
+}
+void show(void)
+{
+	display:
+	printf("Hello");
+}
+
+Answers
+1. 2 4 6 Hello
+2. 0 2 5 Hello (my selection)
+3. Compile time Error-answer
+4. 0 2 4 6
+
+8. What will be the o/p of the following code
+#include<stdio.h>
+struct bit
+{
+	
+	unsigned int a:3; //3 bits //111=>8 (0-8)
+	int b:3; //3 bits
+};
+int main()
+{
+	struct bit b1;
+	b1.a=10; //1010 //010
+	b1.b=5;  //101 //right
+	printf("%d",b1.a); // 010=2 (keep 3 bits), 
+	printf("%d",b1.b); //
+}
+Answers
+1. 1 -2
+2. 2 -3 (answer)
+3. 1 -2
+4. 1  1
+
+9. #include<stdio.h>
+int main()
+{
+    while(1)
+    {
+        if(printf("%d ",printf("sunbeam ")+ 2) +printf("PG-DAC "+3))
+        break;
+        else
+        continue;;;;;;;;
+    }
+}
+Answers
+1. sunbeam 8 PG-DAC
+2. sunbeam 10 DAC (answer)
+3. Compile time error
+4. Infinite Loop
+
+10. #include<stdio.h>
+int main()
+{
+int i = 90;
+void *p=&i; //
+printf("%c",*(char*)p +32); //z=122
+}
+
+Answers
+1. Compiler time error-(my_selection)
+2. Segmentation fault/runtime crash
+3. z   (answer)
+4. Z
+
+11. #include <stdio.h>
+int main()
+{
+int a = 0 ;     
+int *const ptr = &a ; 
+printf("%p ", ptr);
+ptr++;
+printf("%p ", ptr);
+}
+Answers
+1. 0 1
+2. compilation Error-answer
+3. Run Time Error-my selection
+4. None of the above
+
+12. #include<stdio.h>
+#include<string.h>
+int main()
+{
+char str[]={'s','u','n','b','\0','e','a','m'};
+printf("%s",str+4);
+return 0;
+}
+Answers
+1. s
+2. sunbeam
+3. No Output-answer
+4. None of the above-my selection
+
+13. #include<stdio.h>
+#include<string.h>
+int main()
+{	
+char *str[] = {"DAC", "DMC", "DBDA", "DESD", "DITTIS", "PRECAT"};
+printf("%d, %d, %d", sizeof(str), strlen(str[5]),sizeof(str[5]));
+return 0;
+}
+Answers
+1. 24, 6, 4-answer
+2. 24, 7, 7
+3. 24, 6, 7//ptr=8
+4. 4, 6, 4
+
+14. if we give following input on commmand line  
+
+.\a.exe sunbeam karad pune marketyard hinjewadi
+
+#include <stdio.h>
+ #include<string.h>
+
+int main(int argc, char *argv[])
+ {   
+    printf("%s", 2 + ++argv[strlen(argv[3])-strlen(argv[2])+2] );
+    return 0;
+}
+Answers
+1. beam-answer
+2. rad
+3. ne
+4. njewadi
+
+15. #include <stdio.h>
+
+enum Season { SPRING = 1, SUMMER, AUTUMN = 4, WINTER };
+int main() 
+{
+    enum Season currentSeason = SUMMER;
+    
+    switch (currentSeason , currentSeason + 1) {
+
+		break;
+        case SPRING:
+            printf("It's Spring!");
+            break;
+        case SUMMER:
+            printf("It's Summer!");
+		
+        case AUTUMN:
+            printf("It's Autumn!");
+            break;
+        case WINTER:
+            printf("It's Winter!");
+            break;
+            
+        default:
+            printf("Indian season.");
+    }
+
+    return 0;
+}
+
+Answers
+1. It's Spring
+2. It's Summer
+3. Error due to break without case
+4. Indian season-answer
+--------------------------------------------------------------
+16. #include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int *p;
+    p = (int *)malloc(20); /* Assume p has address of 1212 */
+    free(p);
+    printf("%u %u ", p,p++);
+    
+    return 0;
+}
+Answers
+1. 1216 1212-answer
+2. Garbage value
+3. 1216 1216
+4. 1212 1212
+--------------------------------------------------------------
+17. #include<stdio.h>
+int main()
+{
+	#ifndef max
+	printf("sun");
+	printf("beam");
+}
+Answers
+1. beam
+2. sun
+3. sunbeam//gpt-answer
+4. complier error-answer
+
+#ifndef max → checks if max is NOT defined
+Since max is not defined anywhere, the block executes
+--------------------------------------------------------------
+18. #include<stdio.h>
+
+struct ABC{
+    char x,y,z;
+};
+
+int main(){
+    struct ABC a={'1','0','a'+2};
+    struct ABC *b=&a;
+    printf("%c %c",*((char*)b+1),*((char*)b+2));
+    return 0;
+}
+Answers
+1. 0 a
+2. 1 a
+3. a b
+4. 0 c-Answer
+--------------------------------------------------------------
+19. what is the output if address is 6422296.
+#include<stdio.h>
+struct abc{
+    int x;
+    struct abc *y;
+};
+int main(){
+    struct abc a={10,&a};
+    a.x=10;
+    printf("%d %u",a.x,a->y);    
+}
+Answers
+1. compiler error-answer
+2. runtime error
+3. 10 6422296
+4. garbage 6422296
+
+//a->y	❌ invalid (a not pointer)
+//correct form: a.y->x
+--------------------------------------------------------------
+20. if file contents following data in Sunbeam.txt
+[PUNE KARAD SATARA MUMBAI]
+
+#include <stdio.h>
+int main( void )
+{
+	FILE *fp=NULL; char c[1024];
+	fp = fopen("Sunbeam.txt", "r");
+	fseek(fp, 0, SEEK_END);
+	fseek(fp, -9L, SEEK_CUR);
+	fgets(c, 5, fp);
+	puts(c);
+	return 0;
+}
+Answers
+1. RA MUM
+2. ARA
+3. TARA M
+4. RA M    //answer
+---------------------------------------------------------
+
+fp = fopen("Sunbeam.txt", "r");
+fseek(fp, 0, SEEK_END);        // Move to end → position 24
+fseek(fp, -9L, SEEK_CUR);      // Move back 9 bytes → now at position 15
+fgets(c, 5, fp);               // Read 4 chars (5 = 4 + 1 for '\0')
+puts(c);                       // Print the string
+
+'R', 'A', ' ', 'M' → then adds '\0'
+
+There is:
+❌ No \0 (null terminator) stored
+❌ No EOF byte stored
+--------------------------------------------------------------

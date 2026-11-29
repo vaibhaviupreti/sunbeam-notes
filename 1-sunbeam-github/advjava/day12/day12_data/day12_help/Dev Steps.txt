@@ -1,0 +1,162 @@
+Spring MVC Development Steps (w/o spring boot)
+- Hybrid configuration (less XML & more annotations)
+
+1. Extract , Copy & import
+ - "git\advjava\template Project\spring_mvc_hibernate.zip"
+
+2. After Force Update & building (clean compile)
+ - downloads spring web dependencies
+
+3. Configure Spring supplied Front Controller
+- to intercept any incoming request from any client
+
+3.1 web.xml
+Add servlet tags
+servlet-name : spring (can be anything !)
+servlet-class : o.s.web.servlet.DispatcherServlet (D.S)
+load-on-startup : 1
+url-pattern : /
+- life cycle managed by WC
+
+3.2 Job of D.S
+- To start SC from init() method of the D.S
+- using XML based instructions
+Defaults
+name of the xml config file - servletName-servlet.xml (Eg. spring-servlet.xml)
+Location - WEB-INF
+Contains - instructions for SC
+<mvc:annotation-driven/>
+ - To enable MVC annotations 
+ - SC creates an empty map
+ -  HandlerMapping 
+  - to store mapping between incoming request & Handler method
+
+4. Create request handling controller (=Handler)
+- to render home (welcome) page.
+Mandatory annotation at the class level
+@Controller
++
+Request handling Method level annotation
+@RequestMapping - can intercept ANY HTTP method(service of HttpServlet)
+@GetMapping - can intercept - GET - doGet
+@PostMapping - POST - doPost
+
+5. Configure Spring supplied ViewResolver spring bean
+Class - o.s.w.s.view.InternalResourceViewResolver
+Properties 
+prefix - /WEB-INF/views
+suffix - .jsp
+Job
+ - to resolve actual view name(AVN)
+AVN=prefix+LogicalViewName+suffix
+
+6. Create JSP based view layer.
+eg.  /WEB-INF/views/index.jsp
+- add welcome message.
+
+
+7. Clnt
+http://localhost:8080/spring_mvc_hibernate/
+-> D.S (DispatcherServlet) ->url-pattern(key) -> H.M (HandelerMapping) 
+H.M -> F.Q Handelt className . methodName -> D.S
+D.S -> method invocation -> Handler's method
+Method Rets -> LVN (logical view name) -> D.S
+D.S -> LVN -> ViewResolver(V.R) -> AVN (actual view name) -> D.S
+D.S checks if model attributes (=data | results) are present ?
+Yes - adds the model attributes under request scope -> forwards
+NO - directly forwards
+D.S (SC) forwards the client to view layer(JSP)
+JSP renders the view
+-> control rets to D.S -> sends resp to the client 
+- completes request resp loop.
+
+8. What is a model attribute/s ?
+- Represents results / data.
+- Handler sends them -> D.S
+- D.S -> LVN -> V.R -> AVN -> D.S
+-D.S adds these model attributes under request scope -> forwards to JSP
+Access them 
+ ${requestScope.modelAttrbuteName}
+
+9. To add model attributes
+ 
+Use o.s.w.s.ModelAndView - class 
+ - holder of LVN + model atturbutes
+Constructor 
+public ModelAndView(String LVN, String modelAttributeName, Object modelAttributeValue)
+
+10. Create a Handler
+- TestController
+
+11. Another way of adding model attributes 
+- o.s.ui.Model
+ - Map interface to store model attributes
+How ?
+Simply add Model as the argument in the request handling method
+SC creates EMPTY model map & passes it to the method
+
+API of Model i/f 
+public Model addAttribute(String modelAttrName,Object modelAttrValue)
+- to add model attribute(supports method chaining)
+
+Return type of Handler method 
+- String (LVN) 
+ LVN  explicitly to D.S
+ SC implicitly returns Model map -> D.S
+
+12. Objective 
+Spring MVC & Hibernate Integration (w/o spring boot)
+-To render List of users from DB
+
+13.  Un comment (from spring-servlet.xml)
+- <import resource="classpath:/hibernate-persistence.xml"/>
+(Location - <resources> folder)
+
+14. Edit DB name & password
+- <resources> / database.properties 
+
+15. Description of hibernate-persistence.xml (any name !)
+15.1 Configure Apache Supplied DataSource bean 
+- DBCP
+15.2 Configure Spring supplied , Provider of SessionFactory bean
+(removes the need of creating HibernateUtils)
+- o.s.orm.hibernate5.LocalSessionFactoryBean
+ - provider of SessionFactory
+Properties 
+- packagesToScan (eg. com.ums.entities)
+ - name of the package of entities
+
+15.3 Configure Spring supplied ,  TransactionManager bean
+ - to manage transactions automatically
+ - results in no boiler plate code.
+
+-  o.s.orm.hibernate5.HibernateTransactionManager
+
+15.4 Enable auto transacation support 
+ - using annotation
+ (@Transactional)
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

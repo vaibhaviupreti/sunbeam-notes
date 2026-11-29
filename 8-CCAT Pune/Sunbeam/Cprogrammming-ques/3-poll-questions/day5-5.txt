@@ -1,0 +1,29 @@
+ 5. In which of the following is not an appropriate scenario to use
+the conditional operator?
+
+A. Assigning a value based on a comparison
+we do it normally
+int max = (a > b) ? a : b;
+---------------------------------------------------------------------
+
+B. Returning a value from a function based on a condition
+e.g. condition? return true part : return false part ;
+int getResult(int x) {
+    return (x > 0) ? 1 : -1;
+}
+
+ returning from a ternary inside a function is discouraged due to readability or potential misuse.
+---------------------------------------------------------------------
+
+C. Performing complex logical operations involving multiple
+conditions
+int x = (a > b && c < d) ? ((e == f) ? 1 : 2) : 3;
+
+While nested ternary expressions are harder to read, they are syntactically valid.
+
+Best avoided in real-world code for readability, but still technically appropriate.
+---------------------------------------------------------------------
+
+D. Shortening an if-else statement
+int x;
+x = (a > b) ? 100 : 200;

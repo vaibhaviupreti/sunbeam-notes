@@ -1,0 +1,151 @@
+1. A basic instruction that can be interpreted by a computer generally has ___________.
+Answers
+1. An opcode and operands-answer
+2. A decoder and accumulator
+3. Sequence register and decoder
+4. None of above
+
+2. ______________ is heart of the processor which performs many different operations.
+Answers
+1. ALU-answer
+2. Motherboard
+3. Control Unit
+4. Memory
+
+3. SDRAM stands for ____________.
+Answers
+1. System dynamic random access memory
+2. Synchronous dynamic ramdom access memory-answer
+3. Both A and B
+4. None of the above
+
+4. Cache memory is used to increase the average time to access data from the Main memory.
+Answers
+1. True
+2. False-answer
+
+5. In RISC based architectures, optimization of instruction scheduling is done by using _______ to use CPU efficiently.
+Answers
+1. Pipeline
+2. Without pipeline
+3. Both A and B
+4. None of above
+
+6. Which of the following circuit is used to convert binary data into the decimal.
+Answers
+1. Encoder
+2. Multiplexer
+3. Decoder
+4. Code converter-answer
+
+7. Bootstrap loader resides in ____________.
+Answers
+1. Hard Disk
+2. Any bootable Device
+3. RAM
+4. ROM-answer
+
+8. __________ bus used to connect the monitor to the CPU.
+Answers
+1. SCSI bus
+2. PCI bus-answer
+3. AMBA bus
+4. memory bus
+
+9. Virtual memory consists of _________.
+Answers
+1. static RAM
+2. Dyanmic RAM
+3. Magnetic memory-answer
+4. None of the above
+
+10. The time required to complete one instruction is called __________.
+Answers
+1. Fetch time
+2. Execution time-answer
+3. Control time
+4. All of these
+
+11. _______is a dedicated processor that combines interface unit and DMA as one unit.
+Answers
+1. Input-Output Processor-answer
+2. Only input processor
+3. Only output processor
+4. None of the above
+
+12. The term "clock speed" in computer architecture refers to:
+Answers
+1. The number of cores in the CPU.
+2. The number of cycles per second that the CPU executes.-answer
+3. The size of the CPU cache memory.
+4. The number of instructions a CPU can execute simultaneously.
+
+13. Which computer bus is responsible for facilitating communication between the CPU and memory?
+Answers
+1. System Bus-answer
+2. Expansion Bus
+3. Control Bus
+4. Address Bus
+
+14. Which addressing mode allows direct access to the memory location of an operand?
+Answers
+1. Immediate Addressing Mode
+2. Indirect Addressing Mode
+3. Direct Addressing Mode-answer
+4. Register Addressing Mode
+
+
+15. The number of bits a CPU can process in a single instruction is referred to as its:
+Answers
+1. Word Size-answer
+2. Clock Speed
+3. Cache Size
+4. Address Bus Size
+
+16. The MIPS architecture uses a 5-stage pipeline. What is the correct order of these pipeline stages?
+Answers
+1. Fetch, Decode, Execute, Memory, Write-back-answer
+2. Fetch, Decode, Memory, Execute, Write-back
+3. Fetch, Decode, Execute, Write-back, Memory
+4. Fetch, Decode, Write-back, Execute, Memory
+
+17. In a Von Neumann architecture, what is the major drawback that limits the overall performance?
+Answers
+1. Limited instruction set size
+2. High hardware complexity
+3. Sequential execution of instructions-answer
+4. Lack of cache memory
+
+18. Which of the following is a characteristic of RISC (Reduced Instruction Set Computer) architecture?
+Answers
+1. Complex instructions
+2. Large instruction set
+3. Single-cycle execution-answer
+4. Microprogrammed control unit
+
+
+19. When fetching data from memory, what is the role of the Memory Address Register (MAR)?
+Answers
+1. It holds the data fetched from memory
+2. It stores the memory address of the data to be fetched-answer
+3. It decodes the data fetched from memory
+4. It performs arithmetic operations on the fetched data
+
+20. The primary purpose of the control unit in a computer is to:
+Answers
+1. Perform arithmetic and logical operations
+2. Manage data transfers between registers and memory
+3. Interpret and execute program instructions-answer
+4. Handle input/output operations
+
+
+
+
+
+
+
+
+
+
+
+

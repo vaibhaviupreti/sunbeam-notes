@@ -1,0 +1,1 @@
+PowerShell -ExecutionPolicy Bypass -File "finalcheck_v1.ps1"

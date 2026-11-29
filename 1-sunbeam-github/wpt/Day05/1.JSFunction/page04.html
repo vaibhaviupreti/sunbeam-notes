@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // hoisting
+
+        function f1(n1, n2) {
+            console.log("OG - Inside f1(n1, n2)")
+        }
+
+        f1(10, 20)
+
+        function f1(n1, n2) {
+            console.log("OverWriten - Inside f1(n1, n2, n3)")
+        }
+
+        f1(10, 20)
+
+    </script>
+</body>
+
+</html>

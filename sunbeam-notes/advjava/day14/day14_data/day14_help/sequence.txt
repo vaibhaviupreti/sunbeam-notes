@@ -1,0 +1,53 @@
+1. Revise & Complete
+ - User Update functionality
+ - 2 way data binding
+
+2. Transaction management internals
+Refer 
+ "dya14_data\day14_help\diagrams\Tx management.png"
+
+spring.jpa.open-in-view=false
+=> OSIV 
+ Open session in view 
+ - anti pattern
+-> If you enable this property -> Hibernate session will be kept open till view is rendered.
+-> Resulting into DB connection keeping open for longer time , reducing re usability 
+-> reduced scalability !
+
+3. Enter REST
+ - concept , implementation & annotations
+
+
+1. Complete Update Employee
+ - 2 way data binding
+
+2. Discuss Add Employee.
+
+3. Enter REST
+- Concept , Annotations & Implementation
+
+2 way data binding using Spring MVC 
+Problem
+In case of add new entity | update entity details
+client will send multiple request params to the server
+-> results into mulitple @RequestParam in method arguments
+Solution - 
+Instead use Spring supplied form tag library to do the 2 way data binding(model <-> view)
+- for auto binding multiple request params -> server side object (entity)
+
+Dev Steps 
+1. In render form method
+ - bind model -> view (i.e add it under model map)
+- Add entity details in model map 
+
+2. In the JSP , use spring supplied form tag library
+- for data binding
+
+3. Upon form submission ,
+- In the controller's method
+ - directly bind ENTIRE form data(view) -> model
+- Using @ModelAttribute.
+
+
+Enter REST
+ - refer to "day14_data\day14_help\REST\Spring Boot REST Steps.txt"

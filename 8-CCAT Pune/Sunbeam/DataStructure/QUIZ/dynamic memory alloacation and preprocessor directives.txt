@@ -1,0 +1,78 @@
+1. What is dangling pointer in c
+Answers
+1. if pointer is pointing to a memory location to which memory already deallocated
+2. if pointer is pointing to more than one memory location
+3. if pointer is not defined properly
+4. none of above
+
+2. select the major difference between malloc() and calloc().
+Answers
+1. Memory allocated by malloc() has garbage values and memory allocated by calloc() has all the bytes initialized to 0.
+2. Memory allocated by malloc() has all values initialized to 0 and memory allocated by calloc() has all garbage values.
+3. Malloc() allocates the memory and calloc resizes the memory already allocated.
+4. None of the above
+
+3. Dynamic memory allocation is done on
+Answers
+1. stack section
+2. Heap section
+3. Data section
+4. Register
+
+4. The functions used to allocate the memory at runtime are available in which standard library?
+Answers
+1. stdio.h
+2. string.h
+3. math.h
+4. stdlib.h
+
+5. which of the following is false in case of preprocessor directives.
+Answers
+1. Preprocessors are programs that are processed before the compilation of code.
+2. preprocessors start with # symbol.
+3. Macros are the types of preprocessors.
+4. preprocessor statements must end with a semicolon (;)
+5. None of the above.
+
+6. Which of the following are the predefined preprocessor constants.
+Answers
+1. _FILE_ and  _LINE_
+2. _TIME_ and  _DATE_
+3. both A  and B
+4. None of the above
+
+
+7. #include<stdio.h>
+#define int char
+void main()
+{
+   int i=65;
+   int *pi = &i;
+   printf("sizeof(i)=%d sizeof(pi)=%d", sizeof(i), sizeof(pi));
+}
+Answers
+1. sizeof(i)=1 sizeof(pi)=1
+2. sizeof(i)=1 sizeof(pi)=4
+3. sizeof(i)=4 sizeof(pi)=4
+4. Compiler error.
+
+8. 1)	 Which of the following is the correct way to allocate memory for an array of 20 integers using malloc?
+Answers
+1. int *arr = (int *)malloc(20);
+2. int *arr = (int *)malloc(20 * sizeof(int));
+3. int *arr = malloc(20 * sizeof(int));
+4. Both b and c
+
+9. Which of the following statements about calloc is incorrect?
+Answers
+1. It allocates memory for an array of elements.
+2. It initializes the allocated memory to zero.
+3. It takes the number of elements and size of each element as arguments.
+4. It frees the allocated memory.
+
+10. Which of the following can lead to a dangling pointer?
+Answers
+1. Assigning NULL to a pointer.
+2. Allocating memory using malloc.
+3. Freeing memory and then accessing the pointer.
+4. Declaring a pointer without initializing it.

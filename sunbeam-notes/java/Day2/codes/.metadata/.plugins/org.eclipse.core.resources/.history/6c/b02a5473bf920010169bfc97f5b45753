@@ -1,0 +1,15 @@
+
+class Employee
+{
+	int empid; 
+	String name; 
+	double salary; 
+} 
+public class Program {
+
+	public static void main(String[] args) {
+		
+
+	}
+
+}

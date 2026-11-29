@@ -1,0 +1,71 @@
+1. What is true about binary tree?
+Answers
+1. A binary tree is a type of tree in which every node has either no child node or one child node or two child nodes.
+2. A binary tree is an important class of a tree data structure in which a node can have at most two children.
+3. Both A and B
+4. None of above
+
+2. The post order traversal of binary tree is DEBFCA. Find out the pre order traversal.
+Answers
+1. ABFCDE
+2. ADBFEC
+3. ABDECF
+4. ABDCEF
+
+3. A binary tree whose every node has either zero or two children is called
+Answers
+1. Complete binary tree
+2. Binary search tree
+3. Extended binary tree
+4. None of above
+
+4. What is strictly binary tree?
+Answers
+1. Binary tree all the internal nodes have 2 childrens?
+2. All the leaf nodes are at same level.
+3. BOTH are TRUE
+4. BOTH are FALSE
+
+5. A graph with all vertices having equal degree is known as a __________
+Answers
+1. Multi Graph
+2. Regular Graph
+3. Simple Graph
+4. Complete Graph
+
+6. What is a hash table?
+Answers
+1. A structure that maps values to keys
+2. A structure that maps keys to values
+3. A structure used for storage
+4. A structure used to implement stack and queue
+
+7. ----------- traversal is used to get a prefix expression from an expression tree.
+Answers
+1. PostOrder
+2. PreOrder
+3. InOroder
+4. All of the above
+
+8. ---------- graph in which the edges have a specific direction which originates from one vertex and culminate 
+into another vertex.
+Answers
+1. Cyclic Graph
+2. Undirected Graph
+3. Directed Graph
+4. Connected Graph
+
+
+9. The inorder and preorder traversal of a binary tree are 4 2 5 1 6 3 7 and 1 2 4 5 3 6 7, respectively. The postorder traversal of the binary tree is:
+Answers
+1. 4  5  2  6  7  3  1
+2. 5  4  2  7  6  3  1
+3. 5  4  2  6  7  3  1
+4. 4  5  6  7  2  3  1
+
+10. The number of edges in a complete graph of n vertices is :
+Answers
+1. n(n+1)/2
+2. n(n-1)/2
+3. n^2
+4. n

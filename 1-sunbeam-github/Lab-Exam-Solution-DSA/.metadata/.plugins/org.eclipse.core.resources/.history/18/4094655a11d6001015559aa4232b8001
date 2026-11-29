@@ -1,0 +1,140 @@
+package com.sunbeam.entity;
+
+import java.util.ArrayList;
+
+public class DoublyCircularLinkedList {
+
+    // ===== Inner Node Class =====
+    private class Node {
+        public Process data;
+        public Node next, prev;
+
+        Node(Process data) {
+            this.data = data;
+            this.next = this.prev = null;
+        }
+    }
+
+    private Node head;
+
+    public DoublyCircularLinkedList() {
+        head = null;
+    }
+
+    // --- Add Last ---
+    public void addLast(Process p) {
+        Node newNode = new Node(p);
+        if (head == null) {
+            head = newNode;
+            head.next = head.prev = head;
+        } else {
+            Node tail = head.prev;
+            tail.next = newNode;
+            newNode.prev = tail;
+            newNode.next = head;
+            head.prev = newNode;
+        }
+    }
+
+    // --- Add Node in Sorted order (based on arrival time) ---
+    public void addSorted(Process p) {
+        Node newNode = new Node(p);
+
+        if (head == null) {
+            head = newNode;
+            head.next = head.prev = head;
+            return;
+        }
+
+        Node curr = head;
+
+        // Insert before head
+        if (p.getArrivalTime() < head.data.getArrivalTime()) {
+            Node tail = head.prev;
+            newNode.next = head;
+            newNode.prev = tail;
+            tail.next = newNode;
+            head.prev = newNode;
+            head = newNode;
+            return;
+        }
+
+        // Insert in middle
+        do {
+            if (curr.data.getArrivalTime() <= p.getArrivalTime() &&
+                p.getArrivalTime() < curr.next.data.getArrivalTime()) {
+
+                newNode.next = curr.next;
+                newNode.prev = curr;
+                curr.next.prev = newNode;
+                curr.next = newNode;
+                return;
+            }
+            curr = curr.next;
+        } while (curr != head);
+
+        // Insert at end
+        Node tail = head.prev;
+        tail.next = newNode;
+        newNode.prev = tail;
+        newNode.next = head;
+        head.prev = newNode;
+    }
+
+    // --- Delete Node by Process ID ---
+    public boolean deleteByPid(int pid) {
+        if (head == null)
+            return false;
+
+        Node curr = head;
+
+        do {
+            if (curr.data.getPid() == pid) {
+
+                // Only one node
+                if (curr.next == curr) {
+                    head = null;
+                    return true;
+                }
+
+                curr.prev.next = curr.next;
+                curr.next.prev = curr.prev;
+
+                if (curr == head)
+                    head = curr.next;
+
+                return true;
+            }
+            curr = curr.next;
+        } while (curr != head);
+
+        return false;
+    }
+
+    // --- Display All Processes ---
+    public void display() {
+        if (head == null) {
+            System.out.println("List is empty.");
+            return;
+        }
+        Node curr = head;
+        do {
+            System.out.println(curr.data);
+            curr = curr.next;
+        } while (curr != head);
+    }
+
+    // --- Convert to ArrayList for Scheduling ---
+    public ArrayList<Process> toList() {
+        ArrayList<Process> list = new ArrayList<>();
+        if (head == null) return list;
+
+        Node curr = head;
+        do {
+            list.add(curr.data);
+            curr = curr.next;
+        } while (curr != head);
+
+        return list;
+    }
+}
