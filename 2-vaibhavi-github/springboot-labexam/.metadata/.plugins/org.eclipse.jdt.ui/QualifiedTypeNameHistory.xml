@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="java.util.stream.Collectors"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.ApiResponse"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.VehicleSalesReportDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.VehicleResponseDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.VehicleUpdateDTO"/>
+    <fullyQualifiedTypeName name="com.backend.entities.JobStatus"/>
+    <fullyQualifiedTypeName name="java.awt.List"/>
+    <fullyQualifiedTypeName name="com.backend.entities.Company"/>
+    <fullyQualifiedTypeName name="com.backend.entities.Job"/>
+    <fullyQualifiedTypeName name="com.backend.entities.CompanyIndustry"/>
+    <fullyQualifiedTypeName name="com.backend.entities.JobType"/>
+    <fullyQualifiedTypeName name="lombok.ToString"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.JobPostDTO"/>
+    <fullyQualifiedTypeName name="java.time.LocalDate"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Table"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Entity"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Id"/>
+    <fullyQualifiedTypeName name="lombok.Getter"/>
+    <fullyQualifiedTypeName name="com.backend.entities.CourseStatus"/>
+    <fullyQualifiedTypeName name="org.hibernate.validator.constraints.NotBlank"/>
+    <fullyQualifiedTypeName name="lombok.Setter"/>
+    <fullyQualifiedTypeName name="lombok.experimental.StandardException"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.TrainerDTO"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="lombok.RequiredArgsConstructor"/>
+    <fullyQualifiedTypeName name="org.springframework.stereotype.Component"/>
+    <fullyQualifiedTypeName name="com.backend.entities.Course"/>
+    <fullyQualifiedTypeName name="com.backend.entities.Trainer"/>
+    <fullyQualifiedTypeName name="com.backend.repository.TrainerRepository"/>
+    <fullyQualifiedTypeName name="com.fasterxml.jackson.annotation.JsonCreator"/>
+</qualifiedTypeNameHistroy>

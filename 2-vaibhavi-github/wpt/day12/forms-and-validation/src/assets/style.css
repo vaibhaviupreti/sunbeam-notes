@@ -1,0 +1,31 @@
+*{
+    padding: 0px;
+    margin: 0px;
+}
+.signUpPage{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box{
+    border-radius: 5px;
+    border: solid 2px rgb(152, 152, 152);
+    padding: 10px;
+}
+.m-5{
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+.btn{
+    padding: 5px 20px;
+    border-radius: 5px;
+    border: none;
+}
+.flex{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}

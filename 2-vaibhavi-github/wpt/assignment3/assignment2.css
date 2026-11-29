@@ -1,0 +1,114 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+.mainDiv{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100vw;
+    height: auto;
+}
+#navbar{
+    background-color: #005691;
+    height: 50px;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#navbar div{
+    height: auto;
+    color: #ffffff;
+    font-weight: 500;
+    margin: 0px 5px;
+}
+#navbar a{
+    text-decoration: none;
+    color: #ffffff;
+}
+
+/* header1 */
+#header1{
+    padding: 10px 0;
+    font-weight: 600;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+#hruler{
+    height: 1.5px;
+    background-color: black;
+}
+.hero-img{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+.heroSection{
+    padding: 15px 0px;
+    display: flex;
+    background-color: rgba(127, 255, 212, 0.307);
+    flex-direction: column;
+}
+
+.about-img{
+    width: 100%;
+    display: inline;
+}
+
+.aboutSection{
+    padding: 15px 0px;
+    display: flex;
+    background-color: rgba(250, 235, 215, 0.621);
+    flex-direction: column;
+    font-size: 11px;
+}
+.aboutSection p{
+    margin-left: 10px;
+}
+#about-float img{
+    float: left;
+}
+.courseSection{
+    padding: 15px 0px;
+    display: flex;
+    background-color: rgba(127, 255, 212, 0.307);
+    flex-direction: column;
+}
+.course-img{
+    display: flex;
+}
+
+.contactSection{
+    padding: 15px 0px;
+    display: flex;
+    background-color: rgba(183, 164, 141, 0.348);
+    flex-direction: column;
+}
+.contactContent{
+    display: grid;
+    grid-template-columns: 3fr 3fr 3fr 1fr;
+}
+.contactContent p{
+    color: blue;
+    font-weight: 600;
+}
+.footer2{
+    height: 65px;
+    border:  1px solid #000000;
+    background-color: #005691;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+/* ----------------------------------------- */
+/* utils css */
+.mtop10{
+    margin-top: 10px;
+}
+.dividerDiv{
+    height: 10px;
+    border:  1px solid #000000;
+    background-color: #005691;
+}

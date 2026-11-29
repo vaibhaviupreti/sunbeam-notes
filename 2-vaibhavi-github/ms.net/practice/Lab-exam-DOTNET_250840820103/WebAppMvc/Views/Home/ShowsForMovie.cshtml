@@ -1,0 +1,15 @@
+﻿<h2>Shows for Movie: @ViewBag.Movie.Title</h2>
+<p><b>Genre:</b> @ViewBag.Movie.Genre</p>
+<hr />
+
+@if (Model.Count == 0)
+{
+    <p>No shows available.</p>
+}
+else
+{
+    foreach (var s in Model)
+    {
+        <p><b>Show Time:</b> @s.ShowTime</p>
+    }
+}

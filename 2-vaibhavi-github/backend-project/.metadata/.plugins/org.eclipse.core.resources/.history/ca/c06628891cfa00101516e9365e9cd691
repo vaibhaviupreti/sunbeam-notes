@@ -1,0 +1,5 @@
+package com.backend.exc_handler;
+
+public class GlobalExceptionHandler {
+
+}

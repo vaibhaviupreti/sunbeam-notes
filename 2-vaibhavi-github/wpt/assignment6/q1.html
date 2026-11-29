@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <h2>Date & Greeting Web Page</h2>
+    <div id="message">
+        <div>
+            <p>Today is
+                <span id="weekday"></span> <!-- Friday -->
+                ,
+                <span id="date"></span> <!-- 21 march 2025 -->
+                ,
+            </p>
+        </div>
+        <div>
+            <p>Welcome, and
+                <span id="greeting"> Good morning</span>
+                to you.
+            </p>
+        </div>
+        <div>
+            <p>Number of days left till end of year:
+                <span id="days-left"></span> <!-- 285 -->
+            </p>
+        </div>
+    </div>
+    <script>
+        $('#message').css({
+            'color': 'red',
+            'font-weight': '800',
+            'font-size': 20,
+            'line-height': 0.1
+        })
+        $('#days-left').css("color", "blue")
+        // fetching date time
+        const todaysDate = new Date()
+        console.dir(todaysDate)
+        // weekday
+        const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const wday = todaysDate.getDay()
+        const weekday = daysOfWeek[wday]
+        $('#weekday').text(`${weekday}`)
+        // date
+        const monthName = todaysDate.toLocaleString('default', { month: 'long' });
+        const date = `${todaysDate.getDate()} ${monthName} ${todaysDate.getFullYear()}`
+        $('#date').text(`${date}`)
+        // greeting
+        const greet = `${todaysDate.getHours() < 12 ? "Morning" : (todaysDate.getHours() > 12 && todaysDate.getHours() < 17 ? "afternoon" : "evening")}`
+        const greeting = `Good ${greet}`
+        $('#greeting').text(`${greeting}`)
+        // days-left
+        // code
+        function getDaysLeftInYear() {
+            const today = new Date();
+            const currentYear = today.getFullYear();
+
+            // Create a Date object for the last day of the current year (December 31st)
+            const endOfYear = new Date(currentYear, 11, 31); // Month is 0-indexed, so 11 is December
+
+            // Calculate the time difference in milliseconds
+            const timeDifference = endOfYear.getTime() - today.getTime();
+
+            // Convert milliseconds to days
+            // 1000 milliseconds/second * 60 seconds/minute * 60 minutes/hour * 24 hours/day
+            const oneDay = 1000 * 60 * 60 * 24;
+            const daysLeft = Math.ceil(timeDifference / oneDay);
+
+            return daysLeft;
+        }
+        const daysRemaining = getDaysLeftInYear();
+        $('#days-left').text(`${daysRemaining}`)
+
+    </script>
+    <!-- <script src="./assignment6.js"></script> -->
+</body>
+
+</html>

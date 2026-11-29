@@ -1,0 +1,36 @@
+// AddressServiceImpl.java
+package com.backend.service.impl;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.backend.dtos.AddressDTO;
+import com.backend.entities.Address;
+import com.backend.repositories.AddressRepository;
+import com.backend.service.AddressService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class AddressServiceImpl implements AddressService {
+
+    private final AddressRepository addressRepository;
+    private final ModelMapper modelMapper;
+
+    @Override
+    public AddressDTO addAddress(AddressDTO dto) {
+        Address address = modelMapper.map(dto, Address.class);
+        return modelMapper.map(addressRepository.save(address), AddressDTO.class);
+    }
+
+    @Override
+    public List<AddressDTO> getAllAddresses() {
+        return addressRepository.findAll()
+                .stream()
+                .map(a -> modelMapper.map(a, AddressDTO.class))
+                .toList();
+    }
+}

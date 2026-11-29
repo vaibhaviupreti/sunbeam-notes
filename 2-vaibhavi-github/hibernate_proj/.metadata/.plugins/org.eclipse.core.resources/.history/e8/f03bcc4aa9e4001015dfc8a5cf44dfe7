@@ -1,0 +1,44 @@
+package com.ums.controller;
+
+import com.ums.entities.User;
+import com.ums.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/users")
+public class UserController {
+
+    private final UserService userService;
+
+    // ✅ Constructor-based DI with INTERFACE
+    @Autowired
+    public UserController(UserService userService) {
+        System.out.println("in ctor " + getClass());
+        this.userService = userService;
+    }
+
+    // GET /users/list
+    @GetMapping("/list")
+    public String listUsers(Model map) {
+        map.addAttribute("user_list", userService.getAllUsers());
+        return "users/list";
+    }
+
+    // GET /users/add
+    @GetMapping("/add")
+    public String showAddUserForm(Model model) {
+        model.addAttribute("user", new User());
+        return "users/add";
+    }
+
+    // POST /users/save
+    @PostMapping("/save")
+    public String saveUser(@ModelAttribute("user") User user) {
+        userService.saveUser(user);
+        return "redirect:/users/list";
+    }
+}

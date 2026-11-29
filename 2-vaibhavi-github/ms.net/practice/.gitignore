@@ -1,0 +1,73 @@
+# -------------------------------
+# ASP.NET Core / .NET Git Ignore
+# -------------------------------
+
+# Build results
+bin/
+obj/
+
+# Visual Studio cache
+.vs/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# DotNet Core Secret Manager
+secrets.json
+
+# Publish outputs
+publish/
+dist/
+
+# Compiled files
+*.dll
+*.exe
+*.pdb
+*.cache
+*.db
+
+# NuGet packages (global — not needed)
+*.nupkg
+packages/
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Backup & temp files
+*~
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Azure settings
+PublishProfiles/
+
+# Node-related (if using front-end tools)
+node_modules/
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db
+.DS_Store
+desktop.ini
+
+# Auto generated migrations build file
+Migrations/**/Snapshot.cs
+
+# -------------------------------
+# END OF FILE
+# -------------------------------

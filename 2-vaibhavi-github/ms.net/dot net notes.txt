@@ -1,0 +1,294 @@
+DOT NET NOTES
+=============
+software layers
+Frontend-vc++/vb6=>desktop-install s/w on machine/asp=>web based
+Middle tier: business tools made with COM-component object model(prevalent today also)-
+DB
+
+-------------------------------situation before dot net-----------------------------------------------
+issues as a dev:
+desktop based apps-
+vc++ : all features but extremely complex, writing and maintaining code, not easy there
+vb6- very simple, but not obj oriented, no threading
+web based
+asp-not object or, script based, interpreted, late bound, diff to maintain/debug
+
+COM-DLL hell[versioning/deployement]
+com : were installed in "win registry" which is a "common area"/things can go oddy. if 2 versions on same machine caused problems, if as a developer you are not following guidelines.
+com component creates activix dll file-dll hell
+---------------------------------------------------------------------------------------------------------
+microsoft together looked into problem - dot net framework came - solved these problems
+dot net 
+========
+- Object Oriented code 
+- supports multiple languages[50+] - as people came from diff code bg
+- code run on multiple platforms
+- can create variety of applications
+- more security and improved performance than its close competitors like java
+
+dotnet framework
+================
+- .net framework in some cases can bipass os and directly talk with h/w [h/w os | dotnet | framework]
+- you can create web services, WCF, WPF,Workflow, web api,...
+- you will need to use dotnet baseclass library/inbuilt/assemblies provided by dotnet-.dll(like package in java)
+- 
+
+C#:most popular dot net languages
+=================================
+src code->compile->assembly:unit of compiled code[.exe/.dll](like package in java)
+assembly(is in bytecode form)-in dotnet has name IL(Intermediate language)/MSIL(Microsoft IL)/CIL(Common IL) code format
+
+exe vs dll
+-----------
+exe- assembly entry point defined (with main fn - run directly) 
+dll- no entry point, can only call code, not directly run that.
+
+IL: byte code - cannot be run directly
+C/C++ code can run directly (code is in machine code format) - called as native code - no extra translations.
+to run code - have CLR[common lang runtime] in dotnet
+runtime? enviroment to run code irrespective of language
+
+CLR perform multiple functions: 
+-------------------------------
+1 || JIT[just in time compilation ] / jitter - process of convering IL code to native code
+
+
+takes main() and convert IL only for main (call at start)
+main calls fn1 - convert IL code for fn1 only . Native code is in memory/no physical file
+similarly calls other fns...
+fn2  -- first it is jit compiled then it is called
+main calls fn1 again - not jit compiled again(no overhead of jit compilation-will be called faster now) is alredy in memory, use the code already in memory.
+
+better code performance
+other lang - src code - object code - finally exe
+dotnet - compare with cpp native code - which one would work faster?
+dotnet still works faster than native code
+there is an overhead[miniscle] but converting the IL to native format is not v difficult - not take much of time - 
+
+lets say there are 1000 fn
+in native code - all 1000 are loaded into memory
+in .net - only 1 is loaded main() - much quicker | as compared to lib having much more fns
+
+
+performace peak - code to be conv to native code is done at runtime and you know the processor on which it is running
+native code - you take less features for all platform compatibility
+in jit - you can take max functionalty processor
+
+any code might run on different devices
+native code cannot make use of feature of one particular type of processor
+you have to provide code that can run on all device
+
+
+dot net has multiple jit compiler, depending on what type of processor is loaded, clr loads that git compiler, using maximum features of that particular processor.
+
+performance testing has shown that dot net code runs faster than any of its competitor, so we are harping on performance aspect.
+
+2 || Memory mgmt: loading prog into memory, where mem should  be loaded should things be created on more objects needed as object loads heap/stack, allocating/dealloc memory .
+
+3 || Garbage collector: releasing mem when no longer req.
+garbage memory - no longer be referenced by any/cannot be accessed by any 
+
+# freeing mem is not resp of prog, but of garbage collector
+on campus there is a tea 
+cup collector/garbage collector: when will he collect cup? when you reach certain level of cups -lets say 1000.
+when cups are going low - what limit will you set?
+or other scenario - there is a lot of memory - slowing down system - gc is also a thread, cpu will become busy and other threads needs to wait it to complete, so call gc when mem is low.
+go and get it from entire office - when the session is going, class will get disturbed/other prgrams are also running. slowing down the work.
+it will run when memory is low
+
+constructor
+==========
+what? special method same name as a class
+when does the ctor gets c/d: when we instantiate an object to the class
+what we do? we init values.
+
+
+destructor
+=========
+releasing resource held by curr obj
+when called?  
+
+when memory is allocated ctor is called, when mem is released dest is c/d
+
+can you write code in destructor?yes. should you?no
+how does it affects the programmer?
+at what point gc will run, we don't know. we need to free the resource
+we should not write anything in the destructor because we dont know when will be called..
+
+- use fn called "dispose" available in idisposible interface.
+
+generations in gc-ebook
+----------------------
+
+
+4 || App domain mgmt:
+
+      process/app[large part is allocated than actually needed]
+-------------------
+        app [needs smaller part]
+------------------
+
+app1	app2	app3..............app.n [mem mgmt] X X X highly unstable
+----------------------------------------
+but if 1 app crash other apps will also crash - highly unstable
+
+
+app domain | app domain [this only will crash]
+----------- -----------
+app1       | app2  [crash]	//running more apps in less mem
+
+//clr will be managing these app domains
+//application is hosted by the process.
+//process space allocated is far more than an app needs
+
+5 |6| keeps tracks of CLS[Common Lang Specification-set of rules - all dot net lang must follow- like single inheritance is allowed, no GC "so that it is not run by CLR else runtime error "] & CTS[Common type system]
+
+
+check data types - cts aligned
+
+07||  thread mgmt
+08||  security mgmt - managed by clr
+09||  debugging //runtime activity
+10||  exception handling 
+
+dot net framework
+=================
+Utilities(eg compiler)
+dot net base class libraries -  are needed to run code on another machine.
++ 
+CLR
+
+
+project mono
+============
+mono-framework for linux - not from ms - spanish prog(proj monkey) - rewrote whole framework
+
+.net core
+===========
+rewritten for all platfroms
+open source/cross platform/lightweight/extensible[3rd party lib easily..]
+
+4.8 last version of framework..
+later updations done on core.. from 5(dropped word core),dot net - 6,7,8,9(latest)
+
+
+managed code
+=============
+managedby the CLR
+
+un-managed code
+===============
+window dll(platform independent service)/COM interop apps
+clr has no role
+
+
+you get assembly when you compile any code
+myAsembly.dll
+-----------------
+Assembly manifest - details abt assembly
+-----------------
+type metadata - metadata about class(prop,method,var)-can be read programatically(reflection)
+-----------------
+MSIL code - 
+-----------------
+Resources - extra files - things can be stored in prog: resx files
+-----------------
+everthing you need to know about the assembly is in the assembly(self describing unit/x copy deployement)
+ 
+.cs code file
+.csproj
+.sln
+
+add a ref to assembly, - right click - add ref
+some ref are by default provided
+
+
+namespaces has other namespaces or classes
+------------------------------------------------------------------------------------
+lecture 2
+=========
+"adding a reference" vs giving "using" 
+-including a library
+- compiler will understand from which lib we are c
+
+System.Data.DataSet ds; //here System.Data is the reference
+current class -> current namespace -> using directory(it should be present in the reference in .net)
+
+- if Program{static_Main(){//you need to call Display here}}
+  Class1 {Display(){..}} 
+
+- Class1 obj; //ref of Class1
+  [or]
+  Class1 obj = new Class1(); //object
+  obj.Display();
+
+- function overloading
+  fn same name and signature and params[number/type/order] are diff
+  
+- optional params and default params(only right to left is okay)
+  Add(int x=0,int y=0; intz=0){..logic}
+  -o.Add(10,20,30) //positional parameter//taken in order
+  -o.Add(c:30) //named params others 0 as in definition
+  -o.Add(c:30,b:20) //named params//any order is ok//but a is missing here
+  -named params + optional params- maximum flexibility: o.Add(10,c:30) //okay
+  -named params + positional params- maximum flexibility: o.Add(c:30,10) //error
+
+
+** inside main() you can write local fn, in local fn you dont need to write access specifier.
+
+local function
+---------------
+can be defined within another fn
+can only be called from outer fn
+can access var defined in outer fn
+it is implicitly private | cant write private void LocalFunc(){..}
+
+methods inside class
+fields init to their default values
+
+** default access specifier inside class is private
+
+
+----------------------------------------
+====================
+lecture 17. MVC
+====================
+users url -> request comes to  controller->it checks params etc
+controller decide which model should it load - to perfrom user actions or get query results. 
+Model is data(rep by a class) in your system
+object of model class will be passed to a view..
+controller will decide which view to render.
+model data what user sees
+server side code will generate html for you
+
+razor code(code written on server to generate html dynamically ) is passed to razor engine, evaluated by razor engine
+ 
+c# windows web
+
+file
+-------
+RouteConfig.cs
+webconfig - settings of applications
+Global.asax.cs: first code when your app starts after request comes
+- AreaRegistration //
+FilterConfig.ResgisterGlobalFilters //
+RouteConfig.RegisterRoutes //valid routes are defined here-controller|action
+BundleConfig.RegisterBundles
+
+running/hosted in iis express- lightweight webserver
+
+* layout of code is mentioned in _viewStart.cshtml(written in shared folder)
+@renderbody //written just once in layout page //other code will come here
+
+
+entity framework in mvc controller- contact with db//writes most of the code
+name_controller: ex: EmployeeController (suffix must //otherwise error)
+
+
+
+
+
+
+
+
+

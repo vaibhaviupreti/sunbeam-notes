@@ -1,0 +1,21 @@
+package com.backend.entities;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+
+public enum TrainerExpertise {
+	JAVA,PYHTON,CLOUD,DEVOPS,DATA_SCIENCE;
+	@JsonCreator
+    public static TrainerExpertise fromString(String value) {
+        return TrainerExpertise.valueOf(value.toUpperCase());
+    }
+}
+
+
+
+
+
+
+
+
+
+

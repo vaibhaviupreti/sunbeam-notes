@@ -1,0 +1,4 @@
+spring_boot_backend_template = vehicle | users(manual)
+job-portal-backend = company(manual) | jobs
+spring_boot_backend_temp2 = plain template with just packages
+healthcare_backend = projected referred for all

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>reqres-jquery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <button onclick="btnclick()">Get data</button>
+    <div style="display: flex;margin-top: 20px;" id="images"></div>
+    <script>
+        async function btnclick() {
+            const result = await fetch("https://reqres.in/api/users")
+            const data = await result.json()
+            console.log(data)
+        }
+    </script>
+</body>
+
+</html>

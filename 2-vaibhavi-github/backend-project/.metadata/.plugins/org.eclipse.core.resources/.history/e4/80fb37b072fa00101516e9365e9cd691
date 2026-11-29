@@ -1,0 +1,36 @@
+// GoodsServiceImpl.java
+package com.backend.service.impl;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.backend.dtos.GoodsDTO;
+import com.backend.entities.GoodsMaster;
+import com.backend.repositories.GoodsRepository;
+import com.backend.service.GoodsService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class GoodsServiceImpl implements GoodsService {
+
+    private final GoodsRepository goodsRepository;
+    private final ModelMapper modelMapper;
+
+    @Override
+    public GoodsDTO addGoods(GoodsDTO dto) {
+        GoodsMaster goods = modelMapper.map(dto, GoodsMaster.class);
+        return modelMapper.map(goodsRepository.save(goods), GoodsDTO.class);
+    }
+
+    @Override
+    public List<GoodsDTO> getAllGoods() {
+        return goodsRepository.findAll()
+                .stream()
+                .map(g -> modelMapper.map(g, GoodsDTO.class))
+                .toList();
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 7</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6 p-4 border">
+                <form onsubmit="return false">
+                    <div class="d-flex justify-content-center align-items-center row mb-3">
+                        <div class="col-md-6">
+                            <label for="exampleInputEmail1" class="form-label">Enter employee name</label>
+                            <input id="empname" type="text" class="form-control"
+                                aria-describedby="emailHelp" />
+                        </div>
+                        <div class="col-md-6 mt-4">
+                            <button type="submit" onclick="save()" class="btn btn-success">Add name</button>
+                            <button type="submit" onclick="sort()" class="btn btn-dark">Sort and display</button>
+                        </div>
+
+                    </div>
+                    <div>
+                        <h4>Sorted employee names</h4>
+                        <div>
+                            <!-- names here -->
+                            <ul id="employees" class="list-group list-group-flush"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        let arr = []
+        function save() {
+            let name = document.getElementById('empname').value;
+            if(arr.length>6){
+                alert("more")
+            }else{
+                arr.push(name);
+                $('#empname').val('')
+            }
+        }
+
+        function sort() {
+            const divElem = document.getElementById('employees')
+            divElem.innerHTML=""
+            const sortedArr = arr.sort()
+            for(const e of sortedArr){
+                const newHTML = `
+                <li class="list-group-item">${e}</li>
+                `
+                divElem.innerHTML+=newHTML
+            }
+        }
+    </script>
+</body>
+
+</html>

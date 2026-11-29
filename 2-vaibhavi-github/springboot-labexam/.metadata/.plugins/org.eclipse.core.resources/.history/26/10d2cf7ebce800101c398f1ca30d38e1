@@ -1,0 +1,16 @@
+package com.backend.entities;
+
+public class TrainerExpertise {
+	JAVA,
+    PYTHON
+}
+
+
+
+
+
+
+
+
+
+

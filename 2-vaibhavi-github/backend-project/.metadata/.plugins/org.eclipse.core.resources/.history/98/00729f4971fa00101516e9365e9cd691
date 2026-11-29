@@ -1,0 +1,41 @@
+// CustomerServiceImpl.java
+package com.backend.service.impl;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.backend.dtos.CustomerReqDTO;
+import com.backend.dtos.CustomerRespDTO;
+//import com.backend.dtos.CustomerDTO;
+import com.backend.entities.Customer;
+import com.backend.repository.CustomerRepository;
+import com.backend.service.CustomerService;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class CustomerServiceImpl implements CustomerService {
+
+    private final CustomerRepository customerRepository;
+    private final ModelMapper modelMapper;
+
+    @Override
+    public CustomerRespDTO addCustomer(CustomerReqDTO dto) {
+        Customer customer = modelMapper.map(dto, Customer.class);
+        return modelMapper.map(customerRepository.save(customer), CustomerRespDTO.class);
+    }
+
+    @Override
+    public List<CustomerRespDTO> getAllCustomers() {
+        return customerRepository.findAll()
+                .stream()
+                .map(c -> modelMapper.map(c, CustomerRespDTO.class))
+                .toList();
+    }
+}
+

@@ -1,0 +1,14 @@
+package com.backend.service;
+
+import java.util.List;
+
+import com.backend.dtos.ApiResponse;
+import com.backend.dtos.VehiclePurchaseDTO;
+import com.backend.dtos.VehicleResponseDTO;
+
+public interface VehicleService {
+	 List<VehicleResponseDTO> getVehiclesByUserId(Long uid);
+
+    VehicleResponseDTO purchaseVehicle(VehiclePurchaseDTO dto);
+    ApiResponse deleteVehiclesByUserName(String userName);
+}

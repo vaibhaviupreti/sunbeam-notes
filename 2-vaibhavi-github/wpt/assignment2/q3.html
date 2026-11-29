@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- logo image -->
+    <div>
+        <center>
+            <img width="250px" src="/day2/sunbeam_logo.png" />
+        </center>
+    </div>
+    <!-- Heading -->
+    <div>
+        <h3>
+            <center>Sunbeam Registration Form</center>
+        </h3>
+    </div>
+    <!-- Table containing form -->
+    <div>
+        <center>
+            <table width="700px">
+                <tr>
+                    <td colspan="5">
+                        <center>
+                            <iframe width="100%" src="https://www.youtube.com/embed/Az5Bt3zUtiM?si=l05JKTpN8QmOBe9T"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                            </iframe>
+                        </center>
+                    </td>
+                    <td colspan="4">
+                        <form action="/" > 
+                            <!-- method="GET" -->
+                            <table width="100%" >
+                                <tr>
+                                    <td colspan="4">
+                                        <b>Name:</b>
+                                    </td>
+                                    <td colspan="4">
+                                        <input required type="text" name="name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><b>BirthDate:</b></td>
+                                    <td colspan="4"><input required type="date" name="date" /></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><b>Email:</b></td>
+                                    <td colspan="4"><input required type="email" name="email" /></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><b>Password:</b></td>
+                                    <td colspan="4"><input required type="password" name="password" /></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><b><label for="address" ></label> Address:</b></td>
+                                    <td colspan="4"><textarea name="address"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <label for="address" ></label> <b>Gender:</b>
+                                    </td>
+                                    <td colspan="4">
+                                        <input required type="radio" value="male" name="gender" />
+                                        Male
+                                        <input required type="radio" value="female" name="gender" />
+                                        Female
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <b>Upload Photo</b>
+                                    </td>
+                                    <td colspan="4"><input required type="file" /></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><b>Select your Course</b></td>
+                                    <td colspan="4">
+                                        <select>
+                                            <option>Select course</option>
+                                            <option>Java</option>
+                                            <option>C++</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <b>Skill Set:</b>
+                                    </td>
+                                    <td colspan="4">
+                                        <input required type="checkbox" value="java" name="java"/>java
+                                        <input required type="checkbox" value="cpp" name="cpp"/>CPP
+                                        <input required type="checkbox" value="os" name="os"/>OS
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"></td>
+                                    <td colspan="4">
+                                        <input required type="submit" value="Register" />
+                                        <input required type="reset" value="Clear"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </center>
+        <br/>
+        <!-- <table width="100%" border="1">
+            <tr>
+                <td colspan="4">
+                    <b>Name:</b>
+                </td>
+                <td colspan="4">
+                    <input required type="text" name="name"/>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4"><b>BirthDate:</b></td>
+                <td colspan="4"><input required type="date" name="date" /></td>
+            </tr>
+            <tr>
+                <td colspan="4"><b>Email:</b></td>
+                <td colspan="4"><input required type="email" name="email" /></td>
+            </tr>
+            <tr>
+                <td colspan="4"><b>Password:</b></td>
+                <td colspan="4"><input required type="password" name="password" /></td>
+            </tr>
+            <tr>
+                <td colspan="4"><b><label for="address" ></label> Address:</b></td>
+                <td colspan="4"><textarea name="address"></textarea></td>
+            </tr>
+            <tr>
+                <td colspan="4">
+                    <label for="address" ></label> <b>Gender:</b>
+                </td>
+                <td colspan="4">
+                    <input required type="radio" value="male" name="gender" />
+                    Male
+                    <input required type="radio" value="female" name="gender" />
+                    Female
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4">
+                    <b>Upload Photo</b>
+                </td>
+                <td colspan="4"><input required type="file" /></td>
+            </tr>
+            <tr>
+                <td colspan="4"><b>Select your Course</b></td>
+                <td colspan="4">
+                    <select>
+                        <option>Select course</option>
+                        <option>Java</option>
+                        <option>C++</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4">
+                    <b>Skill Set:</b>
+                </td>
+                <td colspan="4">
+                    <input required type="checkbox" value="java" name="java"/>java
+                    <input required type="checkbox" value="cpp" name="cpp"/>CPP
+                    <input required type="checkbox" value="os" name="os"/>OS
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4"></td>
+                <td colspan="4">
+                    <input required type="submit" value="Register" />
+                    <input required type="reset" value="Clear"/>
+                </td>
+            </tr>
+        </table> -->
+    </div>
+</body>
+
+</html>
+
+<!--  -->

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.backend.dtos.CustomerRegDTO"/>
+    <fullyQualifiedTypeName name="com.backend.repository.AddressRepository"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.CustomerRespDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.CustomerReqDTO"/>
+    <fullyQualifiedTypeName name="jakarta.transaction.Transactional"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.VehicleRespDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.VehicleReqDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.GoodsBookingReqDTO"/>
+    <fullyQualifiedTypeName name="com.backend.dtos.GoodsBookingRespDTO"/>
+    <fullyQualifiedTypeName name="lombok.RequiredArgsConstructor"/>
+    <fullyQualifiedTypeName name="com.backend.repository.BookingGoodsRepository"/>
+    <fullyQualifiedTypeName name="com.backend.security.CustomUserDetailsServiceImpl"/>
+    <fullyQualifiedTypeName name="org.springframework.security.crypto.password.PasswordEncoder"/>
+</qualifiedTypeNameHistroy>

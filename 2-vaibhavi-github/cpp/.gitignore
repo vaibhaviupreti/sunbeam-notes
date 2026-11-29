@@ -1,0 +1,38 @@
+# Build artifacts
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.bin
+*.out
+*.app
+*.dSYM/
+*.pdb
+*.ilk
+*.exp
+
+# IDE and editor specific files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# CMake build files
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Dependency directories
+deps/
+vendor/
+
+# User-specific files
+.history/
+.vscode-test/

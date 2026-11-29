@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XHR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div class="container">
+        <button onclick="getUsers()" class="btn btn-primary m-3">Get Data</button>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>salary</th>
+                    <th>deptno</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script src="./internallibrary.js"></script>
+    <script>
+        function getUsers() {
+            getEmployees((data, error) => {
+                console.log(data)
+                tbody.innerHTML = ''
+                for (u of data) {
+                    const row = `<tr>
+        <td>${u.id}</td>
+        <td>${u.name}</td>
+        <td>${u.salary}</td>
+        <td>${u.deptno}</td>
+        </tr>`
+                    tbody.innerHTML += row
+                }
+            })
+        }
+
+    </script>
+</body>
+
+</html>

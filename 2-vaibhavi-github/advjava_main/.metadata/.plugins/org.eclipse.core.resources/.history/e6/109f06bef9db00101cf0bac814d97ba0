@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Announcement</title>
+</head>
+<body>
+	<h1>Results will be announced here!</h1>
+	<textarea name="ann" rows="5" cols="60"></textarea>
+	<input type="submit" value="Submit"/>
+</body>
+</html>

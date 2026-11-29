@@ -1,0 +1,135 @@
+*
+{
+    padding: 0px;
+    margin: 0px;
+    overflow-x: hidden;
+}
+.mainDiv{
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    /* background-color: gray; */
+    height: auto;
+}
+.childrenDiv{
+    margin: 2px;
+    /* border: solid 1px #000000; */
+    /* height: ; */
+    /* padding: 5px; */
+}
+.childrenDiv span{
+    font-size: 12px;
+}
+.ch{
+    display: flex;
+    border: solid 1px #000000; 
+    /* //remove */
+    height: 30px;
+}
+.children1{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+#r1div1{
+    background-color: red;
+}
+#r1div2{
+    background-color: blue;
+}
+/* row2 */
+.children2{
+    display: grid;
+    grid-template-columns: 11fr 1fr;
+}
+#r2div1{
+    background-color: green;
+}
+#r2div2{
+    background-color: blue;
+}
+/* row2 */
+.children3{
+    display: grid;
+    grid-template-columns: 1fr 10fr 1fr;
+}
+#r3div1{
+    background-color: red;
+}
+#r3div2{
+    background-color: green;
+}
+#r3div3{
+    background-color: blue;
+}
+.children4{
+    display: grid;
+    grid-template-columns: 11fr 1fr;
+}
+#r4div1{
+    background-color: red;
+}
+.children5{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+#r5div{
+    position: relative;
+    background-color: green;
+}
+#r5sq{
+    background-color: red;
+    left: 50%;
+    top: 25%;
+    position: absolute;
+    width: 15px;
+    height: 15px;
+}
+
+.children6{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+#r6div{
+    position: relative;
+    background-color: red;
+}
+#r6rect{
+    background-color: blue;
+    left: 50%;
+    position: absolute;
+    width: 40px;
+    height: 100%;
+}
+
+.children7{
+    display: grid;
+    grid-template-columns: 1fr 11fr;
+}
+#r7div1{
+    background-color: red;
+}
+#r7div2{
+    background-color: blue;
+    display: flex;
+    align-items: center;
+}
+#r7div2 div{
+    width: 100%;
+    background-color: green;
+    height: 33%;
+}
+.children8{
+    display: flex;
+    justify-content: space-between;
+    background-color: green;
+}
+.children8 div{
+    height: 100%;
+    width: 5%;
+    background-color: rgb(255, 170, 0);
+}
+.children9 div{
+    height: 100%;
+    width: 18.6%;
+    background-color: rgb(255, 170, 0);
+}

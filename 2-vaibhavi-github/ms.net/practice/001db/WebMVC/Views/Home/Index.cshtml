@@ -1,0 +1,34 @@
+﻿<html>
+    <head>
+    <title>Employee details page</title>
+    </head>
+    <body>
+        <h3>Employee Details</h3>
+            <a type="button" class="btn btn-primary" href="/Home/CreateUi">Create new record</a>
+        <br/>
+        <br />
+    <table border="1" class="table-striped table-bordered table-hover">
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Employee Address</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+            @foreach (var emp in Model)
+            {
+                 <tr class="table-success">
+                    <td>@emp.Id</td>
+                    <td>@emp.Name</td>
+                    <td>@emp.Address</td>
+                    <td>
+                        <a type="button" class="btn btn-primary" href="/Home/Edit/@emp.Id">Edit</a>
+                    </td>
+                    <td>
+                    <a type="button" class="btn btn-primary" href="/Home/Delete/@emp.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+    </table>
+    </body>
+</html>

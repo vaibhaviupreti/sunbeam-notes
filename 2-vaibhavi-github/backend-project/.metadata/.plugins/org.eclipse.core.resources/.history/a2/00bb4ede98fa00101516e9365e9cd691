@@ -1,0 +1,55 @@
+package com.backend.security;
+
+import java.util.List;
+
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.backend.entities.Staff;
+import com.backend.entities.User;
+import com.backend.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    /**
+     * username = phone number
+     */
+    @Override
+    public UserDetails loadUserByUsername(String phone) throws UsernameNotFoundException {
+
+        User user = userRepository.findByPhone(phone)
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("User not found with phone: " + phone)
+                );
+
+        // Authorities
+        List<SimpleGrantedAuthority> authorities;
+
+        String role;
+
+        if (user instanceof Staff staff) {
+            role = "ROLE_" + staff.getRole().name();
+        } else {
+            role = "ROLE_CUSTOMER";
+        }
+
+        authorities = List.of(new SimpleGrantedAuthority(role));
+
+        return new UserPrincipal(
+                user.getId(),
+                user.getPhone(),      // username
+                user.getPassword(),   // (hashed password)
+                authorities,
+                role
+        );
+    }
+}

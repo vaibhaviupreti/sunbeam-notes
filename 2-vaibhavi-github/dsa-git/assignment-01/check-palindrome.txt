@@ -1,0 +1,130 @@
+assignment-1
+------------
+
+1. Write all possibilites to check palindrome(number, array, string, linked list, tree) on paper. Also do time
+and space complexity analysis of all and compare.
+
+Note: palindrome check never becomes O(n²). It is always linear.
+
+
+........................................Solution..........................................
+	
+number:
+------
+reverse number using digits
+→ rev = rev*10 + lastDigit
+→ compare with original
+t(n) = O(d)
+s(n) = O(1)  //unimplemented
+------------------------------
+convert number → string
+→ use two pointer compare
+t(n) = O(d)
+s(n) = O(d) (string)
+or s(n)=O(1) if string already given //unimplemented
+------------------------------
+- traversal:for loop
+ t(n)= O(n)
+--------------------------------
+
+array
+------
+two pointer (i=0, j=n-1) compare
+t(n) = O(n)
+s(n) = O(1)
+--------------------------------
+reverse array → compare
+t(n) = O(n)
+s(n) = O(n)
+--------------------------------
+-traverse whole array loops forward and backward and compare. 
+t(n)= O(n)
+-read array from 0(in forward direction) and length-1(in reverse direction) and compare.
+t(n)= O(n^2)=>traversing loop once forward then backwards
+--------------------------------
+
+string
+------
+two pointer method
+t(n) = O(n)
+s(n) = O(1)
+--------------------------------
+reverse string and compare
+t(n) = O(n)
+s(n) = O(n)
+--------------------------------
+recursion (check(l, r))
+t(n) = O(n)
+s(n) = O(n) (stack)
+--------------------------------
+- string==reverseString => t(n)= O(n^2)=> traversing loop once forward then backwards
+--------------------------------
+
+doubly linked list
+------------------
+read from head and tail and compare
+t(n) = O(n)
+s(n) = O(1)
+-----------------------------------
+
+
+singly linked list
+------------------
+find mid (slow-fast)
+
+reverse 2nd half
+
+compare both halves
+t(n) = O(n)
+s(n) = O(1)
+-----------------------------------
+push into stack → compare
+t(n) = O(n)
+s(n) = O(n)
+-----------------------------------
+recursion
+t(n) = O(n)
+s(n) = O(n)
+-----------------------------------
+- read from head and tail and compare 
+O(n^2)=>traversing loop once forward then backwards
+
+- take trav pointer, traverse and find mid. read and then read reverse(doubtful in even and dd case)
+O(logn)
+
+tree
+----
+inorder → store in array → palindrome check
+t(n) = O(n)
+s(n) = O(n)
+
+inorder using recursion → later compare
+t(n) = O(n)
+s(n) = O(h) (h = height)
+
+Morris inorder (no stack, no recursion)
+→ but still need array to check palindrome
+t(n) = O(n)
+s(n) = O(n) 
+
+
+--------------------------------------------------------
+| structure | best time | best space | best method      |
+| --------- | --------- | ---------- | ---------------- |
+| number    | O(d)      | O(1)       | reverse digits   |
+| array     | O(n)      | O(1)       | two pointer      |
+| string    | O(n)      | O(1)       | two pointer      |
+| doubly LL | O(n)      | O(1)       | head-tail        |
+| singly LL | O(n)      | O(1)       | reverse 2nd half |
+| tree      | O(n)      | O(n)       | inorder + check  |
+---------------------------------------------------------
+
+palindrome checks are always linear O(n)
+
+never O(n²) because no nested loops
+
+two-pointer is the most efficient idea everywhere
+
+linked list → reverse half trick
+
+tree → inorder sequence used

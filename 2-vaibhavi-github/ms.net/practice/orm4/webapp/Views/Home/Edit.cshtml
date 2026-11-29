@@ -1,0 +1,52 @@
+﻿@* @model WebApp.Models.Emp *@
+@model webapp.Models.Course
+<html>
+<head>
+    <title>Edit Emp</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+</head>
+<body>
+<div class="container">
+      <div class="row">
+            <div class="table-responsive">
+              <form action="/Home/Update" method="post">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <td colspan="2">
+                                    <input type="hidden" name="Id"
+                                           value="@Model.id" />
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Name</td>
+                                <td>
+                                    <input type="text" name="Name"
+                                           value="@Model.Name" />
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Address</td>
+                                <td>
+                                    <input type="text" name="Type"
+                                           value="@Model.Type" />
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">
+                                    <input type="submit" value="Update"
+                                           name="btnUpdate" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+              </form>
+            </div>
+      </div>
+</div>
+</body>
+</html>

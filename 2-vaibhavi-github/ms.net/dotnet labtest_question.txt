@@ -1,0 +1,42 @@
+develop a mie ticket system using asp.net core mvc with ER or ADO.net
+Models
+======
+Movie: MovieID,Title,Genre
+Show: ShowID, ShowTime,MovieID 
+---------------------------
+CRUD on movies (20mm)
+---------------------------
+
+- create controller MoviesController
+- Implement CRUD on movies
+- Create the follow views for Movies:
+ 1. Index.cshtml- Display all movies in the table  with actions : Edit Delete and extra features.
+2.Create.cshtml- Add new movie with title and genre 
+3 Edit.cshtml- Edits of existing movie's title and genre 
+4. Delete.cshtml- Confirm and delete a movie
+
+Each option should perform the corresponding functionality and redirect to the index page 
+
+Extra features 
+* Shows for a movie View name: ShowsForMovie.cshtml
+Functionality display all shows for a selected movie using MovieID. Include movie details at the top of the view.
+ 
+* Search movies by genre . view name: SearchByGenre.cshtml
+Functionality allow the user to enter Rajendra on display for movies that matched the entered genre
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

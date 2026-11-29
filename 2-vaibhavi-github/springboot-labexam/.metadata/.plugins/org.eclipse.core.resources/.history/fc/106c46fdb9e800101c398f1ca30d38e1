@@ -1,0 +1,15 @@
+package com.backend.entities;
+
+import java.time.LocalDate;
+
+public class Trainer {
+	private Long id;
+	String name;
+	String email;
+	Expertise expertise; //enum
+	int experience;
+	String location;
+	LocalDate registeredDate;
+	
+	
+}

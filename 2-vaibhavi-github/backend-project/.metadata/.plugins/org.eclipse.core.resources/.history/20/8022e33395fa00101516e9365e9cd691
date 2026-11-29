@@ -1,0 +1,77 @@
+package com.backend.controller;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+
+import com.backend.dtos.LoginReqDTO;
+import com.backend.dtos.SignupReqDTO;
+import com.backend.dtos.AuthRespDTO;
+import com.backend.model.User; // Your entity
+import com.backend.repository.UserRepository; // Your repo
+import com.backend.security.JwtUtils;
+import com.backend.security.UserPrincipal;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthenticationManager authenticationManager;
+    private final JwtUtils jwtUtils;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @PostMapping("/signup")
+    public ResponseEntity<?> registerUser(@RequestBody SignupReqDTO dto) {
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            return ResponseEntity.badRequest().body("Email already in use");
+        }
+
+        User user = new User();
+        user.setName(dto.getName());
+        user.setEmail(dto.getEmail());
+        user.setPhone(dto.getPhone());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setUserRole("USER"); // default role
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of(
+            "id", user.getId(),
+            "name", user.getName(),
+            "email", user.getEmail(),
+            "phone", user.getPhone()
+        ));
+    }
+
+    @PostMapping("/signin")
+    public ResponseEntity<?> authenticateUser(@RequestBody LoginReqDTO loginRequest) {
+
+        Authentication authentication = authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(
+                loginRequest.getEmail(),
+                loginRequest.getPassword()
+            )
+        );
+
+        UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
+        String token = jwtUtils.generateToken(principal);
+
+        AuthRespDTO resp = new AuthRespDTO(
+            token,
+            principal.getUserId(),
+            principal.getUsername(),
+            principal.getUserRole()
+        );
+
+        return ResponseEntity.ok(resp);
+    }
+}

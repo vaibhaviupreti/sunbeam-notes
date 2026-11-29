@@ -1,0 +1,106 @@
+*{
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.mainDiv{
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+}
+.containerDiv{
+    background-color: #515356;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+    border-radius: 4px;
+    flex-direction: column;
+}
+
+.headDiv{
+    top: 1%;
+    height: 50px;
+    width: 65%;
+    border-radius: 8px;
+    background-color: #6c6d71e1;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    align-items: center;
+}
+.headLead{
+    display: flex;
+    align-items: center;
+}
+
+.stickyDiv{
+    /* border: 2px solid blue; */
+    margin-top: 30px;
+    margin-bottom: 30px;
+    width: 75%;
+}
+
+/* utils */
+.color-fff{
+    color: #ffffff;
+}
+.color-000{
+    color: #000000;
+}
+.text-sm{
+    font-size: small;
+}
+.text-md{
+    font-size: medium;
+}
+.text-lg{
+    font-size: large;
+}
+.text-xs{
+    font-size: x-small;
+}
+
+.pos-rel{
+    position: relative;
+}
+
+.pos-abs-tright{
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 20px;
+    height: 20px;
+    z-index: 20;
+}
+.pos-abs-pin{
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    z-index: 20;
+}
+.test{
+    /* border:1px solid red; */
+    z-index: 10;
+    position: relative;
+}
+.divContent{
+    position: absolute;
+    z-index: 30;
+    width: 60%;
+    height: 80%;
+    top: 20%;
+    left: 18%;
+    /* border: 1px solid green; */
+}
+.dec-none{
+    text-decoration: none;
+    background-color: transparent !important;
+    border: none;
+    outline: none;
+    color: #000000;
+}

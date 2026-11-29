@@ -1,0 +1,25 @@
+package com.backend.entities;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table
+public class Course {
+	@Id
+//	@declar
+	private Long id;
+	String title;
+	String description;
+	double fee;
+	int duration;
+	Mode mode; //ENUM
+	Status status;
+	Trainer trainer; //many to one 
+	LocalDate createdDate;
+	
+	
+}

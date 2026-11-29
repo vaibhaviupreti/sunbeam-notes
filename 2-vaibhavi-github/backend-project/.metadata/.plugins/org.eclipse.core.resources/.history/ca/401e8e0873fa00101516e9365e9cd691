@@ -1,0 +1,36 @@
+// ServiceTypeServiceImpl.java
+package com.backend.service.impl;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.backend.dtos.ServiceTypeDTO;
+import com.backend.entities.ServiceType;
+import com.backend.repositories.ServiceTypeRepository;
+import com.backend.service.ServiceTypeService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ServiceTypeServiceImpl implements ServiceTypeService {
+
+    private final ServiceTypeRepository serviceTypeRepository;
+    private final ModelMapper modelMapper;
+
+    @Override
+    public ServiceTypeDTO addService(ServiceTypeDTO dto) {
+        ServiceType service = modelMapper.map(dto, ServiceType.class);
+        return modelMapper.map(serviceTypeRepository.save(service), ServiceTypeDTO.class);
+    }
+
+    @Override
+    public List<ServiceTypeDTO> getAllServices() {
+        return serviceTypeRepository.findAll()
+                .stream()
+                .map(s -> modelMapper.map(s, ServiceTypeDTO.class))
+                .toList();
+    }
+}

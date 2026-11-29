@@ -1,0 +1,36 @@
+// VehicleServiceImpl.java
+package com.backend.service.impl;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.backend.dtos.VehicleDTO;
+import com.backend.entities.Vehicle;
+import com.backend.repositories.VehicleRepository;
+import com.backend.service.VehicleService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class VehicleServiceImpl implements VehicleService {
+
+    private final VehicleRepository vehicleRepository;
+    private final ModelMapper modelMapper;
+
+    @Override
+    public VehicleDTO addVehicle(VehicleDTO dto) {
+        Vehicle vehicle = modelMapper.map(dto, Vehicle.class);
+        return modelMapper.map(vehicleRepository.save(vehicle), VehicleDTO.class);
+    }
+
+    @Override
+    public List<VehicleDTO> getAllVehicles() {
+        return vehicleRepository.findAll()
+                .stream()
+                .map(v -> modelMapper.map(v, VehicleDTO.class))
+                .toList();
+    }
+}

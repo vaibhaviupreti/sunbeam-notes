@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>reqres-jquery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <button onclick="btnclick()">Get data</button>
+    <div style="display: flex;margin-top: 20px;" id="images"></div>
+    <script>
+        function btnclick() {
+            const result = fetch("https://reqres.in/api/usersss",{ headers: { 'x-api-key': 'reqres-free-v1' }})
+            .then(result=> result.json())
+            .then(data=>console.log(data.data))
+            .catch((err)=>{console.error(err)})
+        }
+    </script>
+</body>
+
+</html>

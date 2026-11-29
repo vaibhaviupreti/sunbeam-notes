@@ -1,0 +1,13 @@
+package com.backend.service;
+
+import java.util.List;
+import com.backend.dtos.ApiResponse;
+import com.backend.dtos.GoodsReqDTO;
+import com.backend.dtos.GoodsRespDTO;
+
+public interface GoodsService {
+    GoodsRespDTO addGoods(GoodsReqDTO dto);
+    List<GoodsRespDTO> getAllGoods();
+    GoodsRespDTO getGoodsById(Long goodsId);
+    ApiResponse updateGoods(Long goodsId, GoodsReqDTO dto);
+}

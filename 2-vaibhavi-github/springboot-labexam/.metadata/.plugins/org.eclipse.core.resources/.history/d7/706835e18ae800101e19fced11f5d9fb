@@ -1,0 +1,9 @@
+package com.backend.entities;
+
+public enum VehicleCompany {
+	 HERO,
+	 HONDA,
+	 BAJAJ,
+	 TATA,
+	 MAHINDRA
+}

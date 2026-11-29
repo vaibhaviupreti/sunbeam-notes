@@ -1,0 +1,27 @@
+package com.sunbeam.servlets;
+
+import java.io.IOException;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/announce")
+public class Announcement extends HttpServlet{
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+//		processRequests(req, resp);
+		String amsg = req.getParameter("ann");
+		req.getServletContext().setAttribute("annmsg", amsg);
+		resp.sendRedirect("result");
+	}
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		processRequests(req, resp);
+	}
+	protected void processRequests(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//
+	}
+}

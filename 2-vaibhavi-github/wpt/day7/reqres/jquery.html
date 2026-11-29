@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>reqres-jquery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <button onclick="btnclick()">Get data</button>
+    <div style="display: flex;margin-top: 20px;" id="images"></div>
+
+    <script>
+        function btnclick() {
+            $.ajax({
+                method: "get",
+                url:"https://reqres.in/api/users",
+                // headers: {
+                //         'x-api-key': 'reqres-free-v1'
+                //     },
+                success: (res) => {
+                    console.log(res.data)
+                    for(e of res.data){
+                        const imgs = document.getElementById("images")
+                        const htm = `
+                        <div>
+                            <img draggable="false" style="border-radius:25%;margin:5px;width:80px;height:80px;cursor:pointer;" src=${e.avatar}>
+                            <div style="text-align:center"><strong>${e.first_name}</strong></div>
+                        </div>
+                        `
+                        $('#images').append(htm)
+                    }
+                }
+                })
+            }
+    </script>
+</body>
+
+</html>
+
+<!-- $.getJSON('https://reqres.in/api/users', function(res) {
+    console.log(res.data);
+  }); 
+
+another jquery direct method to fetch only json
+-->

@@ -1,0 +1,59 @@
+package com.sunbeam.beans;
+
+import com.sunbeam.daos.CandidateDao;
+import com.sunbeam.daos.CandidateDaoImpl;
+import com.sunbeam.daos.UserDao;
+import com.sunbeam.daos.UserDaoImpl;
+import com.sunbeam.pojos.User;
+
+public class VoteBean {
+	private int candidateId;
+	private User user;
+	private boolean VoteStatus;
+	private boolean status;
+	public VoteBean() {
+	}
+	public int getCandidateId() {
+		return candidateId;
+	}
+	public void setCandidateId(int candidateId) {
+		this.candidateId = candidateId;
+	}
+	public User getUser() {
+		return user;
+	}
+	public void setUser(User user) {
+		this.user = user;
+	}
+	public boolean getVoteStatus() {
+		return VoteStatus;
+	}
+	public void setVoteStatus(boolean status) {
+		this.VoteStatus = status;
+	}
+	
+	public boolean getStatus() { return status; } 
+	public void setStatus(boolean status) { this.status = status; }
+	
+	public void registerVote() {
+		if (user == null || user.getStatus()) {
+			VoteStatus = false;
+			return;
+		}
+		
+		try(UserDao userDao = new UserDaoImpl()) {
+			user.setStatus(true);
+			userDao.update(user);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		// increment candidate votes
+		try(CandidateDao candDao = new CandidateDaoImpl()) {
+			int count = candDao.incrVote(candidateId);
+			this.voteSuccess = count == 1;
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+		}
+	}
+}

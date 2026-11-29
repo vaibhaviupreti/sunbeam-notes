@@ -1,0 +1,23 @@
+﻿@model IEnumerable<webapp.Models.Course>
+<html>
+    <head>
+        <title>Index</title>
+    </head>
+    <body>
+    <div class="text-center">
+        <h1 class="display-4">
+            Welcome
+        </h1>
+        <p>Here is the new paragraph</p>
+        @foreach (var course in Model)
+        {
+            <p>
+                Course: @course.Name, type: @course.Type
+            </p>
+            <a href="/Home/Edit/@course.id">Edit</a>
+         }
+        
+    </div>
+
+    </body>
+</html>

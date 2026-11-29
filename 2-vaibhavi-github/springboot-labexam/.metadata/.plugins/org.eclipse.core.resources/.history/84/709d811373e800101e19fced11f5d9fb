@@ -1,0 +1,10 @@
+package com.backend.service;
+
+import com.backend.dtos.VehiclePurchaseDTO;
+import com.backend.dtos.VehicleResponseDTO;
+
+public interface VehicleService {
+
+    VehicleResponseDTO purchaseVehicle(VehiclePurchaseDTO dto);
+
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="E:\DAC\2-vaibhavi-github\springboot-labexam\spring_boot_backend_temp2"/>
+			<item value="E:\DAC\2-vaibhavi-github\springboot-labexam\job-portal-backend"/>
+			<item value="E:\DAC\2-vaibhavi-github\springboot-labexam\spring_boot_backend_template"/>
+			<item value="E:\DAC\2-vaibhavi-github\springboot-labexam\healthcare_backend"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

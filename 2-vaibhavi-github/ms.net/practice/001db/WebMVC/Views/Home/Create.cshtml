@@ -1,0 +1,22 @@
+﻿@model WebMVC.Models.Emp
+<html>
+    <head>
+    <title>Edit Employee Details</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+    </head>
+    <body>
+        <form action="/Home/Create" method="post">
+            <h3>Edit Employee Details</h3>
+            <div style="display:none">
+            <label>Employee ID:</label>
+            <input type="text" name="Id" /><br /><br />
+            </div>
+            <label>Employee Name:</label>
+        <input type="text" name="Name"/><br /><br />
+            <label>Employee Address:</label>
+        <input type="text" name="Address" /><br /><br />
+        <input type="submit" value="Create" />
+        </form>
+    </body>
+</html>

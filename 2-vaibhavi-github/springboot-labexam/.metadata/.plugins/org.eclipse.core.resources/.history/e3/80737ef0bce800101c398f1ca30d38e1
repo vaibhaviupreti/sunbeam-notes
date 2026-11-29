@@ -1,0 +1,10 @@
+package com.backend.repository;
+
+import java.util.List;
+
+import com.backend.entities.Trainer;
+
+public class TrainerRepository {
+//	List of trainers by expertise
+//	List<Trainer> findTrainers
+}

@@ -1,0 +1,30 @@
+<html>
+
+<head>
+    <script>
+        function print() {
+            let freq;
+            while (1) {
+                freq = parseInt(prompt("enter number of times to print the message"));
+                if (freq <= 0)
+                    prompt("enter valid positive number");
+                else break;
+            }
+            const message = prompt("enter the message");
+            const num3 = prompt("check the console for the repeated messages");
+            if (!(freq == 0)) {
+                for (i = 0; i < freq; i++) {
+                    console.log(i + 1, message);
+                }
+            } else {
+                prompt("enter correct value of frequency");
+            }
+        }
+        print();
+    </script>
+</head>
+
+<body>
+</body>
+
+</html>

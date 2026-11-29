@@ -1,0 +1,19 @@
+c#,java,... -> compiler [s/w] -> CIL code[Common intermediate Language]-> CLR [Executes what is given by CIL] -> OS[binary]
+
+if you run through terminal
+compile:needs .net framework
+windows ui - made with .net framework so,
+set path=C:\Windows\Microsoft.NET\Framework\v4.0.30319
+now, compile
+csc <filename.cs>
+execute:
+Filename.exe
+
+[hidden in Visual Studio [everything is integrated]]
+
+========================or===========================
+use visual studio IDE- create,compile,debug,execute,deploy
+
+## 
+
+There are 2 types of codes managed and unmanaged. Unmanaged codes are not handled by CLR, for ex: .dll codes

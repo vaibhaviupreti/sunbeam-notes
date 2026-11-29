@@ -1,0 +1,45 @@
+﻿<html>
+<head>
+    <title>View Movie</title>
+</head>
+<body>
+    <div>
+        <div>
+            <div>
+                <h3>Movie: @Model.Title</h3>
+                    <table>
+                        <tbody>
+                            <tr>
+                            <td><b>Movie Title: </b></td>
+                                <td>
+                                    <span>
+                                       @Model.Title
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                            <td><b>Genre: </b></td>
+                                <td>
+                                <span>@Model.Genre</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                <a href="/Home/Delete/@Model.MovieID">Delete</a>
+                                </td>
+                            </tr>
+                        <tr>
+                            <td>
+                                <p style="color:red">Are you sure !!!</p>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                @* </form> *@
+            </div>
+        </div>
+    </div>
+</body>
+</html>

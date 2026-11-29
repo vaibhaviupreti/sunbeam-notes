@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title></title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center" style="width: 100vw; height: 100vh;">
+        <div class="d-flex justify-content-center align-items-center">
+            <table class="table table-bordered">
+                <thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label for="num1" class="form-label">Enter Number 1</label>
+                        </td>
+                        <td>
+                            <input id="num1" type="number" class="form-control" id="exampleInputEmail1"
+                                aria-describedby="emailHelp">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="exampleInputEmail1" class="form-label">Enter Number 2</label>
+                        </td>
+                        <td>
+                            <input id="num2" type="number" class="form-control" id="exampleInputEmail1"
+                                aria-describedby="emailHelp">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="exampleInputEmail1" class="form-label">Result</label>
+                        </td>
+                        <td>
+                            <input id="result" type="text" disabled class="form-control" id="exampleInputEmail1"
+                                aria-describedby="emailHelp">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <button onclick="calculate((a,b)=>a+b)" type="button"
+                                    class="btn btn-light me-2">Addition</button>
+                                <button onclick="calculate((a,b)=>a-b)" type="button"
+                                    class="btn btn-light me-2">Subtraction</button>
+                                <button onclick="calculate((a,b)=>a*b)" type="button"
+                                    class="btn btn-light me-2">Multiplication</button>
+                                <button onclick="calculate((a,b)=>a/b)" type="button"
+                                    class="btn btn-light">Division</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- <script src="" async defer></script> -->
+    <script>
+        function calculate(func) {
+            const number1 = parseInt($('#num1').val())
+            const number2 = parseInt($('#num2').val())
+            if (isNaN(number1) || isNaN(number2))
+                alert("check numbers")
+            else {
+                const result = func(number1, number2)
+                $('#result').val(`${result}`)
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+Redo and Undo logic
+-------------------
+Take 2 stacks(type=array of size 5): One for undo and other for redo. 
+
+Objects will be saved in the stacks
+
+There will be 3 fields in that stack obj: performed_operation, postion, and value. 
+
+Cases:
+Case1: 
+User selects Undo, object of undo will be called and perform undo.op and same for redo. 
+
+Case2: 
+Whenever user performs an operation things are saved in undo stack, example addFirst(10) will be stored as obj: [addFirst, 1, 10] or [addFirst, null, 10].
+
+Case3:
+1. When user selects undo, 
+2. peek will happen, last value will get fetched -> call that linked list method now 
+3. push that operation to redo and 
+4. top--
+
+//undo stack is empty ->cannot undo
+
+Case4:
+1. When user selects redo,
+2. peek will happen, last value will get fetched -> call that linked list method now
+3. push that operation to undo and
+3. top--
+
+//redo stack is empty ->cannot redo
+
+possibilities:
+--------------
+## Switch case is implemented on both stacks
+(will check if needed or not)
+when user performs an operation
+
+## everytime user performs operation, value automatically pushed to undo stack from the "Tester class switch".
+on undo case 3 will be coded in that switch case.
+on redo case 4 will be coded in that switch case.
+
+## third thing that can happen, another way of doing is when user performs operation that is pushed to stack from that linked list method body.
+
+
+--------------------------------------
+## if an operation is performed after undo - there is no means to keep that operation in redo stack. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===========
+questions
+===========
+- valid parenthesis using stack.
+- remove adjacent elements from string.
+  [bruteforce| using stack/array/set]
+- Find if palindrome?
+  - int|string
+  [using stack, DEQueue| doubly LL, singly LL]
+- Search with complexity
+  sorted data - binary searc
+  unsorted data
+
+
+
+|   1   |   2   |  4   |  4    |
+
+temp= |  2  |  freq: |  1  |
+
+
+- traverse using for loop: 
+if i == 0 -> temp = arr[i] 
+else
+{
+ if(arr[i]==temp) -> freq = freq + 1;
+ else if  arr[i]!=temp => temp = arr[i]; freq=1 //refreshes freq 
+//other cases...
+}
+
+
+
+
+edge cases:
+//todo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

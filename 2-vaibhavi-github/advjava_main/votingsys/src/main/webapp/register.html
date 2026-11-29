@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<form action="register" method="post">
+	<!-- id:auto-inc -->
+  	<label for="firstName">First Name:</label>
+  	<input type="text" name="firstName" />
+  	<br/><br/>  	
+  	<label for="lastName">Last Name:</label>
+  	<input type="text" name="lastName" />
+  	<br/><br/>
+  	<label for="email">Email:</label>
+  	<input type="text" name="email" />
+  	<br/><br/>
+  	<label for="passwd">Password:</label>
+  	<input type="password" name="passwd" />
+  	<br/><br/>
+  	<label for="birth">DOB:</label>
+  	<input type="date" name="birth" />
+  	<br/><br/>
+  	<input type="hidden"  name="status" value=0 />
+  	<br/><br/>
+  	<label for="role">Role:</label>
+  	<input type="text" disabled="disabled" name="role"  value="voter"/>
+  	<input type="hidden" name="role"  value="voter"/>
+  	<br/><br/>
+  	<input type="submit" value="Submit details" />
+	</form>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿using System;
+
+namespace MathsLib
+{
+    public class Maths
+    {
+        public double Sum(double a, double b) => a + b;
+
+        public double Subtract(double a, double b) => a - b;
+
+        public double Multiply(double a, double b) => a * b;
+
+        public double Divide(double a, double b) => a / b;
+    }
+}

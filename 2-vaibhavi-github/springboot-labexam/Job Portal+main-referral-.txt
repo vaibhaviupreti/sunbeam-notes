@@ -1,0 +1,223 @@
+Job Portal  (Company & Job)
+-companies post jobs , change the job status etc.
+
+Company 
+Attributes 
+ - id (Long - PK) - auto increment
+ - name (unique)
+ - email (unique)
+ - location
+ - industry (enum - Education , Pharmaceutical , Hospitality , Information Technology (IT)  Banking , Healthcare)
+ - created on :  date
+ 
+Job (job opening posted by a company)
+Attributes
+-	jobId - id (Long, PK)  - auto increment
+-	title 
+-	description
+-	salary
+-	location
+-	jobType (enum FULL_TIME / PART_TIME / CONTRACT)
+-	postedDate
+-        status (enum - AVAILABLE | UNAVAILABLE)
+-	company (Many-to-One)
+
+
+######companies (directly in DB)
+
+Objectives
+ change job status
+
+APIs 
+1.  List all companies by specified industry type & location
+List <Company> findByIndustryAndLocation(CompanyIndustry industry, String location);
+
+2.  Post new job opening
+Payload
+ company id , title , description ,salary,location, jobType
+////direct   .save()
+
+3. List all job openings posted by companies , from the specified location
+Input  - location
+=>     List<Job> findBy.Location(String location);
+
+4. Delete all jobs of the specified job type , of specified company
+ Input - job type , company name
+=>    int deleteBy.JobType.And.CompanyName(JobType jobType, String companyName);
+
+5. Update salaries of the job , posted by a specific company , for specific job title
+Input - company id , job title
+    List<Job> findByCompanyCidAndTitle(Long companyId, String title);
+//CompanyCid=>Company is relation and Cid is id 
+//companyId or CompanyCid == args ==> your choice
+
+
+6. List all the jobs , from specific industry type & having minimum specified salary.
+Input - industry type , min salary
+=>List<Job> findByCompanyIndustryAndSalaryGreaterThanEqual(CompanyIndustry industry,int minSalary);
+
+
+7. Comany needs to update a job status to unavailable (position filled)
+Input - company name & job title
+    List<Job> findByCompanyNameAndTitle(String companyName, String title);
+
+
+-Response codes 
+-Error handling in case of failures. (Optional : Global Exception Handling)
+===========================================
+1>>>>>>>>>>
+Entity(easy)-enums
+-------
+
+2>>>>>>>>>>>
+repository(method naming)
+-------------------------
+=>findBy | deleteBy | countBy | existsBy
+=>TRACE FIELDS (dot by dot) --> Remove dots, use CamelCase
+=>+ cond And / Or / GreaterThan / LessThan / Like / In
+"findByCompanyIndustry"
+
+just use kind of methods
+------------------------
+save(entity)
+findById(id)
+findAll()
+deleteById(id)
+existsById(id)
+count()
+
+3>>>>>>>>>>>
+service (DTO)
+---------
+Look at service methods you need
+See which repo method supports it
+Each API = one service method.
+-----------------------
+Question → Repo method → Service logic → Controller
+==[[service uses DTO]]==
+need of dto(2 cases)
+1...Incoming data from client (POST / PUT) → DTO
+2...Sending (partial / combined data) to client
+
+4>>>>>>>>>>>
+service
+--------
+5>>>>>>>>>>>
+controller
+----------
+---------------------------------------------------------------------
+=====================================================================
+======================================================================
+Entities + Enums → Run & check tables
+
+Repository → Add custom query methods
+
+DTOs → Only for current API
+
+Global Exception Handler → Avoid try-catch everywhere
+
+Service → One API at a time
+
+Controller → One API at a time
+
+Test → Confirm it works
+=========================================================================
+=========================================================================
+
+### **Step 1 — Entities & Enums**
+
+* Create **`User`** and **`Vehicle`** entities first.
+* Add fields, relationships (`@OneToMany`, `@ManyToOne`).
+* Create **enums** like `VehicleCompany`.
+* Check `@Column(nullable = false)` and `@UniqueConstraint` where needed.
+* ✅ Run the app once to check tables are created automatically.
+
+---
+
+### **Step 2 — Repository Layer**
+
+* Create interfaces extending `JpaRepository`.
+* Add **custom query methods** if needed (like `findByUserUid`, `deleteByUserUid`).
+* Remember: method names follow Spring Data conventions (`findBy`, `deleteBy`, `And`, `Or`, `GreaterThanEqual`, etc.).
+* Optional: use `Optional<T>` when querying by unique fields (`findByUserName`).
+
+---
+
+### **Step 3 — DTO Layer**
+
+* Create **request DTOs** for input (e.g., `VehiclePurchaseDTO`, `VehicleUpdateDTO`).
+* Create **response DTOs** for output (e.g., `VehicleResponseDTO`, `VehicleSalesReportDTO`).
+* Add validation annotations (`@NotBlank`, `@NotNull`, `@Size` if needed).
+
+> 💡 Tip: Only create DTOs for the APIs you are going to implement **first**. Don’t create all at once.
+
+---
+
+### **Step 4 — Global Exception Handler**
+
+* Create one class annotated `@ControllerAdvice`.
+* Handle:
+
+  * `ResourceNotFoundException`
+  * `InvalidInputException`
+* This avoids try-catch everywhere in controllers.
+
+---
+
+### **Step 5 — Service Layer**
+
+* Implement **one API at a time**.
+* Example: `purchaseVehicle()`
+
+  1. Validate inputs (check if user exists).
+  2. Map DTO → Entity.
+  3. Save using repository (`vehicleRepository.save()`).
+  4. Map Entity → Response DTO.
+* Then implement `updateVehicle`, `getVehiclesByUserId`, `deleteVehiclesByUserName`, `getSalesReportByDate` **one by one**.
+* Always test after implementing each service.
+
+---
+
+### **Step 6 — Controller Layer**
+
+* Create endpoints **matching the service methods**.
+* Example:
+
+  * `POST /vehicles` → calls `purchaseVehicle()`
+  * `PUT /vehicles/{id}` → calls `updateVehicle()`
+  * `GET /vehicles/user/{uid}` → calls `getVehiclesByUserId()`
+  * `DELETE /vehicles/user/{userName}` → calls `deleteVehiclesByUserName()`
+  * `GET /vehicles/report/{date}` → calls `getSalesReportByDate()`
+* Add `@RequestBody` + `@Valid` where needed.
+* Wrap responses with `ResponseEntity`.
+
+---
+
+### **Step 7 — Test Each API**
+
+* Test **one API at a time** using Postman or Swagger.
+* Only move to next API when the **current API works perfectly**.
+* This ensures marks for **working operations**, even if you don’t finish everything.
+
+---
+
+### ✅ **Quick Flow Summary**
+
+1. Entities + Enums → Run & check tables
+2. Repository → Add custom query methods
+3. DTOs → Only for current API
+4. Global Exception Handler → Avoid try-catch everywhere
+5. Service → One API at a time
+6. Controller → One API at a time
+7. Test → Confirm it works
+
+---
+
+If you follow this order in exam: **you will score marks step by step** even if time runs out.
+
+---
+
+If you want, I can make a **super short “exam-ready flow” for Job Portal project**, mapping Vehicle project → Job Portal, so you **know exactly what to do first in exam**.
+
+Do you want me to do that?
+

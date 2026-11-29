@@ -1,0 +1,33 @@
+﻿<html>
+<head>
+    <title>Movies</title>
+</head>
+<body>
+     <div>
+        <div>
+            <a href="/Home/Create">Add new Movie</a><br/>
+            <br/>
+            <br/>
+            @* feature modified and added new after lab exam evaluation *@
+            <form action="/Home/SearchByGenre" method="get">
+                <input type="text" name="genre" placeholder="Enter Genre" />
+                <input type="submit" value="Search" />
+            </form>
+            <br/><br/>
+            <h3>List of movies</h3>
+           <p>
+               @foreach(var mov in Model)
+                {
+                <p><b>Title:</b> @mov.Title and <b>Genre: </b>@mov.Genre</p>
+                <a href="/Home/ShowsForMovie/@mov.MovieID">Shows</a>
+                <a href="/Home/Edit/@mov.MovieID">Edit</a>
+                <a href="/Home/DeleteConfirmation/@mov.MovieID">Delete</a>
+                <a href="/Home/Show/@mov.MovieID">View</a>
+                <hr />
+                }
+            </p>
+        </div>
+    </div> 
+</body>
+</html>
+

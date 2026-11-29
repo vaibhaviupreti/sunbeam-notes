@@ -1,0 +1,12 @@
+package com.backend.dtos;
+
+import java.time.LocalDate;
+
+import com.backend.entities.VehicleCompany;
+
+public class VehicleUpdateDTO {
+	private String model;
+	private VehicleCompany company;
+    private String vehicleType;
+    private LocalDate purchaseDate;
+}

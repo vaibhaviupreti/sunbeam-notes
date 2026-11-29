@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>then..catch</title>
+    <!-- <script src="./promisebasedinternallibrary.js"></script> -->
+</head>
+
+<body>
+    <button onclick="getData()">get Data</button>
+    <script src="./promisebasedinternallibrary.js"></script>
+    <script>
+        async function getData() {
+            let count = 1;
+            getEmployees().then((data)=>{
+                console.log("count: ",count++)
+                console.log(data)
+                count++
+            }).catch((e)=>console.log("error"+e))
+            count++
+        }
+    </script>
+</body>
+
+</html>
