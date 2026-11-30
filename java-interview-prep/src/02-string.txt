@@ -1,0 +1,315 @@
+# Strings, Object class and immutability
+
+@@ desc | string,mock | hot
+Why is `String` immutable in Java?
+~
+- **String pool**: literals can be shared safely.
+- **Security**: class names, file paths, URLs and credentials cannot change after validation.
+- **Thread safety**: no synchronization needed.
+- **Hash caching**: `hashCode` is computed once, so strings are efficient map keys.
+
+The class is `final` and its internal array is private and never modified after construction. Every "change" returns a new object.
+
+@@ snippet | string,mock | hot
+What is the output?
+```java
+String s1 = "Sunbeam";
+String s2 = "Sunbeam";
+String s3 = new String("Sunbeam");
+String s4 = s3.intern();
+System.out.println(s1 == s2);
+System.out.println(s1 == s3);
+System.out.println(s1 == s4);
+System.out.println(s1.equals(s3));
+```
+= true
+= false
+= true
+= true
+Literals come from the pool. `new` always creates a separate heap object. `intern()` returns the pooled instance. `equals` compares characters.
+
+@@ snippet | string | hot
+Compile-time constants: what prints?
+```java
+String full = "Java";
+String a = "Ja" + "va";
+String part = "Ja";
+String b = part + "va";
+final String fp = "Ja";
+String c = fp + "va";
+System.out.println(full == a);
+System.out.println(full == b);
+System.out.println(full == c);
+```
+= true
+= false
+= true
+The compiler folds constant expressions, including `final` constant variables, into pooled literals. Concatenation involving a normal variable happens at runtime and creates a new object.
+
+@@ mcq | string
+How many `String` objects can `new String("abc")` involve, if `"abc"` was never used before?
+* Two: the pooled literal and the new heap object
+- One: only the heap object
+- One: only the pooled literal
+- Three: pool, heap and stack copies
+The literal is placed in the pool when it is resolved, and `new` creates a distinct object on the heap. The stack holds only the reference.
+
+@@ line | string
+Where does the String pool live since Java 7?
+= In the main heap, so unused interned strings can be garbage collected.
+
+@@ desc | string,n_lang,mock | hot
+Compare `String`, `StringBuilder` and `StringBuffer`.
+~
+| Point | String | StringBuilder | StringBuffer |
+| Mutable | No | Yes | Yes |
+| Thread-safe | Yes (immutable) | No | Yes (synchronized methods) |
+| Speed for many edits | Slow | Fast | Slower than builder |
+| `equals` compares content | Yes | No | No |
+
+Use `StringBuilder` for building text inside a method. `StringBuffer` is rarely needed.
+
+@@ snippet | string
+What is the output?
+```java
+StringBuilder a = new StringBuilder("hi");
+StringBuilder b = new StringBuilder("hi");
+System.out.println(a.equals(b));
+System.out.println(a.toString().equals(b.toString()));
+System.out.println(a.compareTo(b));
+```
+= false
+= true
+= 0
+`StringBuilder` does not override `equals`, so it compares identity. It does implement `Comparable` since Java 11.
+
+@@ snippet | string
+What is the output?
+```java
+String s = "abc";
+s.concat("def");
+s.toUpperCase();
+System.out.println(s);
+```
+= abc
+String methods return new objects. The results were never assigned.
+
+@@ line | string
+Why is `+=` on a String inside a large loop inefficient?
+= Each iteration copies all previous characters into a new String, giving roughly O(n²) work; a single `StringBuilder` is O(n).
+
+@@ mcq | string
+What does `"  hi  ".strip()` do that `trim()` does not?
+* It removes Unicode whitespace such as the em space
+- It removes spaces between words
+- It modifies the original string
+- It converts the text to lower case
+`trim()` removes only characters up to U+0020. `strip()` (Java 11) is Unicode aware.
+
+@@ snippet | string
+What is the output?
+```java
+String csv = "a,b,,";
+System.out.println(csv.split(",").length);
+System.out.println(csv.split(",", -1).length);
+```
+= 2
+= 4
+`split` drops trailing empty strings by default. A negative limit keeps them, which matters when parsing files.
+
+@@ line | string
+Why is `char[]` sometimes preferred to `String` for passwords?
+= A `char[]` can be overwritten after use, while an immutable String stays in memory until garbage collected and may appear in heap dumps.
+
+@@ desc | string,mock
+How would you reverse a String without using a built-in reverse method? State the complexity.
+~
+Use two pointers on a character array.
+```java
+static String reverse(String s) {
+    char[] c = s.toCharArray();
+    for (int i = 0, j = c.length - 1; i < j; i++, j--) {
+        char t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    return new String(c);
+}
+```
+Time O(n), extra space O(n) because Strings are immutable. For emoji and other surrogate pairs, reverse by code points instead.
+
+@@ desc | equals,mock | hot
+What is the contract between `equals()` and `hashCode()`?
+~
+- `equals` must be reflexive, symmetric, transitive, consistent, and return `false` for `null`.
+- Equal objects **must** have equal hash codes.
+- Unequal objects **may** share a hash code (a collision).
+- Neither result should change while the object is used as a hash key.
+
+If you override `equals` without `hashCode`, `HashMap` and `HashSet` may put equal objects in different buckets, so lookups fail and duplicates appear.
+
+@@ snippet | equals | hot
+`equals` is overridden but `hashCode` is not. What prints?
+```java
+class Emp {
+    final int id; Emp(int id) { this.id = id; }
+    @Override public boolean equals(Object o) { return o instanceof Emp e && e.id == id; }
+}
+//---
+Emp a = new Emp(1), b = new Emp(1);
+System.out.println(a.equals(b));
+System.out.println(new ArrayList<>(List.of(a)).contains(b));
+Set<Emp> set = new HashSet<>();
+set.add(a); set.add(b);
+System.out.println(set.size() >= 1);
+```
+= true
+= true
+= true
+`ArrayList.contains` uses only `equals`, so it works. A `HashSet` first uses the identity hash code, so it will almost certainly store both objects (size 2). That is the bug.
+
+@@ snippet | equals | hot
+What does this overload mistake print?
+```java
+class P {
+    int x = 1;
+    public boolean equals(P other) { return other.x == x; }
+}
+//---
+P a = new P(), b = new P();
+Object ob = b;
+System.out.println(a.equals(b));
+System.out.println(a.equals(ob));
+```
+= true
+= false
+`equals(P)` **overloads** instead of overriding `equals(Object)`. Collections call the `Object` version. `@Override` would have caught this at compile time.
+
+@@ desc | equals
+Write a correct `equals`, `hashCode` and `toString` for an `Employee` with `id` and `email`.
+~
+```java
+@Override public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Employee e)) return false;
+    return id == e.id && Objects.equals(email, e.email);
+}
+@Override public int hashCode() { return Objects.hash(id, email); }
+@Override public String toString() { return "Employee[id=%d, email=%s]".formatted(id, email); }
+```
+Use the same fields in `equals` and `hashCode`. A `record` generates all three automatically.
+
+@@ mcq | equals,mock
+Without overriding `equals()`, how does it behave?
+* Exactly like `==`, comparing references
+- It compares all field values
+- It compares hash codes only
+- It throws `UnsupportedOperationException`
+`Object.equals` is identity comparison. Value comparison is something each class must define.
+
+@@ line | objectcls,mock
+What does `System.out.println(obj)` print if `toString()` is not overridden?
+= The class name, `@`, and the hash code in hexadecimal, for example `Student@1b6d3586`.
+
+@@ mcq | objectcls | hot
+Which method is **not** declared in `java.lang.Object`?
+* `compareTo`
+- `wait`
+- `getClass`
+- `finalize`
+`compareTo` comes from `Comparable`. `Object` declares `equals`, `hashCode`, `toString`, `getClass`, `clone`, `wait`, `notify`, `notifyAll` and the deprecated `finalize`.
+
+@@ word | objectcls
+Which method is deprecated for removal and replaced by try-with-resources or `Cleaner`?
+= finalize
+Its timing is unpredictable, it slows garbage collection and it can resurrect objects.
+
+@@ desc | string,final,mock | hot
+How do you create your own immutable class?
+~
+1. Make the class `final` (or a record).
+2. Make all fields `private final`.
+3. No setters or mutating methods.
+4. Initialise everything in the constructor.
+5. Defensively copy mutable inputs and never return the internal mutable object.
+```java
+public final class Team {
+    private final String name;
+    private final List<String> members;
+    public Team(String name, List<String> members) {
+        this.name = name;
+        this.members = List.copyOf(members);
+    }
+    public List<String> members() { return members; }
+}
+```
+
+@@ snippet | final | hot
+Is this class really immutable?
+```java
+final class Box {
+    private final List<String> items;
+    Box(List<String> items) { this.items = items; }
+    int size() { return items.size(); }
+}
+//---
+List<String> src = new ArrayList<>(List.of("a"));
+Box box = new Box(src);
+src.add("b");
+System.out.println(box.size());
+```
+= 2
+The constructor kept the caller's list, so outside changes leak in. Use `List.copyOf(items)`.
+
+@@ mcq | final
+Which returns a **truly independent, unmodifiable** snapshot of a list?
+* `List.copyOf(source)`
+- `Collections.unmodifiableList(source)`
+- `final List<String> x = source;`
+- `source.subList(0, source.size())`
+`unmodifiableList` is a read-only **view**: changes to the source still show through it. `copyOf` takes a snapshot and rejects `null` elements.
+
+@@ line | n_lang
+What is string deduplication in the JVM?
+= A garbage collector feature (`-XX:+UseStringDeduplication`) that lets equal strings share one backing array to save memory.
+
+@@ mcq | string
+Which statement about `switch` on a `String` is correct?
+* It matches using `equals`, and a `null` selector throws `NullPointerException` unless there is a `case null`
+- It matches using `==`
+- It ignores letter case
+- It is not allowed in Java
+String switch (Java 7) compiles to a hash lookup followed by `equals`. Java 21 pattern switch lets you handle `null` explicitly.
+
+@@ snippet | wrapper
+What is the output?
+```java
+Long total = 10L;
+System.out.println(total.equals(10));
+System.out.println(total.equals(10L));
+System.out.println(total == 10);
+```
+= false
+= true
+= true
+`equals` checks the wrapper type: `10` boxes to `Integer`. With a primitive operand, `==` unboxes and compares numbers.
+
+@@ line | string
+What is the difference between `isEmpty()` and `isBlank()`?
+= `isEmpty()` is true only for length 0; `isBlank()` (Java 11) is also true when the string contains only whitespace.
+
+@@ snippet | string
+Find the first non-repeating character. What prints?
+```java
+String s = "swiss";
+Map<Character, Integer> count = new LinkedHashMap<>();
+for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+System.out.println(count);
+System.out.println(count.entrySet().stream().filter(e -> e.getValue() == 1).findFirst().get().getKey());
+```
+= {s=3, w=1, i=1}
+= w
+`LinkedHashMap` keeps insertion order, and `merge` is the idiomatic way to count. Time O(n).
+
+@@ desc | string
+How do you check whether two strings are anagrams?
+~
+Compare character frequencies. For lowercase English letters use an `int[26]`: increment for the first string, decrement for the second, and verify all counts are zero. Time O(n), space O(1). Sorting both strings also works but costs O(n log n). Check lengths first, and ask the interviewer about case, spaces and Unicode.

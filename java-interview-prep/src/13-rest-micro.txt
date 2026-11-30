@@ -1,0 +1,251 @@
+# REST, security, microservices and messaging
+
+@@ desc | rest,restcons | hot
+What are the REST constraints?
+~
+Client-server, stateless, cacheable, uniform interface, layered system, and optionally code on demand. In practice: resource-oriented URLs, correct HTTP methods and status codes, and no server session between requests.
+
+@@ desc | http,rest | hot
+Explain HTTP methods and which are safe or idempotent.
+~
+| Method | Use | Safe | Idempotent |
+| GET | Read | Yes | Yes |
+| POST | Create / action | No | No |
+| PUT | Replace | No | Yes |
+| PATCH | Partial update | No | Not necessarily |
+| DELETE | Remove | No | Yes |
+
+Idempotent means repeating the request has the same effect on server state as doing it once.
+
+@@ mcq | http,respentity | hot
+Which status code fits a successful resource creation?
+* 201 Created
+- 200 OK
+- 204 No Content
+- 202 Accepted
+201 usually includes a `Location` header. 202 means accepted for later processing; 204 means success with no body.
+
+@@ mcq | http | hot
+What is the difference between 401 and 403?
+* 401 means not authenticated; 403 means authenticated but not allowed
+- 401 means not allowed; 403 means not authenticated
+- Both mean the resource does not exist
+- 401 is a server error; 403 is a client error
+Despite its name "Unauthorized", 401 asks the client to authenticate.
+
+@@ line | http
+Which status codes suit validation failure, conflict, and rate limiting?
+= 400 (or 422), 409 and 429.
+
+@@ desc | http,rest | hot
+How do you make a payment `POST` safe to retry?
+~
+Use an **idempotency key** sent by the client. Store the key with the result under a unique constraint; if the same key arrives again, return the stored response without charging twice. Expire old keys and reject reuse with a different payload.
+
+@@ desc | rest,paging
+What are good REST API design practices?
+~
+Plural nouns (`/orders/{id}/items`), correct methods and status codes, pagination, filtering and sorting, consistent error format, versioning, DTOs instead of entities, input validation, authentication, rate limits and OpenAPI documentation.
+
+@@ line | rest,boot4
+Name common API versioning strategies.
+= URI path (`/v1/`), query parameter, custom header, or media type in the `Accept` header.
+
+@@ line | cors | hot
+What is CORS?
+= A browser mechanism where the server states which other origins may read its responses, using headers and a preflight `OPTIONS` request; it is not a server-to-server security control.
+
+@@ word | swagger
+Which specification do Swagger tools use to describe REST APIs?
+= OpenAPI
+
+@@ desc | security,secarch,secdoc | hot
+Explain the Spring Security architecture.
+~
+Requests pass through a `SecurityFilterChain`. An authentication filter builds an `Authentication` and gives it to the `AuthenticationManager`, which delegates to an `AuthenticationProvider`; for passwords it uses `UserDetailsService` and `PasswordEncoder`. The result is stored in the `SecurityContext`. Then **authorization** checks URL rules and method annotations (`@PreAuthorize`).
+
+@@ line | security | hot
+Authentication vs authorization.
+= Authentication verifies who you are; authorization decides what you may do.
+
+@@ desc | seccode,secdoc | hot
+How do you configure Spring Security 6 or later for a stateless API?
+~
+```java
+@Bean
+SecurityFilterChain api(HttpSecurity http, JwtFilter jwt) throws Exception {
+    return http
+        .csrf(c -> c.disable())
+        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests(a -> a
+            .requestMatchers("/auth/**").permitAll()
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .anyRequest().authenticated())
+        .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
+        .build();
+}
+```
+`WebSecurityConfigurerAdapter` was removed in Spring Security 6.
+
+@@ desc | jwt,jwtcode,hmac | hot
+What is JWT? Describe its structure and flow.
+~
+A signed token: `header.payload.signature`, Base64URL encoded. After login the server issues it; the client sends `Authorization: Bearer <token>`; the server verifies the signature, expiry, issuer and audience, then sets the security context. The payload is **readable**, not encrypted, so do not put secrets in it. HS256 uses a shared secret; RS256/ES256 use a private and public key pair.
+
+@@ scenario | jwt,secdoc | hot
+How do you handle logout or a stolen JWT?
+~
+A signed token stays valid until it expires. Use short-lived access tokens with revocable, rotating refresh tokens; for immediate revocation keep a deny list of token IDs (or a user token version) in a fast store. Store tokens safely (prefer `HttpOnly`, `Secure`, `SameSite` cookies in browsers, with CSRF protection).
+
+@@ desc | csrf | hot
+What is CSRF, and why is it often disabled for token-based APIs?
+~
+An attacker's site causes the victim's browser to send a request that carries cookies automatically. If authentication uses an `Authorization` header that the browser does not add automatically, that attack does not work, so CSRF protection can be disabled. If you authenticate with **cookies**, keep it enabled.
+
+@@ mcq | secdoc,security | hot
+How should passwords be stored?
+* Hashed with a slow, salted algorithm such as BCrypt or Argon2
+- Encrypted with a reversible key
+- Hashed once with MD5
+- In plain text over HTTPS
+Password hashes must be one-way and deliberately slow to resist brute force. `BCryptPasswordEncoder` handles the salt.
+
+@@ line | basicauth
+Why is HTTP Basic authentication unsafe without HTTPS?
+= The credentials are only Base64 encoded and sent with every request, so anyone observing the traffic can decode them.
+
+@@ desc | secdoc,jwt
+What are OAuth 2.0 and OpenID Connect?
+~
+**OAuth 2.0** is delegated authorization: a client obtains an access token from an authorization server to call a resource server. **OpenID Connect** adds authentication with an ID token. For web and mobile apps use the authorization code flow with PKCE; for service-to-service use client credentials.
+
+@@ desc | owasp
+Name common web security risks and defences in a Java service.
+~
+Broken access control (check ownership on every request), injection (parameterised queries), cross-site scripting (output encoding), security misconfiguration (lock down Actuator), vulnerable dependencies (scan and update), weak authentication (MFA, rate limits), sensitive data exposure (TLS, no secrets in logs).
+
+@@ desc | msio,cloud | hot
+Monolith vs microservices: trade-offs.
+~
+A **monolith** is simple to develop, test and deploy, with local transactions. **Microservices** allow independent deployment, scaling and team ownership, but add network failures, distributed data, observability and operational cost. A well-modularised monolith is a sensible start; split when a clear business boundary needs independence.
+
+@@ desc | msio,cloud | hot
+What do an API gateway and service discovery do?
+~
+A **gateway** is the single entry point for routing, authentication, rate limiting and aggregation (Spring Cloud Gateway). **Discovery** lets services find healthy instances (Eureka, Consul, or Kubernetes DNS and Services).
+
+@@ line | cloud,rest
+How can one Spring service call another?
+= With `RestClient` or declarative HTTP interfaces (or OpenFeign) for blocking calls, `WebClient` for reactive calls, gRPC, or asynchronously through a message broker.
+
+@@ desc | r4j,msio | hot
+Explain the circuit breaker pattern.
+~
+It stops calling a failing dependency. **Closed**: calls pass and failures are counted. **Open**: calls fail fast or use a fallback. **Half-open**: a few trial calls decide whether to close again. Combine with timeouts, bounded retries with exponential backoff and jitter, and bulkheads. Resilience4j is the common library.
+
+@@ mcq | r4j
+Which operation is **safe** to retry automatically?
+* An idempotent read request that timed out
+- A non-idempotent payment with no idempotency key
+- A request rejected with 400 Bad Request
+- A request rejected with 403 Forbidden
+Retries suit transient failures on idempotent operations. Client errors will fail again, and blind retries can duplicate side effects.
+
+@@ desc | saga,msio | hot
+How do you keep data consistent across services? Explain Saga.
+~
+Each service owns its database, so use a **saga**: a series of local transactions with **compensating actions** on failure. **Choreography**: services react to each other's events. **Orchestration**: a coordinator sends commands. The result is eventual consistency. Two-phase commit is usually avoided because it blocks and couples services.
+
+@@ desc | outbox,kafka | hot
+What is the dual-write problem and the outbox pattern?
+~
+Writing to the database and publishing to a broker are separate operations; one can fail. The **outbox** stores the event in a table in the same local transaction; a relay (polling or change data capture such as Debezium) publishes it afterwards. Delivery is at least once, so consumers must be idempotent.
+
+@@ line | msio
+What is CQRS?
+= Command Query Responsibility Segregation: separate models for writes and reads, often with an event-updated read store.
+
+@@ desc | sysd,msio | hot
+Explain the CAP theorem.
+~
+During a network **partition**, a distributed system must choose between **consistency** (every read sees the latest write or an error) and **availability** (every request gets a response). Partition tolerance is not optional in practice. Without a partition, the trade-off is between latency and consistency.
+
+@@ desc | msio,actuator | hot
+How do you trace and debug a request across services?
+~
+Propagate a trace ID (W3C Trace Context) with Micrometer Tracing / OpenTelemetry, collect traces (Zipkin, Tempo, Jaeger), centralise structured logs containing the ID, and monitor metrics and alerts (Prometheus, Grafana). Find the slow or failing span first.
+
+@@ desc | kafka | hot
+Explain Kafka topics, partitions, offsets and consumer groups.
+~
+A **topic** is split into **partitions**, append-only logs where each record has an **offset**. Order is guaranteed only within a partition. In a **consumer group**, each partition is read by one consumer at a time, so partitions limit parallelism. Different groups receive all messages independently. Replicas give fault tolerance.
+
+@@ line | kafka | hot
+How do you preserve order for events of one customer?
+= Use the customer ID as the message key so they go to the same partition, and process that partition sequentially.
+
+@@ desc | kafka | hot
+At-most-once, at-least-once and exactly-once delivery.
+~
+- **At most once**: commit offset before processing; messages may be lost.
+- **At least once**: process, then commit; duplicates are possible (the usual choice).
+- **Exactly once**: idempotent producer and transactions give it for Kafka-to-Kafka processing. External side effects still need idempotent consumers (deduplicate by event ID).
+
+@@ mcq | kafka
+A consumer group has 6 consumers and the topic has 4 partitions. What happens?
+* Four consumers are assigned partitions and two stay idle
+- Each message is read by all six
+- Kafka creates two more partitions
+- The group fails to start
+Within a classic consumer group a partition belongs to only one consumer. Add partitions for more parallelism.
+
+@@ line | kafka
+What is a dead letter topic?
+= A topic where messages that still fail after retries are sent, so they can be inspected without blocking the partition.
+
+@@ line | kafka
+What does producer setting `acks=all` mean?
+= The leader waits for all in-sync replicas to acknowledge the write; combine it with a suitable `min.insync.replicas` for durability.
+
+@@ desc | redis,sysd | hot
+What caching strategies do you know, and what problems occur?
+~
+**Cache-aside** (read cache, on miss load and store), **read-through**, **write-through**, **write-behind**. Problems: stale data (TTL and eviction on update), stampede (locking, staggered TTL), penetration for missing keys (cache negatives), and hot keys.
+
+@@ scenario | sysd,redis | hot
+Design a URL shortener at a high level.
+~
+API: `POST /urls` returns a short code; `GET /{code}` redirects. Generate unique codes by encoding a sequence ID in Base62 (or random with a uniqueness check). Store code to URL in a database indexed by code; cache popular codes in Redis; run stateless app instances behind a load balancer. Discuss 301 vs 302 (analytics), expiry, rate limiting, abuse checks, sharding and asynchronous click counting.
+
+@@ scenario | sysd,r4j
+Design rate limiting for an API running on several instances.
+~
+Choose an algorithm: **token bucket** (allows bursts), fixed window (simple, boundary spikes), sliding window (smoother). Keep counters in Redis with atomic operations (Lua script) keyed by user or API key, apply at the gateway, return 429 with `Retry-After`, and decide whether to fail open or closed if Redis is down.
+
+@@ desc | docker
+What are a container image and a container? Show a simple Java Dockerfile.
+~
+An **image** is a read-only template; a **container** is a running instance of it.
+```
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /app
+COPY . .
+RUN ./mvnw -q package -DskipTests
+FROM eclipse-temurin:21-jre
+COPY --from=build /app/target/*.jar app.jar
+USER 1000
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+The multi-stage build keeps the runtime image small.
+
+@@ line | docker,actuator
+Liveness vs readiness probe.
+= Liveness failure restarts the container; readiness failure only stops sending it traffic.
+
+@@ mcq | http,restctl
+Which annotation should handle a partial update of a resource?
+* `@PatchMapping`
+- `@GetMapping`
+- `@PutMapping`
+- `@DeleteMapping`
+PATCH changes only the supplied fields, while PUT replaces the whole resource.

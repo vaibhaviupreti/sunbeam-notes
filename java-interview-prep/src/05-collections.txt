@@ -1,0 +1,456 @@
+# Collections framework
+
+@@ desc | colhier,mock | hot
+Describe the Collection Framework hierarchy. Where does `Map` fit?
+~
+`Iterable` is extended by `Collection`, which has `List` (ordered, indexed, duplicates), `Set` (unique) and `Queue`/`Deque` (processing order). `Map` stores key-value pairs and does **not** extend `Collection`; it exposes `keySet()`, `values()` and `entrySet()` views. Java 21 added `SequencedCollection`, `SequencedSet` and `SequencedMap` for types with a defined encounter order.
+
+@@ line | colhier,mock
+What is the difference between `Collection` and `Collections`?
+= `Collection` is the root interface for groups of elements; `Collections` is a utility class with static methods such as `sort`, `reverse` and `synchronizedList`.
+
+@@ desc | list,mock | hot
+`ArrayList` vs `LinkedList`: internals and complexity.
+~
+| Operation | ArrayList | LinkedList |
+| Structure | Resizable array | Doubly linked nodes |
+| `get(i)` | O(1) | O(n) |
+| Add at end | Amortised O(1) | O(1) |
+| Insert/remove in middle | O(n) shift | O(n) to find, O(1) to relink |
+| Memory | Compact, cache friendly | Extra node per element |
+
+`ArrayList` is almost always the better default. For queue or stack behaviour, prefer `ArrayDeque`.
+
+@@ line | list
+How does `ArrayList` grow when it is full?
+= It allocates a larger array (about 1.5 times the old capacity) and copies the elements, so pre-size it when the count is known.
+
+@@ mcq | list
+What is the main difference between `Vector` and `ArrayList`?
+* `Vector` methods are synchronized; `ArrayList` methods are not
+- `Vector` cannot grow
+- `ArrayList` does not allow `null`
+- `Vector` does not preserve order
+`Vector` is a legacy class. Method-level locking costs performance and still does not make compound actions atomic.
+
+@@ snippet | list | hot
+What is the output?
+```java
+List<Integer> list = new ArrayList<>(List.of(10, 20, 30, 40));
+list.remove(1);
+list.remove(Integer.valueOf(40));
+System.out.println(list);
+```
+= [10, 30]
+`remove(int)` removes by index; `remove(Object)` removes by value. Autoboxing does not turn `1` into the object overload.
+
+@@ snippet | failfast | hot
+What happens?
+```java
+List<String> l = new ArrayList<>(List.of("a", "b", "c"));
+for (String s : l) {
+    if (s.equals("a")) l.remove(s);
+}
+System.out.println(l);
+```
+= throws ConcurrentModificationException
+The for-each loop uses an iterator that notices the structural change. Use `l.removeIf(...)` or `Iterator.remove()`.
+
+@@ snippet | failfast
+A famous edge case. What prints?
+```java
+List<String> l = new ArrayList<>(List.of("a", "b", "c"));
+for (String s : l) {
+    if (s.equals("b")) l.remove(s);
+}
+System.out.println(l);
+```
+= [a, c]
+Removing the second-to-last element makes `hasNext()` return false immediately, so no check runs and `"c"` is silently skipped. Fail-fast behaviour is best effort only.
+
+@@ desc | failfast,mock | hot
+Fail-fast vs fail-safe (weakly consistent or snapshot) iterators.
+~
+- **Fail-fast** (`ArrayList`, `HashMap`): track `modCount` and throw `ConcurrentModificationException` on structural change outside the iterator.
+- **Snapshot** (`CopyOnWriteArrayList`): iterate over the array as it was when iteration began.
+- **Weakly consistent** (`ConcurrentHashMap`): never throw, may or may not show later changes.
+
+"Fail-safe" is the informal name for the last two.
+
+@@ mcq | failfast
+Which iterator allows adding elements and moving backwards?
+* `ListIterator`
+- `Iterator`
+- `Enumeration`
+- `Spliterator`
+`ListIterator` supports `hasPrevious`, `add` and `set`. `Spliterator` exists for splitting work in parallel streams.
+
+@@ snippet | list
+What is the result?
+```java
+List<String> names = List.of("a", "b");
+names.add("c");
+System.out.println(names);
+```
+= throws UnsupportedOperationException
+`List.of` returns an immutable list.
+
+@@ snippet | list
+`Arrays.asList` behaviour: what prints?
+```java
+String[] arr = {"x", "y"};
+List<String> view = Arrays.asList(arr);
+view.set(0, "z");
+System.out.println(arr[0]);
+view.add("w");
+```
+= z
+= throws UnsupportedOperationException
+It is a fixed-size **view** backed by the array: `set` writes through, but `add` and `remove` are unsupported.
+
+@@ desc | map,hm,mock | hot
+Explain the internal working of `HashMap` (`put` and `get`).
+~
+1. Compute `hashCode()` and spread it: `h ^ (h >>> 16)`.
+2. Index = `(n - 1) & hash`, where table length `n` is a power of two.
+3. If the bucket is empty, place a node. Otherwise compare hash, then `equals`; replace the value on a match, else append.
+4. When a bucket grows past 8 entries and the table has at least 64 slots, it becomes a red-black tree (and goes back to a list when it shrinks to about 6).
+5. When size exceeds capacity × load factor (default 16 × 0.75), the table doubles and entries are redistributed.
+
+Average O(1); worst case O(log n) in treeified bins.
+
+@@ line | map,mock | hot
+What happens when two keys have the same hash code but are not equal?
+= They share a bucket (a collision) and are told apart with `equals`, stored in a linked list or a tree.
+
+@@ mcq | map
+Why is the `HashMap` capacity always a power of two?
+* So the bucket index can be computed with a fast bit mask and resizing splits entries cleanly
+- Because hash codes are always even
+- To avoid every collision
+- Because arrays require it
+`(n - 1) & hash` replaces an expensive modulo. On resize each entry either stays or moves by exactly the old capacity.
+
+@@ snippet | map | hot
+A mutable key. What prints?
+```java
+class Key {
+    int id; Key(int id) { this.id = id; }
+    @Override public boolean equals(Object o) { return o instanceof Key k && k.id == id; }
+    @Override public int hashCode() { return id; }
+}
+//---
+Map<Key, String> m = new HashMap<>();
+Key k = new Key(1);
+m.put(k, "one");
+k.id = 2;
+System.out.println(m.get(k));
+System.out.println(m.get(new Key(1)));
+System.out.println(m.size());
+```
+= null
+= null
+= 1
+The entry sits in the bucket for hash 1 but the stored key now equals only id 2. It is unreachable by lookup. Use immutable keys.
+
+@@ snippet | map,mock
+What prints?
+```java
+Map<String, Integer> m = new HashMap<>();
+m.put(null, 1);
+m.put(null, 2);
+m.put("a", null);
+System.out.println(m.size() + " " + m.get(null) + " " + m.get("a") + " " + m.containsKey("a"));
+```
+= 2 2 null true
+`HashMap` allows one null key and many null values. Use `containsKey` to distinguish "missing" from "mapped to null".
+
+@@ mcq | n_coll,chm,mock | hot
+Which is true about `null` in `ConcurrentHashMap`?
+* Neither keys nor values may be `null`
+- One null key is allowed
+- Null values are allowed but not null keys
+- Both are allowed
+In a concurrent map, a `null` from `get` would be ambiguous and could not be safely checked with a second call.
+
+@@ desc | n_coll,chm,mock | hot
+How does `ConcurrentHashMap` achieve thread safety, and how does it differ from `Hashtable`?
+~
+- Java 7 used segments. Since Java 8 it uses an array of bins: an empty bin is filled with **CAS**; a non-empty bin is updated while synchronizing on its first node.
+- Reads are generally lock-free (volatile access).
+- Resizing is cooperative across threads; size is tracked with distributed counters.
+- `Hashtable` and `synchronizedMap` lock the whole map for every operation.
+
+Use `compute`, `merge` or `putIfAbsent` for atomic read-modify-write.
+
+@@ snippet | chm | hot
+Which update is atomic? What prints?
+```java
+ConcurrentHashMap<String, Integer> hits = new ConcurrentHashMap<>();
+IntStream.range(0, 10000).parallel().forEach(i -> hits.merge("page", 1, Integer::sum));
+System.out.println(hits.get("page"));
+```
+= 10000
+`merge` is atomic per key. `hits.put(k, hits.get(k) + 1)` is two separate operations and loses updates.
+
+@@ line | chm
+Why is calling slow or recursive code inside `computeIfAbsent` risky on a `ConcurrentHashMap`?
+= The bin is locked while the function runs, so it blocks other writers, and modifying the same map inside it can fail or deadlock.
+
+@@ desc | map,set
+Compare `HashMap`, `LinkedHashMap` and `TreeMap`.
+~
+| Map | Order | get/put | Null key |
+| `HashMap` | None | O(1) average | One |
+| `LinkedHashMap` | Insertion or access order | O(1) average | One |
+| `TreeMap` | Sorted by key | O(log n) | No (natural order) |
+
+`TreeMap` adds navigation methods such as `floorKey`, `ceilingKey` and `headMap`.
+
+@@ desc | map
+Design an LRU cache using the standard library.
+~
+Use `LinkedHashMap` in access order and evict the eldest entry.
+```java
+class Lru<K, V> extends LinkedHashMap<K, V> {
+    private final int cap;
+    Lru(int cap) { super(16, 0.75f, true); this.cap = cap; }
+    @Override protected boolean removeEldestEntry(Map.Entry<K, V> e) { return size() > cap; }
+}
+```
+It is not thread-safe. In production use Caffeine. From scratch: a hash map plus a doubly linked list gives O(1) `get` and `put`.
+
+@@ snippet | map
+What does this access-ordered map print?
+```java
+Map<Integer, String> m = new LinkedHashMap<>(16, 0.75f, true);
+m.put(1, "a"); m.put(2, "b"); m.put(3, "c");
+m.get(1);
+System.out.println(m.keySet());
+```
+= [2, 3, 1]
+Reading key 1 moves it to the most recently used end.
+
+@@ desc | set,mock | hot
+How does `HashSet` guarantee uniqueness?
+~
+It is backed by a `HashMap`: each element is a key with a shared dummy value. `add` returns `false` if an equal key already exists, decided by `hashCode()` then `equals()`. So custom elements need both methods and should not change after insertion.
+
+@@ snippet | set | hot
+`TreeSet` and `equals`: what prints?
+```java
+Set<String> hs = new HashSet<>(List.of("a", "A"));
+Set<String> ts = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+ts.add("a"); ts.add("A");
+System.out.println(hs.size() + " " + ts.size() + " " + ts);
+```
+= 2 1 [a]
+Sorted collections decide duplicates with `compare` returning 0, not with `equals`.
+
+@@ snippet | set
+What happens when adding a non-comparable object?
+```java
+class Item { }
+//---
+Set<Item> set = new TreeSet<>();
+set.add(new Item());
+System.out.println(set.size());
+```
+= throws ClassCastException
+A `TreeSet` needs `Comparable` elements or a `Comparator`.
+
+@@ desc | compare,mock | hot
+`Comparable` vs `Comparator`.
+~
+| Point | Comparable | Comparator |
+| Package | `java.lang` | `java.util` |
+| Method | `compareTo(o)` | `compare(a, b)` |
+| Where | Inside the class | Separate object or lambda |
+| Orders | One natural order | Many |
+
+```java
+employees.sort(Comparator.comparing(Employee::dept)
+    .thenComparing(Employee::salary, Comparator.reverseOrder()));
+```
+
+@@ mcq | compare
+Why is `return a.age - b.age;` risky inside a comparator?
+* Integer overflow can give the wrong sign
+- It sorts only in descending order
+- It does not compile
+- It changes the objects
+For large positive and negative values the subtraction wraps around. Use `Integer.compare(a.age, b.age)`.
+
+@@ snippet | compare
+Multi-level sort: what prints?
+```java
+record E(String dept, String name, int sal) { }
+//---
+List<E> l = new ArrayList<>(List.of(new E("IT", "Zed", 50), new E("HR", "Amy", 40), new E("IT", "Bob", 70)));
+l.sort(Comparator.comparing(E::dept).thenComparing(E::sal, Comparator.reverseOrder()));
+l.forEach(e -> System.out.println(e.name()));
+```
+= Amy
+= Bob
+= Zed
+Departments sort first (HR before IT), then salary descending within IT.
+
+@@ desc | queue
+Explain `Queue` and `Deque` method pairs.
+~
+| Action | Throws on failure | Returns special value |
+| Insert | `add` | `offer` |
+| Remove head | `remove` | `poll` |
+| Inspect head | `element` | `peek` |
+
+`Deque` works at both ends (`addFirst`, `pollLast`) and serves as a stack with `push`/`pop`. `ArrayDeque` is preferred over `Stack` and `LinkedList`.
+
+@@ snippet | queue | hot
+What is the output?
+```java
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+for (int x : new int[]{5, 1, 4, 2}) pq.offer(x);
+System.out.print(pq.poll() + " ");
+System.out.println(pq.poll());
+```
+= 1 2
+`PriorityQueue` is a binary heap: `poll` returns the smallest element in O(log n). Iterating it or printing it does **not** give sorted order.
+
+@@ snippet | queue
+Top K largest with a min-heap. What prints?
+```java
+PriorityQueue<Integer> heap = new PriorityQueue<>();
+for (int x : new int[]{7, 2, 9, 4, 11, 1}) {
+    heap.offer(x);
+    if (heap.size() > 3) heap.poll();
+}
+System.out.println(heap.peek());
+```
+= 7
+The heap keeps the three largest values, so its smallest is the third largest. Time O(n log k).
+
+@@ snippet | queue
+Deque as a stack: what prints?
+```java
+Deque<Integer> st = new ArrayDeque<>();
+st.push(1); st.push(2); st.push(3);
+System.out.println(st.pop() + " " + st.peek() + " " + st);
+```
+= 3 2 [2, 1]
+`push` and `pop` act on the head.
+
+@@ word | n_coll
+Which map allows entries to be garbage collected once the key has no other strong references?
+= WeakHashMap
+Its keys are weak references. It is not a full caching solution, and values must not strongly reference their keys.
+
+@@ word | enum,n_coll
+Which `Map` implementation is the most efficient when keys are enum constants?
+= EnumMap
+It uses an array indexed by ordinal, so there is no hashing and iteration follows declaration order.
+
+@@ mcq | n_coll
+`IdentityHashMap` compares keys using:
+* `==`
+- `equals()`
+- `compareTo()`
+- `toString()`
+It is used for special cases such as tracking visited objects during serialization or graph traversal.
+
+@@ line | n_coll,juc | hot
+When should you use `CopyOnWriteArrayList`?
+= When reads and iterations vastly outnumber writes, such as listener lists, because every write copies the whole array.
+
+@@ mcq | juc
+Which is the best fit for a bounded producer-consumer buffer?
+* `ArrayBlockingQueue`
+- `ArrayList`
+- `PriorityQueue`
+- `HashSet`
+A blocking queue handles waiting: `put` blocks when full and `take` blocks when empty.
+
+@@ line | list
+What does `Collections.synchronizedList` still require from the caller?
+= Manual synchronization on the list while iterating, and around any compound check-then-act sequence.
+
+@@ snippet | list
+`subList` is a view. What prints?
+```java
+List<Integer> base = new ArrayList<>(List.of(1, 2, 3, 4, 5));
+base.subList(1, 4).clear();
+System.out.println(base);
+```
+= [1, 5]
+Changes through the view affect the original. This is a handy way to remove a range.
+
+@@ snippet | map | hot
+Useful `Map` methods: what prints?
+```java
+Map<String, List<String>> m = new TreeMap<>();
+m.computeIfAbsent("b", k -> new ArrayList<>()).add("bat");
+m.computeIfAbsent("a", k -> new ArrayList<>()).add("ant");
+m.computeIfAbsent("b", k -> new ArrayList<>()).add("bee");
+m.putIfAbsent("a", List.of());
+System.out.println(m);
+```
+= {a=[ant], b=[bat, bee]}
+`computeIfAbsent` creates the list only when missing. `putIfAbsent` leaves the existing value.
+
+@@ line | map
+How should you iterate over a map when you need both keys and values?
+= Use `entrySet()` or `forEach((k, v) -> ...)`, which avoids a second lookup per key.
+
+@@ desc | list,map,colhier,mock
+How do you choose the right collection? Give quick rules.
+~
+- Indexed access, mostly append: `ArrayList`.
+- Uniqueness: `HashSet`; ordered: `LinkedHashSet`; sorted: `TreeSet`.
+- Lookup by key: `HashMap`; sorted ranges: `TreeMap`.
+- FIFO or stack: `ArrayDeque`; by priority: `PriorityQueue`.
+- Shared between threads: `ConcurrentHashMap`, blocking queues, `CopyOnWriteArrayList`.
+
+@@ desc | map
+Two-sum: find indices of two numbers adding to a target, better than O(n²).
+~
+Keep a map from value to index and look for the complement in one pass.
+```java
+Map<Integer, Integer> seen = new HashMap<>();
+for (int i = 0; i < a.length; i++) {
+    Integer j = seen.get(target - a[i]);
+    if (j != null) return new int[]{j, i};
+    seen.put(a[i], i);
+}
+```
+Time O(n), space O(n).
+
+@@ snippet | list,compare
+`Collections.binarySearch` on a sorted list: what prints?
+```java
+List<Integer> s = List.of(10, 20, 30);
+System.out.println(Collections.binarySearch(s, 20));
+System.out.println(Collections.binarySearch(s, 25));
+```
+= 1
+= -3
+A miss returns `-(insertionPoint) - 1`. The list must already be sorted.
+
+@@ mcq | seqcoll
+In Java 21, which call gets the last element of a `List` most directly?
+* `list.getLast()`
+- `list.last()`
+- `list.tail()`
+- `list.get(-1)`
+Sequenced collections added `getFirst`, `getLast`, `addFirst`, `removeLast` and `reversed()`.
+
+@@ line | hm,map
+Why do `String` and `Integer` make good map keys?
+= They are immutable with stable, well-defined `equals` and `hashCode`.
+
+@@ scenario | map,chm | hot
+Under load, a service using a shared `HashMap` cache returns missing entries and sometimes spikes CPU. Why, and what is the fix?
+~
+`HashMap` is not thread-safe. Concurrent writes and resizes can lose entries or corrupt the structure (old versions could loop forever). Replace it with `ConcurrentHashMap` and use `computeIfAbsent` for loading. If the cache needs expiry and size limits, use Caffeine or Redis. Confirm with thread dumps showing threads busy inside `HashMap` methods.
+
+@@ line | colhier,jtut
+What does `Collections.unmodifiableMap` protect against?
+= Writes through that wrapper only; changes to the underlying map remain visible.

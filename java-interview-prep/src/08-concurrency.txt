@@ -1,0 +1,308 @@
+# Multithreading and concurrency
+
+@@ line | thread,mock | hot
+Differentiate a process and a thread.
+= A process has its own memory space; threads run inside a process and share its heap while each has its own stack and program counter.
+
+@@ desc | thread,n_thread,mock | hot
+How can you create a thread, and which approach is preferred?
+~
+- Extend `Thread` and override `run()`.
+- Implement `Runnable` (or a lambda) and pass it to a `Thread`.
+- Submit a `Runnable` or `Callable` to an `ExecutorService` (preferred).
+- Java 21: `Thread.ofVirtual().start(task)`.
+
+Implementing `Runnable` separates the task from the thread, leaves inheritance free and works with executors.
+
+@@ snippet | thread,mock | hot
+`start()` vs `run()`: what prints?
+```java
+Thread t = new Thread(() -> System.out.println(Thread.currentThread().getName()), "worker");
+t.run();
+t.start();
+t.join();
+```
+= main
+= worker
+`run()` is an ordinary method call on the current thread. `start()` creates a new thread that then calls `run()`.
+
+@@ snippet | thread
+Starting a thread twice: what happens?
+```java
+Thread t = new Thread(() -> { });
+t.start();
+t.join();
+t.start();
+```
+= throws IllegalThreadStateException
+A thread can be started only once.
+
+@@ desc | thread,n_thread | hot
+Describe the thread life cycle states.
+~
+`NEW` (not started), `RUNNABLE` (running or ready), `BLOCKED` (waiting for a monitor lock), `WAITING` (`wait`, `join`, `park` without timeout), `TIMED_WAITING` (`sleep`, timed waits), `TERMINATED`.
+
+@@ line | thread
+What is a daemon thread?
+= A background thread that does not keep the JVM alive; the JVM exits when only daemon threads remain, and their `finally` blocks may never run.
+
+@@ desc | itc,mock | hot
+Compare `wait()` and `sleep()`. Why is `wait()` in `Object`?
+~
+| Point | `wait()` | `sleep()` |
+| Class | `Object` | `Thread` |
+| Releases monitor | Yes | No |
+| Needs `synchronized` | Yes | No |
+| Woken by | `notify`, `notifyAll`, timeout, interrupt, spurious wakeup | timeout, interrupt |
+
+Every object has a monitor, and threads wait **on that object's** monitor, so the method belongs to `Object`.
+
+@@ mcq | itc | hot
+Why should `wait()` be called inside a `while` loop?
+* The condition may still be false after waking, due to spurious wakeups or another thread acting first
+- A loop makes `wait` release the lock
+- `wait` cannot be called inside `if`
+- To avoid compilation errors
+Always re-check the condition: `while (!ready) lock.wait();`.
+
+@@ snippet | itc
+Calling `notify` without the lock: what happens?
+```java
+Object lock = new Object();
+lock.notify();
+```
+= throws IllegalMonitorStateException
+`wait`, `notify` and `notifyAll` require the current thread to own the object's monitor.
+
+@@ line | itc
+When is `notifyAll()` preferred over `notify()`?
+= When several threads may wait for different conditions on one monitor, since `notify` could wake the wrong one and leave the program stuck.
+
+@@ desc | sync,mock | hot
+What does `synchronized` do? Compare method-level, block-level and class-level locks.
+~
+It provides **mutual exclusion** and **visibility** using an object's monitor. A synchronized instance method locks `this`; a synchronized static method locks the `Class` object; a block locks any object you choose and can keep the critical section small. Monitors are reentrant. Prefer a `private final Object lock`.
+
+@@ mcq | sync
+Thread A runs a `static synchronized` method while thread B calls an instance `synchronized` method of the same class. What happens?
+* Both can run, because they lock different monitors
+- B blocks until A finishes
+- A deadlock occurs
+- A compile error occurs
+The static method locks the `Class` object; the instance method locks that instance.
+
+@@ desc | jmm,n_conc | hot
+What does `volatile` guarantee, and what does it not?
+~
+It guarantees **visibility** (writes are seen by other threads) and **ordering** (a write happens-before later reads). It does **not** make compound operations such as `count++` atomic. Use it for flags and safe publication; use atomics or locks for read-modify-write.
+
+@@ snippet | jmm,juc | hot
+Which counter is guaranteed correct? What prints?
+```java
+AtomicInteger count = new AtomicInteger();
+ExecutorService pool = Executors.newFixedThreadPool(4);
+for (int i = 0; i < 1000; i++) pool.submit(() -> count.incrementAndGet());
+pool.shutdown();
+pool.awaitTermination(5, TimeUnit.SECONDS);
+System.out.println(count.get());
+```
+= 1000
+`incrementAndGet` is an atomic compare-and-swap loop. A plain or merely `volatile` `int` could print less.
+
+@@ desc | jmm,juc | hot
+What is a race condition? How do you fix `count++` across threads?
+~
+A race occurs when correctness depends on thread timing. `count++` is read, add, write, so updates can be lost. Fix with `synchronized`, a `Lock`, `AtomicInteger`, or `LongAdder` for very high write contention. Or remove sharing: immutable data, thread confinement.
+
+@@ desc | jmm
+Explain the happens-before relationship.
+~
+A guarantee in the Java Memory Model that actions of one thread are visible and ordered before another's. Examples: unlocking a monitor happens-before the next lock of it; a `volatile` write before later reads; `Thread.start()` before the thread's actions; a thread's actions before another returns from `join()`. Without it, one thread may see stale values.
+
+@@ line | juc
+What is CAS (compare-and-swap)?
+= An atomic CPU instruction that updates a value only if it still equals the expected one; atomics retry in a loop, avoiding locks.
+
+@@ mcq | juc
+What is the ABA problem?
+* A value changes from A to B and back to A, so CAS wrongly assumes nothing changed
+- Two threads deadlock on locks A and B
+- A thread starts before another ends
+- A map has duplicate keys
+Version stamps (`AtomicStampedReference`) detect the intermediate change.
+
+@@ desc | n_thread,sync | hot
+What is deadlock? State the conditions and how to prevent it.
+~
+Threads wait forever for each other's locks. Four conditions: mutual exclusion, hold and wait, no preemption, circular wait. Break one: acquire locks in a **consistent global order**, use `tryLock` with timeout, hold fewer locks, avoid calling external code while locked. Diagnose with a thread dump (`jstack`), which reports Java-level deadlocks.
+
+@@ scenario | n_thread,sync
+`transfer(a, b)` locks account `a` then `b`. Why can it deadlock and how do you fix it?
+~
+One thread may run `transfer(x, y)` while another runs `transfer(y, x)`, each holding the first lock and waiting for the second. Always lock in a fixed order, for example by account id:
+```java
+Account first = a.id() < b.id() ? a : b;
+Account second = first == a ? b : a;
+synchronized (first) { synchronized (second) { move(a, b, amount); } }
+```
+In a database, lock rows in the same order or use optimistic locking with retry.
+
+@@ line | n_thread
+Differentiate livelock and starvation.
+= In livelock threads keep reacting to each other without progress; in starvation a thread never gets the CPU or lock because others dominate.
+
+@@ desc | n_conc | hot
+`synchronized` vs `ReentrantLock`.
+~
+`ReentrantLock` adds `tryLock`, timed and interruptible acquisition, optional fairness and multiple `Condition` objects. `synchronized` is simpler, releases automatically and is well optimised. With a `Lock`, always unlock in `finally`:
+```java
+lock.lock();
+try { update(); } finally { lock.unlock(); }
+```
+
+@@ line | n_conc
+When is `ReadWriteLock` useful?
+= When reads greatly outnumber writes: many readers may hold the read lock together, while a writer needs exclusive access.
+
+@@ desc | n_conc,juc | hot
+Why use an `ExecutorService` instead of creating threads manually?
+~
+It reuses threads (creation is expensive), limits concurrency, queues work, returns `Future` results and provides orderly shutdown. Call `shutdown()` then `awaitTermination` (or use try-with-resources in Java 19+).
+
+@@ desc | n_conc,juc | hot
+Explain the `ThreadPoolExecutor` parameters and how a task is accepted.
+~
+Parameters: core size, maximum size, keep-alive, work queue, thread factory, rejection handler.
+
+Flow: if running threads < core, start a thread; else **queue** the task; if the queue is full and threads < max, start another; otherwise **reject** (`AbortPolicy` by default; also `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`).
+
+With an unbounded queue, the maximum size is never reached.
+
+@@ mcq | juc
+What is the main risk of `Executors.newFixedThreadPool` in a busy server?
+* Its unbounded queue can grow until memory runs out
+- It creates unlimited threads
+- It cannot return results
+- It runs only one task at a time
+Build a `ThreadPoolExecutor` with a bounded queue and a rejection policy. `newCachedThreadPool` has the opposite risk: unlimited threads.
+
+@@ line | juc
+How would you size a thread pool?
+= About the number of cores for CPU-bound work; for I/O-bound work roughly cores × (1 + wait time / compute time), then load test.
+
+@@ line | thread,juc | hot
+Differentiate `Runnable` and `Callable`.
+= `Runnable.run()` returns nothing and cannot throw checked exceptions; `Callable.call()` returns a value and can throw them.
+
+@@ snippet | juc | hot
+Exceptions in a `Future`: what prints?
+```java
+ExecutorService ex = Executors.newSingleThreadExecutor();
+Future<Integer> f = ex.submit(() -> 1 / 0);
+System.out.println("submitted");
+try { f.get(); }
+catch (ExecutionException e) { System.out.println(e.getCause().getClass().getSimpleName()); }
+ex.shutdown();
+```
+= submitted
+= ArithmeticException
+The exception is captured and surfaces only when `get()` is called, wrapped in `ExecutionException`.
+
+@@ desc | cf | hot
+What is `CompletableFuture`, and how is it better than `Future`?
+~
+It supports non-blocking composition: `thenApply` (transform), `thenCompose` (chain another future), `thenCombine` (join two), `allOf`/`anyOf`, `exceptionally` and `handle`, plus timeouts (`orTimeout`). `Future` mostly offers blocking `get()`. Pass your own executor for I/O work instead of the common pool.
+
+@@ snippet | cf | hot
+What is the output?
+```java
+CompletableFuture<Integer> price = CompletableFuture.supplyAsync(() -> 100);
+CompletableFuture<Integer> tax = CompletableFuture.supplyAsync(() -> 18);
+System.out.println(price.thenCombine(tax, Integer::sum).join());
+String r = CompletableFuture.supplyAsync(() -> 1 / 0)
+    .thenApply(x -> "ok")
+    .exceptionally(e -> "failed")
+    .join();
+System.out.println(r);
+```
+= 118
+= failed
+`thenApply` is skipped after a failure; `exceptionally` recovers.
+
+@@ mcq | cf
+When should you use `thenCompose` rather than `thenApply`?
+* When the function itself returns a `CompletableFuture`
+- When the function returns nothing
+- When you need to block
+- When combining two unrelated futures
+`thenCompose` flattens, like `flatMap`, avoiding a nested `CompletableFuture<CompletableFuture<T>>`.
+
+@@ desc | n_conc,juc
+Compare `CountDownLatch`, `CyclicBarrier` and `Semaphore`.
+~
+- **CountDownLatch**: threads wait until a count reaches zero; one-time use (wait for services to start).
+- **CyclicBarrier**: a group of threads waits for each other at a point; reusable.
+- **Semaphore**: limits how many threads access a resource at once, using permits.
+
+@@ snippet | juc
+What prints?
+```java
+CountDownLatch latch = new CountDownLatch(2);
+new Thread(latch::countDown).start();
+new Thread(latch::countDown).start();
+System.out.println(latch.await(2, TimeUnit.SECONDS));
+System.out.println(latch.getCount());
+```
+= true
+= 0
+`await` returns true once the count reaches zero within the timeout.
+
+@@ desc | n_conc | hot
+What is `ThreadLocal`, and what is the risk in thread pools?
+~
+It gives each thread its own value, used for request context, transaction resources and security context. Pool threads are reused, so values can leak into the next request or keep objects alive. Always call `remove()` in `finally`.
+
+@@ line | thread
+How should a thread be stopped?
+= Cooperatively with `interrupt()`; the task checks `isInterrupted()` or handles `InterruptedException` and restores the flag. `Thread.stop()` must not be used.
+
+@@ desc | singleton,jmm | hot
+Write a thread-safe lazy singleton.
+~
+Holder idiom, which relies on class initialisation being thread-safe:
+```java
+public final class Config {
+    private Config() { }
+    private static class Holder { static final Config I = new Config(); }
+    public static Config get() { return Holder.I; }
+}
+```
+With double-checked locking the field **must be `volatile`**, otherwise another thread may see a partly constructed object.
+
+@@ desc | itc,juc | hot
+Implement producer-consumer.
+~
+Use a `BlockingQueue`, which handles waiting and signalling.
+```java
+BlockingQueue<Integer> q = new ArrayBlockingQueue<>(10);
+Runnable producer = () -> { try { q.put(next()); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } };
+Runnable consumer = () -> { try { process(q.take()); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } };
+```
+Be ready to also write it with `wait`/`notifyAll` inside `synchronized` and a `while` condition.
+
+@@ snippet | thread
+`join` guarantees ordering. What prints?
+```java
+int[] box = {0};
+Thread t = new Thread(() -> box[0] = 42);
+t.start();
+t.join();
+System.out.println(box[0]);
+```
+= 42
+`join()` waits for completion and creates a happens-before edge, so the write is visible.
+
+@@ scenario | juc,jvm | hot
+A production service stops responding but CPU is low. How do you investigate?
+~
+Take two or three thread dumps a few seconds apart (`jstack` or `jcmd <pid> Thread.print`). Look for many threads `BLOCKED` on one lock, deadlock reports, or pool threads waiting on a database connection or a remote call without timeout. Check pool and connection metrics. Fix with timeouts, bounded pools, bulkheads and shorter critical sections.

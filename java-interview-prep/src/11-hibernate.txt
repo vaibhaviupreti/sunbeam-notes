@@ -1,0 +1,228 @@
+# Hibernate and JPA
+
+@@ desc | hib,jpa | hot
+What is ORM, and how are JPA and Hibernate related?
+~
+**ORM** maps objects to relational tables. **JPA** (Jakarta Persistence) is the specification: annotations, `EntityManager`, JPQL. **Hibernate** is the most common implementation, with extra features. Spring Data JPA sits on top and generates repositories.
+
+@@ line | hib
+Differentiate `SessionFactory` and `Session`.
+= `SessionFactory` is a heavyweight, thread-safe, one-per-database object; `Session` (JPA `EntityManager`) is a lightweight, non-thread-safe unit of work.
+
+@@ desc | hibstate,jpa | hot
+Explain the entity life cycle states.
+~
+- **Transient/new**: plain object, unknown to the persistence context.
+- **Persistent/managed**: tracked; changes are written automatically at flush.
+- **Detached**: was managed, but the context closed or it was evicted.
+- **Removed**: scheduled for deletion.
+
+`persist` makes new objects managed, `merge` copies detached state into a managed instance, `remove` deletes, `detach` stops tracking.
+
+@@ desc | hibstate,jpa | hot
+What are dirty checking and flushing?
+~
+For managed entities Hibernate keeps a snapshot. At **flush** it compares and issues `UPDATE` statements for changes, so no explicit save is needed inside a transaction. Flush happens before commit and often before queries that could be affected. Flush sends SQL; **commit** makes it permanent.
+
+@@ mcq | datajpa,jpa | hot
+Inside a `@Transactional` method you load an entity and call a setter, without calling `save`. What happens?
+* The change is saved at flush or commit through dirty checking
+- Nothing is saved
+- An exception is thrown
+- The row is deleted
+The loaded entity is managed by the persistence context. With a detached entity, you would need `merge` or `save`.
+
+@@ desc | hibget | hot
+`persist` vs `merge`.
+~
+`persist` makes the **given** instance managed and is meant for new entities. `merge` copies the state onto a managed instance and **returns that instance**; the argument stays detached. Continue working with the returned object. `merge` may run a `SELECT` first.
+
+@@ line | hibget
+How do `find()` and `getReference()` differ (Hibernate `get` vs `load`)?
+= `find` queries immediately and returns `null` if absent; `getReference` returns a lazy proxy and throws `EntityNotFoundException` only when accessed.
+
+@@ desc | hib,jpa
+Which annotations map a basic entity?
+~
+```java
+@Entity
+@Table(name = "employees")
+class Employee {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+    @Enumerated(EnumType.STRING)
+    private Role role;
+    @Transient
+    private int cachedAge;
+    protected Employee() { }
+}
+```
+An entity needs an identifier and a no-argument constructor (public or protected).
+
+@@ mcq | jpa,hibdoc
+Which ID generation strategy prevents Hibernate from batching inserts?
+* `IDENTITY`
+- `SEQUENCE`
+- `UUID`
+- An assigned identifier
+With `IDENTITY` the key exists only after the insert runs, so each row is inserted immediately. `SEQUENCE` with an allocation size supports batching.
+
+@@ desc | hibassoc,jpa | hot
+Explain JPA relationships and the owning side.
+~
+`@OneToOne`, `@OneToMany`, `@ManyToOne`, `@ManyToMany`. In a bidirectional association the **owning side** holds the foreign key (usually `@ManyToOne` with `@JoinColumn`); the inverse side uses `mappedBy`. Only changes on the owning side update the database, so keep both sides in sync with helper methods.
+
+@@ mcq | hibassoc | hot
+In `@OneToMany(mappedBy = "department")`, what is `"department"`?
+* The field in the child entity that owns the relationship
+- The name of the database table
+- The foreign key column in the parent
+- The cascade type
+`mappedBy` points to the owning property. Without it, a unidirectional `@OneToMany` typically creates a join table.
+
+@@ line | hibassoc
+Why prefer an explicit join entity over `@ManyToMany`?
+= The link table usually needs extra columns (date, status), and an entity gives control over inserts and deletes.
+
+@@ desc | hibfetch,jpa | hot
+Lazy vs eager loading, with JPA defaults.
+~
+Lazy loads an association when first accessed; eager loads it with the owner. Defaults: `@ManyToOne` and `@OneToOne` are **EAGER**; `@OneToMany` and `@ManyToMany` are **LAZY**. Best practice: make associations lazy and fetch what each use case needs with fetch joins, entity graphs or projections.
+
+@@ desc | lazyinit,hibfetch | hot
+What causes `LazyInitializationException` and how do you fix it?
+~
+A lazy association is accessed after the persistence context has closed. Fix by fetching it inside the transaction (`JOIN FETCH`, `@EntityGraph`) or mapping to a DTO there. Avoid `EAGER` everywhere and avoid relying on Open Session In View, which hides queries and holds connections longer.
+
+@@ desc | hibfetch,sdjpa | hot
+What is the N+1 select problem and how do you solve it?
+~
+One query loads N parents, then accessing a lazy association runs one more query per parent: N+1 queries. Solutions:
+- `JOIN FETCH` in JPQL, or `@EntityGraph`.
+- Batch fetching (`@BatchSize`, `hibernate.default_batch_fetch_size`).
+- DTO projection for read-only views.
+
+Detect it with SQL logging or query-count assertions in tests. Eager mapping does not reliably fix it.
+
+@@ mcq | hibfetch
+What is the problem with fetch joining a collection together with pagination?
+* Hibernate may page in memory after loading all rows
+- The query never returns
+- The collection is always empty
+- It deletes duplicates in the database
+The join multiplies rows, so a database limit would cut collections. Page the parent IDs first, then fetch associations for those IDs.
+
+@@ line | hibfetch
+What is `MultipleBagFetchException`?
+= Hibernate's refusal to fetch join two or more `List` collections at once; use separate queries or `Set` (while watching for Cartesian growth).
+
+@@ desc | cascade,hibassoc | hot
+What do cascade types and `orphanRemoval` do?
+~
+Cascade propagates entity operations (`PERSIST`, `MERGE`, `REMOVE`, `REFRESH`, `DETACH`, `ALL`) from parent to child. `orphanRemoval = true` deletes a child removed from the parent's collection. Use them where the parent owns the child's life cycle; never cascade `REMOVE` on `@ManyToMany` or toward a shared parent.
+
+@@ desc | hibcache,hib | hot
+Explain first-level, second-level and query caches.
+~
+- **First level**: per persistence context, always on; the same ID returns the same instance.
+- **Second level**: shared across sessions, optional, needs a provider; good for read-mostly data.
+- **Query cache**: stores result IDs for a query and parameters; useful only when data rarely changes.
+
+Consider invalidation across application instances.
+
+@@ mcq | hibcache
+Two calls to `find(User.class, 1L)` in one persistence context run how many `SELECT`s?
+* One
+- Two
+- Zero
+- Three
+The second call is served from the first-level cache.
+
+@@ desc | hql,jpa
+What is the difference between JPQL/HQL, Criteria API and native SQL?
+~
+**JPQL/HQL** query entities and fields, independent of the database dialect. **Criteria API** builds type-safe dynamic queries in code. **Native SQL** uses database features but reduces portability. Always bind parameters.
+
+@@ line | hql,datajpa
+What does `@Modifying` do on a Spring Data query?
+= It marks an update or delete query; run it in a transaction and consider `clearAutomatically`, because bulk operations bypass the persistence context.
+
+@@ desc | datajpa,datajpaint | hot
+How does Spring Data JPA create repository implementations?
+~
+At startup it creates a **proxy** for each repository interface, backed by `SimpleJpaRepository`. Method names such as `findByEmailAndActiveTrue` are parsed into queries; `@Query` defines them explicitly. `JpaRepository` adds CRUD, batching, flush, paging and sorting.
+
+@@ line | datajpa
+What does `repository.save()` do internally?
+= It calls `persist` if the entity is considered new (for example a null ID or version), otherwise `merge`.
+
+@@ desc | paging,sdjpa | hot
+`Page` vs `Slice`, and offset vs keyset pagination.
+~
+`Page` runs an extra count query to give totals; `Slice` only knows whether a next page exists. **Offset** pagination (`LIMIT ... OFFSET`) gets slow for deep pages and can skip or repeat rows as data changes. **Keyset** pagination (`WHERE id > ? ORDER BY id LIMIT ?`) uses the index and stays fast.
+
+@@ desc | jpa,hibdoc | hot
+Optimistic vs pessimistic locking.
+~
+**Optimistic**: a `@Version` column is checked in the `UPDATE`; a concurrent change raises `OptimisticLockException`, and you retry or report a conflict. Best when conflicts are rare.
+
+**Pessimistic**: the row is locked (`SELECT ... FOR UPDATE`) via `LockModeType.PESSIMISTIC_WRITE`. Use for high contention, with timeouts.
+
+@@ word | jpa
+Which annotation enables optimistic locking on an entity field?
+= @Version
+
+@@ scenario | jpa,springtx | hot
+Two users buy the last item at the same time and stock goes negative. How do you prevent it?
+~
+Options:
+- Atomic conditional update: `UPDATE product SET stock = stock - 1 WHERE id = ? AND stock > 0` and check the affected row count.
+- `@Version` with retry.
+- Pessimistic row lock inside a short transaction.
+
+A `synchronized` method does not work across multiple application instances.
+
+@@ mcq | jpa
+What should an entity's `equals`/`hashCode` avoid relying on?
+* A generated ID that is `null` before persisting, in a hash code that changes later
+- A unique immutable business key
+- A constant hash code per class
+- `instanceof` checks
+If the hash changes after `persist`, the object is lost inside a `HashSet`. Use a natural key, or compare non-null IDs and keep `hashCode` stable.
+
+@@ line | entityvalue
+Differentiate an entity and a value type (embeddable).
+= An entity has its own identity and life cycle; an `@Embeddable` value has none and is stored as part of its owner.
+
+@@ desc | jpa,hibdoc
+How do you map inheritance in JPA?
+~
+- `SINGLE_TABLE`: one table with a discriminator; fast, but subclass columns are nullable.
+- `JOINED`: a table per class joined by key; normalised, more joins.
+- `TABLE_PER_CLASS`: a table per concrete class; polymorphic queries use unions.
+
+`@MappedSuperclass` shares fields (audit columns) without being an entity.
+
+@@ scenario | hibfetch,index | hot
+An endpoint that lists orders takes 8 seconds. How do you optimise it?
+~
+Measure first: log SQL and count queries. Typical fixes: remove N+1 with fetch joins or batching, return DTO projections with only needed columns, paginate, add indexes matching filters and sort order (check `EXPLAIN`), avoid unnecessary eager associations, use `readOnly = true` transactions, and cache stable reference data.
+
+@@ line | hibdoc,jpa
+Why use a migration tool such as Flyway or Liquibase instead of `ddl-auto=update`?
+= Migrations are versioned, reviewable and repeatable; automatic schema updates are unpredictable and unsafe in production.
+
+@@ mcq | sdjpa,datajpa
+Which derived query method finds users whose age is greater than a value, newest first?
+* `findByAgeGreaterThanOrderByCreatedAtDesc`
+- `findAgeMoreThanSortByCreatedAt`
+- `getByAge_gt_desc`
+- `selectByAgeAboveNewest`
+Spring Data parses the keywords `By`, `GreaterThan`, `OrderBy` and `Desc` against entity property names, and fails at startup if a property is wrong.
+
+@@ word | lazyinit,hibfetch
+Which annotation on a repository method lists associations to load with the query, without writing JPQL?
+= @EntityGraph
+It is a clean way to avoid N+1 queries for one particular use case.

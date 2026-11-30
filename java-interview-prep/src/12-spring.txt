@@ -1,0 +1,244 @@
+# Spring Framework and Spring Boot
+
+@@ desc | di,springcore | hot
+What are Inversion of Control and Dependency Injection?
+~
+**IoC** means the container, not your code, creates and wires objects. **DI** is how: dependencies are supplied from outside (constructor, setter, field). Benefits: loose coupling, easier testing with fakes, central configuration and life cycle management.
+
+@@ mcq | di,springcore | hot
+Which injection style is generally recommended for required dependencies?
+* Constructor injection
+- Field injection
+- Static field injection
+- Looking beans up manually from the context
+It allows `final` fields, guarantees a fully initialised object, makes tests simple and exposes classes with too many dependencies. With one constructor, `@Autowired` is optional.
+
+@@ desc | spring,springcore
+`BeanFactory` vs `ApplicationContext`.
+~
+`BeanFactory` is the basic container with lazy creation. `ApplicationContext` extends it with eager singleton creation, events, internationalisation, resource loading, environment support and automatic post-processor registration. Applications normally use `ApplicationContext`.
+
+@@ desc | beans,springann | hot
+What is the difference between `@Component`, `@Service`, `@Repository`, `@Controller` and `@Bean`?
+~
+The stereotypes mark classes found by component scanning. `@Service` expresses business logic; `@Repository` also enables persistence exception translation; `@Controller` handles web requests. `@Bean` is on a **method** in a configuration class and is used when you control construction, especially for third-party classes.
+
+@@ desc | springcore,spring | hot
+List the Spring bean scopes.
+~
+`singleton` (default, one per container), `prototype` (new on every request to the container), and web scopes `request`, `session`, `application` and `websocket`. Spring does not run destroy callbacks for prototype beans.
+
+@@ scenario | springcore | hot
+A prototype bean injected into a singleton always seems to be the same instance. Why and how to fix it?
+~
+Injection happens once, when the singleton is created. Request a new one each time through `ObjectProvider<T>`, `@Lookup` method injection, or a scoped proxy.
+```java
+private final ObjectProvider<Report> reports;
+void run() { Report fresh = reports.getObject(); }
+```
+
+@@ line | springcore
+Are Spring singleton beans thread-safe?
+= No, Spring does not make them thread-safe; keep them stateless or protect shared mutable state yourself.
+
+@@ desc | springcore,beans | hot
+Describe the bean life cycle.
+~
+1. Instantiate. 2. Inject dependencies. 3. Aware callbacks (`BeanNameAware`, `ApplicationContextAware`). 4. `BeanPostProcessor` before initialisation. 5. `@PostConstruct`, `afterPropertiesSet`, custom init method. 6. `BeanPostProcessor` after initialisation (AOP **proxies** are usually created here). 7. In use. 8. `@PreDestroy`, `destroy`, custom destroy method.
+
+@@ line | bootannpdf,springcore | hot
+Two beans implement one interface. How do you choose?
+= Mark a default with `@Primary`, or select by name with `@Qualifier`; you can also inject `List<T>` or `Map<String, T>` to get all of them.
+
+@@ desc | springcore,di
+What is a circular dependency and how do you resolve it?
+~
+Bean A needs B and B needs A. With constructor injection startup fails, and Spring Boot disallows circular references by default since 2.6. Fix the design: extract the shared logic into a third bean or use events. `@Lazy` on one injection point is a workaround, not a cure.
+
+@@ desc | aop,springcore | hot
+What is AOP? Define aspect, advice, pointcut, join point.
+~
+AOP separates cross-cutting concerns (logging, transactions, security, metrics). An **aspect** is the module; **advice** is the action (`@Before`, `@AfterReturning`, `@AfterThrowing`, `@After`, `@Around`); a **pointcut** selects where; a **join point** is a matched method execution (in Spring AOP).
+```java
+@Around("execution(* com.app.service..*(..))")
+Object time(ProceedingJoinPoint pjp) throws Throwable {
+    long t = System.nanoTime();
+    try { return pjp.proceed(); }
+    finally { log.info("{} {}ns", pjp.getSignature(), System.nanoTime() - t); }
+}
+```
+
+@@ desc | springcore,aop | hot
+JDK dynamic proxy vs CGLIB proxy.
+~
+A **JDK proxy** implements the bean's interfaces. **CGLIB** generates a subclass, so it cannot advise `final` classes or methods. Spring Boot uses CGLIB class proxies by default. Both work by intercepting calls that go **through the proxy**.
+
+@@ mcq | springtx,aop | hot
+A method in a service calls another `@Transactional` method of the **same object**. What happens in proxy mode?
+* The annotation on the inner method is ignored because the call bypasses the proxy
+- A new transaction is always started
+- The application fails to start
+- The outer method is rolled back immediately
+Self-invocation calls `this` directly. Move the method to another bean or use `TransactionTemplate`. The same applies to `@Async` and `@Cacheable`.
+
+@@ desc | springtx | hot
+Explain `@Transactional` propagation types.
+~
+| Propagation | Behaviour |
+| `REQUIRED` (default) | Join current or create |
+| `REQUIRES_NEW` | Suspend current, create new |
+| `NESTED` | Savepoint inside current (needs support) |
+| `SUPPORTS` | Join if present |
+| `NOT_SUPPORTED` | Run without, suspending |
+| `MANDATORY` | Fail if none |
+| `NEVER` | Fail if one exists |
+
+`REQUIRES_NEW` suits audit logs that must survive a rollback; it uses a second connection.
+
+@@ mcq | springtx | hot
+By default, which exception causes a `@Transactional` method to roll back?
+* Unchecked exceptions (`RuntimeException`) and `Error`
+- Every exception including checked ones
+- Only `SQLException`
+- None unless declared
+For checked exceptions add `rollbackFor = Exception.class`. Catching an exception inside the method prevents rollback unless you rethrow or mark rollback-only.
+
+@@ desc | springtx,acid | hot
+What are isolation levels and the anomalies they prevent?
+~
+| Level | Dirty read | Non-repeatable read | Phantom |
+| Read uncommitted | possible | possible | possible |
+| Read committed | prevented | possible | possible |
+| Repeatable read | prevented | prevented | possible by the standard |
+| Serializable | prevented | prevented | prevented |
+
+MySQL InnoDB defaults to repeatable read; PostgreSQL and Oracle to read committed.
+
+@@ line | springtx
+What happens if an inner `REQUIRED` method throws, and the outer method catches the exception?
+= The shared transaction is already marked rollback-only, so commit fails with `UnexpectedRollbackException`.
+
+@@ scenario | springtx,kafka
+Why should you avoid calling a slow external API inside a transaction?
+~
+It holds a database connection and row locks while waiting, which exhausts the pool. Also, the remote call cannot be rolled back. Call it before or after the transaction, and publish events reliably with the outbox pattern or `@TransactionalEventListener(phase = AFTER_COMMIT)`.
+
+@@ desc | bootwhy,boot | hot
+What is Spring Boot and what does it add to Spring?
+~
+It makes Spring applications quick to run: **starters** (curated dependencies), **auto-configuration**, an embedded server, externalised configuration, production features (Actuator) and sensible defaults. It does not replace Spring; it configures it.
+
+@@ desc | bootann,boot | hot
+What does `@SpringBootApplication` combine?
+~
+`@SpringBootConfiguration` (a `@Configuration`), `@EnableAutoConfiguration` and `@ComponentScan` of the class's package and sub-packages. So put the main class in the root package.
+
+@@ desc | bootpdf,boot | hot
+How does auto-configuration work internally?
+~
+Boot reads candidate classes listed in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` (Boot 2.7+). Each applies only if its conditions hold: `@ConditionalOnClass`, `@ConditionalOnMissingBean`, `@ConditionalOnProperty`. Your own beans therefore override defaults. Run with `--debug` to see the condition report; exclude classes with `exclude`.
+
+@@ mcq | boot
+Which annotation lets auto-configuration back off when you define your own bean?
+* `@ConditionalOnMissingBean`
+- `@Primary`
+- `@ConditionalOnBean`
+- `@Lazy`
+The default bean is created only if no matching bean already exists.
+
+@@ line | bootwhy,boot
+What is a starter?
+= A dependency descriptor such as `spring-boot-starter-web` that brings a compatible set of libraries for one capability.
+
+@@ desc | boot,bootpdf | hot
+How is externalised configuration resolved, and what are profiles?
+~
+Higher priority wins: command-line arguments, then environment variables, then profile-specific files, then `application.properties`/`yaml` (external files override packaged ones). **Profiles** (`spring.profiles.active=prod`) load `application-prod.yml` and activate `@Profile` beans. Keep secrets out of Git.
+
+@@ line | boot
+`@Value` vs `@ConfigurationProperties`.
+= `@Value` injects single values; `@ConfigurationProperties` binds a whole prefix into a typed, validatable object and is better for groups of settings.
+
+@@ desc | actuator,bootpdf | hot
+What is Spring Boot Actuator?
+~
+Production endpoints such as `/actuator/health`, `info`, `metrics`, `prometheus`, `loggers`, `env` and `threaddump`. Only `health` is exposed over HTTP by default. Secure the others. Health groups support liveness and readiness probes.
+
+@@ line | boot,bootpdf
+How do you change the server from Tomcat to Jetty?
+= Exclude `spring-boot-starter-tomcat` from the web starter and add `spring-boot-starter-jetty`.
+
+@@ line | boot
+What is the difference between `CommandLineRunner` and `ApplicationRunner`?
+= Both run after startup; the first receives raw `String[]` arguments, the second a parsed `ApplicationArguments`.
+
+@@ desc | boot,boot4 | hot
+What changed in Spring Boot 3, and what is new in Boot 4?
+~
+**Boot 3** (Spring 6): Java 17 minimum, `jakarta.*` packages, Micrometer observability, native image support, `ProblemDetail`, virtual thread support (3.2).
+
+**Boot 4** (Spring Framework 7, November 2025): still Java 17 minimum, Jakarta EE 11, Jackson 3, JSpecify null-safety annotations, built-in API versioning and resilience features such as `@Retryable`, and a more modular code base.
+
+@@ desc | springmvc,mvcflow | hot
+Explain the Spring MVC request flow.
+~
+Request, then servlet filters, then `DispatcherServlet`, which asks `HandlerMapping` for the controller, runs interceptors, calls it through a `HandlerAdapter` (resolving arguments and converting the body with `HttpMessageConverter`), and then either writes the response body (REST) or resolves a view with `ViewResolver`. Exceptions go to `HandlerExceptionResolver`s such as `@ControllerAdvice`.
+
+@@ line | restctl | hot
+`@Controller` vs `@RestController`.
+= `@RestController` is `@Controller` plus `@ResponseBody`, so return values are written to the response body instead of being treated as view names.
+
+@@ desc | restctl,springmvc
+`@PathVariable`, `@RequestParam`, `@RequestBody`, `@RequestHeader`.
+~
+- `@PathVariable`: part of the path, `/users/{id}`.
+- `@RequestParam`: query or form parameter, `?page=2`.
+- `@RequestBody`: deserialised body (JSON).
+- `@RequestHeader`: an HTTP header.
+
+@@ desc | excboot,gexc | hot
+How do you implement global exception handling?
+~
+```java
+@RestControllerAdvice
+class GlobalHandler {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    ProblemDetail notFound(ResourceNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+    @ExceptionHandler(Exception.class)
+    ProblemDetail other(Exception e) {
+        log.error("unhandled", e);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
+    }
+}
+```
+Return consistent errors and never leak internals.
+
+@@ desc | validation | hot
+How does request validation work?
+~
+Put constraints (`@NotBlank`, `@Email`, `@Size`, `@Positive`) on a DTO and add `@Valid` to the `@RequestBody`. Failures raise `MethodArgumentNotValidException` (400), which you format in the global handler. Use `@Valid` on nested objects, `@Validated` for groups or method-level checks, and custom `ConstraintValidator`s for business formats.
+
+@@ desc | boot,springcore | hot
+How do `@Async` and `@Scheduled` work, and what are the pitfalls?
+~
+Enable with `@EnableAsync` / `@EnableScheduling`. `@Async` runs a method on an executor through a proxy (no self-invocation; return `void` or `CompletableFuture`; configure a bounded pool; handle exceptions). `@Scheduled` runs on a fixed rate, delay or cron; the default scheduler has one thread, and with several instances you need a distributed lock such as ShedLock.
+
+@@ desc | boot,redis
+How does Spring caching work?
+~
+`@EnableCaching`, then `@Cacheable` (read through), `@CachePut` (update) and `@CacheEvict` (remove). The default is an in-memory map; use Caffeine or Redis in production with TTLs. Design keys carefully, handle invalidation and prevent stampedes. It is proxy based.
+
+@@ scenario | boot,actuator | hot
+A Spring Boot application is slow to respond under 10 times normal traffic. What do you check?
+~
+Metrics first: latency percentiles, CPU, GC, thread pool and Hikari pool usage, slow queries and downstream latency. Then fix the bottleneck: indexes and query tuning, caching, timeouts and bulkheads, moving slow work to a queue, rate limiting, virtual threads for I/O-bound loads, and horizontal scaling of stateless instances.
+
+@@ mcq | springcore,bootannpdf | hot
+Which is the default scope of a Spring bean?
+* Singleton
+- Prototype
+- Request
+- Session
+One instance is created per Spring container. This differs from the GoF singleton, which means one per class loader.

@@ -1,0 +1,114 @@
+# JDBC, Servlets and JSP
+
+@@ desc | jdbc | hot
+What are the steps to query a database with JDBC?
+~
+Get a `Connection` (from a `DataSource` or `DriverManager`), create a `PreparedStatement`, bind parameters, execute, read the `ResultSet`, and close everything with try-with-resources.
+```java
+try (Connection c = ds.getConnection();
+     PreparedStatement ps = c.prepareStatement("SELECT name FROM users WHERE id = ?")) {
+    ps.setLong(1, id);
+    try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) return rs.getString("name");
+    }
+}
+```
+
+@@ desc | jdbc | hot
+`Statement` vs `PreparedStatement` vs `CallableStatement`.
+~
+- **Statement**: static SQL; string concatenation invites SQL injection.
+- **PreparedStatement**: precompiled with `?` parameters, safe from injection through bound values, efficient for repeats and batching.
+- **CallableStatement**: calls stored procedures.
+
+@@ mcq | jdbc | hot
+How does `PreparedStatement` prevent SQL injection?
+* Parameter values are sent as data and never parsed as part of the SQL command
+- It encrypts the SQL
+- It removes all quotes from the database
+- It runs queries with administrator rights
+Concatenating user input into a prepared SQL string is still vulnerable. Table and column names cannot be bound, so validate them against an allow list.
+
+@@ line | jdbc
+Which execute method returns the number of affected rows?
+= `executeUpdate()`; `executeQuery()` returns a `ResultSet`, and `execute()` returns a boolean saying whether a result set exists.
+
+@@ desc | jdbctx,acid | hot
+How do you manage a transaction in plain JDBC?
+~
+Call `setAutoCommit(false)`, run the statements, `commit()` on success and `rollback()` on failure. All statements must use the **same connection**. Savepoints allow partial rollback.
+
+@@ desc | jdbc,boot | hot
+Why do we need a connection pool?
+~
+Opening a database connection is expensive (network, authentication). A pool such as **HikariCP** (Spring Boot default) reuses connections and caps the number. `close()` returns the connection to the pool. Pool exhaustion usually means slow queries, long transactions or leaks; a bigger pool is often not the fix.
+
+@@ line | jdbc
+How do you insert many rows efficiently with JDBC?
+= Use `addBatch()` and `executeBatch()` inside one transaction, in chunks, with driver batch rewriting enabled.
+
+@@ desc | servlet,servletlife | hot
+Explain the servlet life cycle.
+~
+The container loads the class, creates **one instance**, calls `init(config)` once, calls `service()` for every request (which dispatches to `doGet`, `doPost`, and others) on different threads, and calls `destroy()` once before removal.
+
+@@ mcq | servlet | hot
+Why must servlet instance fields be handled carefully?
+* One servlet instance serves many request threads concurrently
+- Servlets cannot have fields
+- Fields are reset on every request
+- The container serializes every request
+Keep request data in local variables. The same rule applies to Spring singleton beans.
+
+@@ desc | servletlife | hot
+`forward` vs `sendRedirect`.
+~
+| Point | forward | sendRedirect |
+| Where | Server side | Client makes a new request |
+| URL in browser | Unchanged | Changes |
+| Request attributes | Preserved | Lost |
+| Round trips | One | Two |
+| Scope | Same application | Any URL |
+
+Use redirect after a successful POST (Post/Redirect/Get) to avoid duplicate submissions.
+
+@@ line | servletlife
+Differentiate `ServletConfig` and `ServletContext`.
+= `ServletConfig` holds settings for one servlet; `ServletContext` is shared by the whole web application.
+
+@@ desc | session | hot
+How is state maintained over stateless HTTP?
+~
+Cookies, server sessions (`HttpSession`, tracked by a `JSESSIONID` cookie), URL rewriting, hidden form fields, and tokens such as JWT. Session data lives on the server; cookie data lives in the browser. In a cluster use sticky sessions, a shared session store (Redis) or stateless tokens.
+
+@@ mcq | session
+Which cookie attribute stops JavaScript from reading the cookie?
+* `HttpOnly`
+- `Secure`
+- `SameSite`
+- `Path`
+`Secure` limits the cookie to HTTPS; `SameSite` restricts cross-site sending, which helps against CSRF.
+
+@@ desc | filter | hot
+What is a filter and how does it differ from a listener?
+~
+A **filter** intercepts requests and responses around servlets (logging, authentication, compression, CORS) and passes on with `chain.doFilter`. A **listener** reacts to events such as application start, session creation or attribute changes. Spring Security is built as a chain of filters.
+
+@@ line | filter,springmvc
+How does a servlet filter differ from a Spring `HandlerInterceptor`?
+= A filter runs in the servlet container before the `DispatcherServlet`; an interceptor runs inside Spring MVC and knows which handler will execute.
+
+@@ desc | jsp
+Describe the JSP life cycle and its relation to servlets.
+~
+A JSP is translated into a servlet, compiled, loaded, instantiated, initialised (`jspInit`), serves requests (`_jspService`) and is destroyed (`jspDestroy`). JSP suits views; business logic belongs in Java classes. Use EL and JSTL instead of scriptlets.
+
+@@ word | jsp
+Which JSP implicit object represents the `HttpSession`?
+= session
+Others include `request`, `response`, `application`, `out`, `config`, `pageContext`, `page` and `exception`.
+
+@@ desc | mvc,mvcdetail
+Explain the MVC pattern in a Java web application.
+~
+**Model**: data and business rules. **View**: presentation (JSP, Thymeleaf or a JavaScript front end). **Controller**: receives the request, calls the model and picks the response. It separates concerns and makes testing easier. Spring MVC uses a front controller, the `DispatcherServlet`.

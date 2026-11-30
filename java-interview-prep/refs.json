@@ -1,0 +1,423 @@
+{
+ "jdk": {
+  "f": "1-sunbeam-github/java/Day1/notes/day01.pdf",
+  "p": "1, 5"
+ },
+ "datatypes": {
+  "f": "1-sunbeam-github/java/Day2/notes/day02.pdf",
+  "p": "5, 6"
+ },
+ "wrapper": {
+  "f": "1-sunbeam-github/java/Day2/notes/day02.pdf",
+  "p": "10, 12"
+ },
+ "oop": {
+  "f": "1-sunbeam-github/java/Day2/notes/day02.pdf",
+  "p": "24, 25"
+ },
+ "ctor": {
+  "f": "1-sunbeam-github/java/Day2/notes/day02.pdf",
+  "p": "21, 22"
+ },
+ "pkg": {
+  "f": "1-sunbeam-github/java/Day3/notes/day03.pdf",
+  "p": "3, 4"
+ },
+ "arrays": {
+  "f": "1-sunbeam-github/java/Day3/notes/day03.pdf",
+  "p": "5, 6"
+ },
+ "overload": {
+  "f": "1-sunbeam-github/java/Day4/notes/day04.pdf",
+  "p": "2"
+ },
+ "static": {
+  "f": "1-sunbeam-github/java/Day4/notes/day04.pdf",
+  "p": "6, 7"
+ },
+ "singleton": {
+  "f": "1-sunbeam-github/java/Day4/notes/day04.pdf",
+  "p": "10"
+ },
+ "assoc": {
+  "f": "1-sunbeam-github/java/Day4/notes/day04.pdf",
+  "p": "11, 12"
+ },
+ "casting": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "2, 3"
+ },
+ "inherit": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "3, 11"
+ },
+ "final": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "5, 6"
+ },
+ "override": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "5, 12"
+ },
+ "abstract": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "11, 12"
+ },
+ "equals": {
+  "f": "1-sunbeam-github/java/Day5/day05.pdf",
+  "p": "6, 14"
+ },
+ "objectcls": {
+  "f": "1-sunbeam-github/java/Day6/day06.pdf",
+  "p": "1, 7"
+ },
+ "marker": {
+  "f": "1-sunbeam-github/java/Day6/day06.pdf",
+  "p": "3, 4"
+ },
+ "string": {
+  "f": "1-sunbeam-github/java/Day6/day06.pdf",
+  "p": "5, 7"
+ },
+ "resource": {
+  "f": "1-sunbeam-github/java/Day6/day06.pdf",
+  "p": "8, 9"
+ },
+ "jvm": {
+  "f": "1-sunbeam-github/java/Day7/day7.pdf",
+  "p": "3, 5"
+ },
+ "exception": {
+  "f": "1-sunbeam-github/java/Day7/day7.pdf",
+  "p": "8, 11"
+ },
+ "generics": {
+  "f": "1-sunbeam-github/java/Day7/day7.pdf",
+  "p": "13, 15"
+ },
+ "erasure": {
+  "f": "1-sunbeam-github/java/Day8/day8.pdf",
+  "p": "1, 2"
+ },
+ "compare": {
+  "f": "1-sunbeam-github/java/Day8/day8.pdf",
+  "p": "3, 5"
+ },
+ "colhier": {
+  "f": "1-sunbeam-github/java/Day8/day8.pdf",
+  "p": "6, 7"
+ },
+ "list": {
+  "f": "1-sunbeam-github/java/Day9/day9.pdf",
+  "p": "3, 4"
+ },
+ "failfast": {
+  "f": "1-sunbeam-github/java/Day9/day9.pdf",
+  "p": "1, 4"
+ },
+ "queue": {
+  "f": "1-sunbeam-github/java/Day10/day10.pdf",
+  "p": "1, 2"
+ },
+ "set": {
+  "f": "1-sunbeam-github/java/Day10/day10.pdf",
+  "p": "2, 3"
+ },
+ "map": {
+  "f": "1-sunbeam-github/java/Day10/day10.pdf",
+  "p": "3, 5"
+ },
+ "j8iface": {
+  "f": "1-sunbeam-github/java/Day11/day11.pdf",
+  "p": "2, 4"
+ },
+ "lambda": {
+  "f": "1-sunbeam-github/java/Day11/day11.pdf",
+  "p": "6, 7"
+ },
+ "funciface": {
+  "f": "1-sunbeam-github/java/Day11/day11.pdf",
+  "p": "6, 8"
+ },
+ "stream": {
+  "f": "1-sunbeam-github/java/Day11/day11.pdf",
+  "p": "8, 9"
+ },
+ "methodref": {
+  "f": "1-sunbeam-github/java/Day12/day12.pdf",
+  "p": "1, 8"
+ },
+ "enum": {
+  "f": "1-sunbeam-github/java/Day12/day12.pdf",
+  "p": "2, 3"
+ },
+ "reflect": {
+  "f": "1-sunbeam-github/java/Day12/day12.pdf",
+  "p": "4, 5"
+ },
+ "annot": {
+  "f": "1-sunbeam-github/java/Day12/day12.pdf",
+  "p": "6, 7"
+ },
+ "serial": {
+  "f": "1-sunbeam-github/java/Day13/day13.pdf",
+  "p": "2, 3"
+ },
+ "thread": {
+  "f": "1-sunbeam-github/java/Day13/day13.pdf",
+  "p": "6, 8"
+ },
+ "sync": {
+  "f": "1-sunbeam-github/java/Day13/day13.pdf",
+  "p": "8, 9"
+ },
+ "itc": {
+  "f": "1-sunbeam-github/java/Day14/day14.pdf",
+  "p": "1"
+ },
+ "nested": {
+  "f": "1-sunbeam-github/java/Day14/day14.pdf",
+  "p": "1, 3"
+ },
+ "datetime": {
+  "f": "1-sunbeam-github/java/Day14/day14.pdf",
+  "p": "5"
+ },
+ "nio": {
+  "f": "1-sunbeam-github/java/Day14/day14.pdf",
+  "p": "5, 6"
+ },
+ "jdbc": {
+  "f": "1-sunbeam-github/java/Day13/JDBC/day01.pdf",
+  "p": "3, 7"
+ },
+ "jdbctx": {
+  "f": "1-sunbeam-github/java/Day14/jdbc_images/jdbc_15.pdf",
+  "p": "6, 7"
+ },
+ "n_thread": {
+  "f": "5-codeWithArrays/java/notes/7. Multi Threading.pdf",
+  "p": "30, 33"
+ },
+ "n_conc": {
+  "f": "5-codeWithArrays/java/notes/8. Multi Threading Enhancements.pdf",
+  "p": "8, 22"
+ },
+ "n_gc": {
+  "f": "5-codeWithArrays/java/notes/16 Garbage Collection.pdf",
+  "p": "5, 11"
+ },
+ "n_jvm": {
+  "f": "5-codeWithArrays/java/notes/21. JVM Architecture.pdf",
+  "p": "14, 19"
+ },
+ "n_coll": {
+  "f": "5-codeWithArrays/java/notes/14 Collections Frame Work.pdf",
+  "p": "39, 63"
+ },
+ "n_exc": {
+  "f": "5-codeWithArrays/java/notes/6. Exception Handling.pdf",
+  "p": "24, 31"
+ },
+ "n_lang": {
+  "f": "5-codeWithArrays/java/notes/10. java.lang package.pdf",
+  "p": "43, 45"
+ },
+ "n_oops": {
+  "f": "5-codeWithArrays/java/notes/5. OOPS.pdf",
+  "p": "42, 50"
+ },
+ "servlet": {
+  "f": "1-sunbeam-github/advjava/day01/day01.pdf",
+  "p": "3, 4"
+ },
+ "servletlife": {
+  "f": "1-sunbeam-github/advjava/day02/day02.pdf",
+  "p": "2, 4"
+ },
+ "session": {
+  "f": "1-sunbeam-github/advjava/day03/day03.pdf",
+  "p": "2, 3"
+ },
+ "jsp": {
+  "f": "1-sunbeam-github/advjava/day04/day04.pdf",
+  "p": "1, 3"
+ },
+ "jstl": {
+  "f": "1-sunbeam-github/advjava/day05/day05.pdf",
+  "p": "1, 2"
+ },
+ "filter": {
+  "f": "1-sunbeam-github/advjava/day06/day06.pdf",
+  "p": "2"
+ },
+ "hib": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf",
+  "p": "23, 30"
+ },
+ "hibstate": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf",
+  "p": "34, 37"
+ },
+ "hibassoc": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf"
+ },
+ "hibcache": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf"
+ },
+ "hibfetch": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf",
+  "p": "7, 45"
+ },
+ "hql": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf",
+  "p": "7, 26"
+ },
+ "hibget": {
+  "f": "5-codeWithArrays/Hibernate Complete Notes.pdf",
+  "p": "34, 58"
+ },
+ "cascade": {
+  "f": "1-sunbeam-github/advjava/day10/day10_data/day10_help/readmes/Regarding Cascading in JPA n Hibernate.txt"
+ },
+ "lazyinit": {
+  "f": "1-sunbeam-github/advjava/day10/day10_data/day10_help/readmes/regarding lazyinit exception.txt"
+ },
+ "entityvalue": {
+  "f": "1-sunbeam-github/advjava/day11/day11_data/day11_help/hibernate/Entity Vs Value Types.txt"
+ },
+ "di": {
+  "f": "1-sunbeam-github/advjava/day11/day11_data/day11_help/Spring/D.I Details.txt"
+ },
+ "springann": {
+  "f": "1-sunbeam-github/advjava/day12/day12_data/day12_help/readmes/Spring Annotations.txt"
+ },
+ "mvc": {
+  "f": "1-sunbeam-github/advjava/day12/day12_data/day12_help/mvc-help/Regarding MVC.txt"
+ },
+ "mvcflow": {
+  "f": "1-sunbeam-github/advjava/day13/day13_data/day13_help/readmes/Spring MVC Flow.txt"
+ },
+ "mvcdetail": {
+  "f": "1-sunbeam-github/advjava/day12/day12_data/day12_help/readmes/Spring MVC Details.txt"
+ },
+ "bootwhy": {
+  "f": "1-sunbeam-github/advjava/day13/day13_data/day13_help/spring boot/Why n What is spring boot.txt"
+ },
+ "bootann": {
+  "f": "1-sunbeam-github/advjava/day13/day13_data/day13_help/spring boot/spring boot annotations.txt"
+ },
+ "rest": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/REST simplified.txt"
+ },
+ "restcons": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/REST Constraints.txt"
+ },
+ "cors": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/Regarding CORS.txt"
+ },
+ "restctl": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/RestController vs MVC Controller n Annotations.txt"
+ },
+ "respentity": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/regarding ResponseEntity.txt"
+ },
+ "swagger": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/REST/readmes/Regarding Swagger.txt"
+ },
+ "datajpa": {
+  "f": "1-sunbeam-github/advjava/day14/day14_data/day14_help/Spring Data JPA/regarding spring data JPA.txt"
+ },
+ "datajpaint": {
+  "f": "1-sunbeam-github/advjava/day15/day15_data/day15_help/Spring Data JPA/Spring Data JPA internal working.txt"
+ },
+ "paging": {
+  "f": "1-sunbeam-github/advjava/day15/day15_data/day15_help/Advanced REST/readmes/Regarding Pagination & Sorting.txt"
+ },
+ "validation": {
+  "f": "1-sunbeam-github/advjava/day16/day16_data/day16_help/Validation Annotations.txt"
+ },
+ "excboot": {
+  "f": "1-sunbeam-github/advjava/day16/day16_data/day16_help/regarding spring boot exc handling n validations.txt"
+ },
+ "testing": {
+  "f": "1-sunbeam-github/advjava/day15/day15_data/day15_help/Advanced REST/readmes/Regarding Spring Boot Testing.txt"
+ },
+ "beans": {
+  "f": "1-sunbeam-github/advjava/day15/day15_data/day15_help/Advanced REST/readmes/Ways of spring bean creation.txt"
+ },
+ "modelmapper": {
+  "f": "1-sunbeam-github/advjava/day15/day15_data/day15_help/Advanced REST/readmes/Regarding ModelMapper.txt"
+ },
+ "aop": {
+  "f": "1-sunbeam-github/advjava/day16/day16_data/day16_help/AOP/readme_aop.txt"
+ },
+ "logging": {
+  "f": "1-sunbeam-github/advjava/day16/day16_data/day16_help/AOP/Regarding logging framework in Java.txt"
+ },
+ "security": {
+  "f": "1-sunbeam-github/advjava/day17/day17_data/day17_help/Spring Security Details Flow and Internal.txt"
+ },
+ "secarch": {
+  "f": "1-sunbeam-github/advjava/day17/day17_data/day17_help/spring security/Spring Security Architecture n steps.txt"
+ },
+ "csrf": {
+  "f": "1-sunbeam-github/advjava/day17/day17_data/day17_help/spring security/readmes/Why do we disable CSRF with Stateless REST APIs.txt"
+ },
+ "basicauth": {
+  "f": "1-sunbeam-github/advjava/day17/day17_data/day17_help/spring security/readmes/Regarding Basic Authentication.txt"
+ },
+ "hmac": {
+  "f": "1-sunbeam-github/advjava/day17/day17_data/day17_help/spring security/readmes/HMAC SHA.txt"
+ },
+ "jwtcode": {
+  "f": "1-sunbeam-github/advjava/day18/healthcare_backend_monolithic_jwt/src/main/java/com/healthcare/security/JwtUtils.java"
+ },
+ "seccode": {
+  "f": "1-sunbeam-github/advjava/day18/healthcare_backend_monolithic_jwt/src/main/java/com/healthcare/security/SecurityConfiguration.java"
+ },
+ "gexc": {
+  "f": "1-sunbeam-github/advjava/day18/healthcare_backend_monolithic_jwt/src/main/java/com/healthcare/exc_handler/GlobalExceptionHandler.java"
+ },
+ "bootpdf": {
+  "f": "5-codeWithArrays/SPRINGBOOT NOTES BY ASHOK PATE.pdf",
+  "p": "47, 49"
+ },
+ "bootannpdf": {
+  "f": "5-codeWithArrays/SpringBoot Annotation Notes.pdf",
+  "p": "16"
+ },
+ "spring": {
+  "f": "5-codeWithArrays/DurgaSoft Spring Notes.pdf",
+  "p": "18, 21"
+ },
+ "sqlq": {
+  "f": "1-sunbeam-github/dbt/Database Interview Frequently Asked Queries/Database Interview Frequently Asked Queries.pdf",
+  "p": "2"
+ },
+ "acid": {
+  "f": "1-sunbeam-github/dbt/DBT/ACID Properties in RDBMS/ACID Properties in RDBMS.pdf",
+  "p": "1, 2"
+ },
+ "dbtnotes": {
+  "f": "1-sunbeam-github/dbt/DBT/DBT Notes/DBT Student Notes for Sunbeam.pdf"
+ },
+ "rapid": {
+  "f": "1-sunbeam-github/dbt/DBT-Rapid-Fire-Sheet.pdf"
+ },
+ "mongo": {
+  "f": "1-sunbeam-github/dbt/DBT/NoSQL and MongoDB PDFs/NoSQL - Reference # 1.pdf"
+ },
+ "q240": {
+  "f": "5-codeWithArrays/java/Java Interview 240 Question.pdf"
+ },
+ "q8": {
+  "f": "5-codeWithArrays/java/Java 8 interview Question_2.pdf"
+ },
+ "snip": {
+  "f": "5-codeWithArrays/MostImpJavaSnippetQuestion.pdf"
+ },
+ "mock": {
+  "f": "Sharon-provided-Mock Interview.pdf"
+ }
+}

@@ -1,0 +1,438 @@
+# Core Java and OOP
+
+@@ desc | jdk | hot
+Explain JDK, JRE and JVM. How does a `.java` file end up running?
+~
+- **JVM**: runs bytecode. It loads classes, verifies them, interprets or JIT-compiles them and manages memory. It is platform specific.
+- **JRE**: JVM plus the core class libraries needed to run programs.
+- **JDK**: JRE plus development tools (`javac`, `jar`, `jdb`, `jshell`). Since Java 11, Oracle no longer ships a separate JRE download.
+
+Flow: `javac` compiles source to bytecode (`.class`), the class loader loads it, the verifier checks it, the interpreter starts executing, and the JIT compiles frequently run ("hot") code to native code. Bytecode is portable; the JVM is not.
+
+@@ word | jdk
+Which component converts hot bytecode into native machine code at runtime?
+= JIT compiler
+It compiles frequently executed methods and loops, and applies optimizations such as inlining and escape analysis.
+
+@@ mcq | datatypes
+What is the size and default value of a `char` **field**?
+* 2 bytes, `'\u0000'`
+- 1 byte, `' '`
+- 2 bytes, `'0'`
+- 4 bytes, `null`
+`char` is an unsigned 16-bit UTF-16 code unit. Fields get default values; local variables do not and must be assigned before use.
+
+@@ snippet | datatypes | hot
+What is the output?
+```java
+byte b = 127;
+b += 1;
+int x = 'A' + 2;
+System.out.println(b);
+System.out.println(x);
+```
+= -128
+= 67
+A compound assignment (`+=`) casts implicitly, so the value overflows to -128. `b = b + 1` would not compile. `char` is promoted to `int` in arithmetic.
+
+@@ snippet | datatypes
+What is the output?
+```java
+System.out.println(0.1 + 0.2 == 0.3);
+System.out.println(10 / 3 * 3.0);
+System.out.println(1 + 2 + "3" + 4 + 5);
+```
+= false
+= 9.0
+= 3345
+Binary floating point cannot store 0.1 exactly. `10 / 3` is integer division first. `+` is evaluated left to right and becomes concatenation once a `String` appears.
+
+@@ line | datatypes
+Which type should you use for money, and why?
+= `BigDecimal` (or an integer number of the smallest unit), because `float` and `double` cannot represent most decimal fractions exactly.
+Create it from a string, `new BigDecimal("0.1")`, and compare values with `compareTo`, since `equals` also compares scale.
+
+@@ snippet | wrapper | hot
+What is the output?
+```java
+Integer a = 127, b = 127;
+Integer c = 128, d = 128;
+System.out.println(a == b);
+System.out.println(c == d);
+System.out.println(c.equals(d));
+```
+= true
+= false
+= true
+`Integer.valueOf` caches -128 to 127 by default, so `a` and `b` are the same object. Outside the cache, `==` compares two different references. Always compare wrappers with `equals`.
+
+@@ snippet | wrapper
+What happens here?
+```java
+Integer count = null;
+int value = count;
+System.out.println(value);
+```
+= throws NullPointerException
+Unboxing calls `count.intValue()` on `null`. This is a common bug with nullable database columns and `Map.get`.
+
+@@ desc | oop,mock | hot
+Name the four major pillars of OOP and give a real example of each.
+~
+- **Abstraction**: expose what an object does, hide how. A `PaymentGateway` interface with `pay()`.
+- **Encapsulation**: keep state private and change it only through methods that protect rules. `Account.withdraw()` rejects an overdraft.
+- **Inheritance**: reuse and specialise through an is-a relationship. `SavingsAccount extends Account`.
+- **Polymorphism**: one call, many behaviours. `gateway.pay()` runs the UPI or card implementation depending on the object.
+
+The minor pillars taught in many courses are typing, concurrency and persistence.
+
+@@ line | oop
+What is the difference between abstraction and encapsulation?
+= Abstraction hides complexity behind a simple contract (design level); encapsulation hides data and protects invariants inside a class (implementation level).
+
+@@ desc | override,overload,mock | hot
+Differentiate method overloading and method overriding.
+~
+| Point | Overloading | Overriding |
+| Where | Same class (or inherited) | Subclass |
+| Parameters | Must differ | Must be the same |
+| Return type | Can differ | Same or covariant |
+| Binding | Compile time | Runtime |
+| Access | Any | Cannot be more restrictive |
+| Checked exceptions | Any | Cannot add new or broader ones |
+
+`static`, `private` and `final` methods are not overridden.
+
+@@ snippet | override | hot
+What is the output?
+```java
+class P { static String s() { return "P-static"; } String i() { return "P-instance"; } }
+class C extends P { static String s() { return "C-static"; } @Override String i() { return "C-instance"; } }
+//---
+P ref = new C();
+System.out.println(ref.s());
+System.out.println(ref.i());
+```
+= P-static
+= C-instance
+Static methods are **hidden**, not overridden: they are chosen by the reference type at compile time. Instance methods are chosen by the object type at runtime.
+
+@@ snippet | inherit,override
+What is the output? (field versus method)
+```java
+class A { int x = 10; int get() { return x; } }
+class B extends A { int x = 20; @Override int get() { return x; } }
+//---
+A a = new B();
+System.out.println(a.x);
+System.out.println(a.get());
+```
+= 10
+= 20
+Fields are never polymorphic. Field access uses the reference type; method calls use the object type.
+
+@@ snippet | overload | hot
+What is the output?
+```java
+static void f(long x)    { System.out.println("long"); }
+static void f(Integer x) { System.out.println("Integer"); }
+static void f(int... x)  { System.out.println("varargs"); }
+public static void main(String[] args) {
+    byte b = 5;
+    f(b);
+    f(5);
+}
+```
+= long
+= long
+Overload resolution tries widening first, then boxing, then varargs. Both `byte` and `int` can widen to `long`.
+
+@@ snippet | overload
+Which overload runs?
+```java
+static void p(Object o) { System.out.println("Object"); }
+static void p(String s) { System.out.println("String"); }
+public static void main(String[] args) {
+    p(null);
+    Object o = "hi";
+    p(o);
+}
+```
+= String
+= Object
+The compiler picks the most specific applicable type, using the **declared** type of the argument. `p(null)` would be ambiguous if both candidates were unrelated classes.
+
+@@ mcq | override
+Which change makes an override **illegal**?
+* Reducing access from `public` to `protected`
+- Returning a subtype of the parent return type
+- Throwing fewer checked exceptions
+- Adding `final` to the overriding method
+An override must honour the parent's contract: it can widen access but never narrow it, because callers using the parent type rely on it.
+
+@@ desc | ctor | hot
+What are the rules for constructors? Explain constructor chaining.
+~
+- Same name as the class, no return type, can be overloaded, not inherited, cannot be `static`, `final` or `abstract`.
+- The compiler adds a no-argument default constructor only if you declare none.
+- `this(...)` calls another constructor of the same class; `super(...)` calls the parent. Traditionally either must be the first statement. Java 25 allows safe statements before it (flexible constructor bodies).
+- If you write neither, `super()` is inserted, so a parent without a no-argument constructor causes a compile error.
+
+@@ snippet | ctor,static | hot
+Predict the order of output.
+```java
+class Base {
+    static { System.out.println("SB"); }
+    { System.out.println("IB"); }
+    Base() { System.out.println("CB"); }
+}
+class Child extends Base {
+    static { System.out.println("SC"); }
+    { System.out.println("IC"); }
+    Child() { System.out.println("CC"); }
+}
+//---
+new Child();
+new Child();
+```
+= SB
+= SC
+= IB
+= CB
+= IC
+= CC
+= IB
+= CB
+= IC
+= CC
+Static blocks run once, parent first, when the class is initialised. For each object: parent instance block and constructor, then child instance block and constructor.
+
+@@ snippet | ctor,override | hot
+What is printed?
+```java
+class Parent { Parent() { show(); } void show() { System.out.println("parent"); } }
+class Kid extends Parent { String name = "kid"; @Override void show() { System.out.println(name); } }
+//---
+new Kid();
+```
+= null
+The parent constructor calls the overridden method before the child's field initialiser has run. Never call overridable methods from a constructor.
+
+@@ desc | static,mock | hot
+Where can `static` be used and what does it mean in each place?
+~
+- **Field**: one copy per class, shared by all instances.
+- **Method**: called on the class, has no `this`, can directly use only static members.
+- **Block**: runs once at class initialisation, used for complex static setup.
+- **Nested class**: does not hold a reference to an outer instance.
+- **Import**: `import static java.lang.Math.max;`.
+
+Mutable static state is shared across threads and makes testing hard.
+
+@@ mcq | static
+Why can `main` be `static` in the classic launch model?
+* So the JVM can call it without first creating an object
+- So that it can access instance fields directly
+- Because static methods run faster
+- So that it can be overridden by subclasses
+A static method belongs to the class. Java 25 also finalised compact source files and instance `main` methods, but `public static void main` is still what most projects use.
+
+@@ desc | final,mock | hot
+Explain `final` on a variable, field, method, class and parameter.
+~
+- **Local variable / parameter**: can be assigned once.
+- **Field**: must be assigned exactly once, at declaration, in an initialiser block or in every constructor. Final fields also have safe-publication guarantees between threads.
+- **Method**: cannot be overridden (it is still inherited).
+- **Class**: cannot be extended, for example `String` and `Integer`.
+
+`final` freezes the **reference**, not the object: you can still add to a `final List`.
+
+@@ snippet | final
+What is the result?
+```java
+final int[] arr = {1, 2};
+arr[0] = 9;
+arr = new int[]{3};
+System.out.println(arr[0]);
+```
+= Compilation error
+Changing an element is allowed, but reassigning the `final` reference is not.
+
+@@ desc | abstract,j8iface,mock | hot
+Abstract class vs interface: what are the differences today, and when do you choose each?
+~
+| Point | Abstract class | Interface |
+| State | Instance fields allowed | Only `public static final` constants |
+| Constructors | Yes | No |
+| Methods | Any | abstract, `default`, `static`, `private` |
+| Inheritance | One | Many |
+| Intent | Shared base with state | Capability or contract |
+
+Use an **interface** to define what something can do (`Comparable`, a service contract). Use an **abstract class** when closely related classes share state and part of an algorithm (Template Method).
+
+@@ line | abstract
+Can an abstract class have a constructor if it cannot be instantiated?
+= Yes. It runs through `super(...)` when a subclass object is created, to initialise the inherited state.
+
+@@ mcq | abstract
+Which combination of modifiers is allowed on a method?
+* `protected abstract`
+- `private abstract`
+- `static abstract`
+- `final abstract`
+An abstract method must be overridable by a subclass. `private`, `static` and `final` all prevent overriding, so they contradict `abstract`.
+
+@@ desc | j8iface,mock | hot
+What is the diamond problem, and how does Java resolve it for default methods?
+~
+It arises when a class could inherit two implementations of the same method through two parents. Java forbids multiple **class** inheritance. For interface `default` methods the rules are:
+1. A class implementation wins over any interface default.
+2. A more specific sub-interface wins over its parent interface.
+3. Otherwise the class **must** override and may pick one with `InterfaceName.super.method()`.
+
+C++ solves the shared-base case with virtual inheritance.
+
+@@ snippet | j8iface
+What is the output?
+```java
+interface X { default String hi() { return "X"; } }
+interface Y { default String hi() { return "Y"; } }
+class Z implements X, Y { @Override public String hi() { return X.super.hi() + Y.super.hi() + "Z"; } }
+//---
+System.out.println(new Z().hi());
+```
+= XYZ
+The conflict forces `Z` to override. `Interface.super` reaches each inherited default.
+
+@@ desc | assoc,mock | hot
+Explain association, aggregation and composition, and "composition over inheritance".
+~
+- **Association**: two objects know each other (Doctor and Patient).
+- **Aggregation**: weak has-a; the part can outlive the whole (Department and Professor).
+- **Composition**: strong has-a; the part's lifetime is owned by the whole (Order and OrderLine).
+
+Prefer composition because behaviour can be swapped at runtime, it avoids the fragile base class problem and it does not expose the parent's whole API. Use inheritance only for a true is-a relationship where substitution works.
+
+@@ word | assoc
+Which relationship does `class Car { private final Engine engine = new Engine(); }` model?
+= Composition
+The `Car` creates and owns the `Engine`.
+
+@@ desc | pkg,mock | hot
+List Java's access levels from most to least restrictive.
+~
+| Modifier | Same class | Same package | Subclass in other package | Everywhere |
+| `private` | Yes | No | No | No |
+| (package-private) | Yes | Yes | No | No |
+| `protected` | Yes | Yes | Yes, through inheritance | No |
+| `public` | Yes | Yes | Yes | Yes |
+
+A top-level class can only be `public` or package-private.
+
+@@ line | casting,inherit | hot
+What is the difference between upcasting and downcasting?
+= Upcasting (child to parent reference) is implicit and always safe; downcasting needs an explicit cast and throws `ClassCastException` if the object is not of that type.
+
+@@ snippet | casting
+What is the output?
+```java
+Object o = "hello";
+if (o instanceof String s && s.length() > 3) System.out.println(s.toUpperCase());
+Object n = null;
+System.out.println(n instanceof Object);
+```
+= HELLO
+= false
+Pattern matching (Java 16) binds `s` only when the test succeeds. `null instanceof T` is always `false`.
+
+@@ desc | oop,ctor,mock | hot
+Is Java pass-by-value or pass-by-reference?
+~
+Always **pass-by-value**. For objects, the value copied is the reference. A method can mutate the object the reference points to, but reassigning the parameter does not affect the caller's variable.
+
+@@ snippet | oop | hot
+What is the output?
+```java
+static void change(StringBuilder a, StringBuilder b) { a.append("!"); b = new StringBuilder("new"); }
+public static void main(String[] args) {
+    StringBuilder x = new StringBuilder("x"), y = new StringBuilder("y");
+    change(x, y);
+    System.out.println(x + " " + y);
+}
+```
+= x! y
+`a` and `x` point to the same object, so the append is visible. Reassigning `b` only changes the local copy of the reference.
+
+@@ desc | oop,override
+What is polymorphism, and how does the JVM implement runtime polymorphism?
+~
+One interface with many forms. Compile-time polymorphism is overloading. Runtime polymorphism is overriding with **dynamic dispatch**: the call is compiled to `invokevirtual` or `invokeinterface`, and at runtime the JVM selects the method from the actual object's class (usually through a method table). The JIT can inline it when only one implementation is seen.
+
+It lets you add new behaviour without changing the calling code (Open/Closed principle).
+
+@@ word | marker
+What do you call an interface with no methods, such as `Serializable`?
+= Marker interface
+It tags a class so the runtime or a library can treat it differently. Annotations are the modern alternative.
+
+@@ line | marker
+How do shallow copy and deep copy differ?
+= A shallow copy duplicates the object but shares the referenced objects; a deep copy also duplicates those referenced objects.
+`Object.clone()` is shallow. Copy constructors or static factories are usually clearer than `Cloneable`.
+
+@@ mcq | arrays
+What does `int[][] m = new int[3][];` create?
+* An array of 3 `int[]` references, each initially `null`
+- A 3 x 3 matrix filled with zeros
+- A compilation error
+- An empty array of length 0
+Java's 2-D arrays are arrays of arrays, so each row can be created separately with a different length (a jagged array).
+
+@@ snippet | arrays
+What is the output?
+```java
+int[] a = {3, 1, 2};
+int[] b = a;
+int[] c = a.clone();
+java.util.Arrays.sort(a);
+System.out.println(b[0] + " " + c[0]);
+```
+= 1 3
+`b` is another reference to the same array. `clone()` made an independent copy of the primitive values.
+
+@@ desc | nested
+What are the kinds of nested classes?
+~
+- **Static nested**: no outer instance; often used for builders and helpers.
+- **Inner (non-static member)**: holds a hidden reference to the outer object, so it can cause memory leaks.
+- **Local**: declared inside a method.
+- **Anonymous**: declared and instantiated in one expression.
+
+Local and anonymous classes can use local variables only if they are final or effectively final.
+
+@@ line | nested
+Why prefer a static nested class over an inner class when possible?
+= It keeps no reference to the enclosing instance, which saves memory and avoids accidentally keeping the outer object alive.
+
+@@ mcq | nested,lambda
+Inside a **lambda** in an instance method, what does `this` refer to?
+* The enclosing class instance
+- The lambda object
+- The functional interface
+- Nothing; it is a compile error
+A lambda does not introduce a new scope. In an anonymous class, `this` means the anonymous object.
+
+@@ desc | annot,reflect
+What is reflection, where is it used, and what are its costs?
+~
+Reflection inspects and manipulates classes, fields, methods and annotations at runtime. Spring uses it for dependency injection, Hibernate for entity mapping, JUnit for finding tests and Jackson for serialization.
+
+Costs: slower than direct calls, loses compile-time checking, can break encapsulation (restricted by the module system) and needs extra configuration for native images.
+
+@@ mcq | annot
+Which retention policy makes an annotation readable through reflection?
+* `RUNTIME`
+- `SOURCE`
+- `CLASS`
+- `INHERITED`
+`SOURCE` annotations are discarded by the compiler. `CLASS` (the default) is stored in bytecode but not available reflectively.

@@ -1,0 +1,200 @@
+# Exception handling
+
+@@ desc | exception,n_exc | hot
+Draw the exception hierarchy and explain checked vs unchecked exceptions.
+~
+```
+Throwable
+ |- Error                     (OutOfMemoryError, StackOverflowError)
+ |- Exception                 (checked: IOException, SQLException)
+     |- RuntimeException      (unchecked: NullPointerException, IllegalArgumentException)
+```
+**Checked** exceptions must be caught or declared; they represent recoverable external problems. **Unchecked** ones (`RuntimeException`, `Error`) need not be declared; they usually indicate bugs or unrecoverable conditions.
+
+@@ mcq | exception
+Which of these is a **checked** exception?
+* `FileNotFoundException`
+- `IllegalStateException`
+- `ArithmeticException`
+- `StackOverflowError`
+`FileNotFoundException` extends `IOException`. The compiler forces you to handle it because the file system is outside your program's control.
+
+@@ line | exception,mock | hot
+Differentiate `throw` and `throws`.
+= `throw` actually throws an exception object inside a method; `throws` declares in the signature which exceptions the method may pass to its caller.
+
+@@ desc | exception,mock | hot
+Differentiate `final`, `finally` and `finalize`.
+~
+- `final`: modifier that prevents reassignment, overriding or inheritance.
+- `finally`: block that runs after `try`/`catch`, used for cleanup.
+- `finalize()`: deprecated method once called by the GC before reclaiming an object; do not use it.
+
+@@ snippet | exception,mock | hot
+What is the output?
+```java
+static int test() {
+    try { return 1; }
+    finally { System.out.println("finally"); }
+}
+public static void main(String[] args) { System.out.println(test()); }
+```
+= finally
+= 1
+`finally` runs before the method actually returns.
+
+@@ snippet | exception | hot
+What does this return?
+```java
+@SuppressWarnings("finally")
+static int test() {
+    try { throw new RuntimeException("boom"); }
+    finally { return 2; }
+}
+public static void main(String[] args) { System.out.println(test()); }
+```
+= 2
+A `return` in `finally` overrides the pending exception, which is silently lost. Never return from `finally`.
+
+@@ snippet | exception
+What is printed?
+```java
+static int test() {
+    int x = 10;
+    try { return x; }
+    finally { x = 20; }
+}
+public static void main(String[] args) { System.out.println(test()); }
+```
+= 10
+The return value is saved before `finally` runs. Changing the local afterwards does not change it.
+
+@@ mcq | exception,mock
+When might a `finally` block **not** run?
+* When `System.exit()` is called inside `try`
+- When `try` executes a `return`
+- When an unchecked exception is thrown
+- When no exception occurs
+`finally` is skipped only if the JVM stops (exit, crash, kill) or the thread never leaves the `try`, for example in an infinite loop.
+
+@@ line | exception,mock
+Can you write `try` without `catch`?
+= Yes, with `finally`, or as try-with-resources with neither `catch` nor `finally`.
+
+@@ snippet | exception
+Will this compile?
+```java
+try { System.out.println("run"); }
+catch (Exception e) { }
+catch (RuntimeException e) { }
+```
+= Compilation error
+A subclass `catch` after its superclass is unreachable. Order catch blocks from most specific to most general.
+
+@@ desc | resource,mock | hot
+How does try-with-resources work, and what are suppressed exceptions?
+~
+Any `AutoCloseable` declared in the parentheses is closed automatically, in **reverse** order of creation, even if the body throws. If the body throws and `close()` also throws, the body's exception propagates and the close exception is attached to it (`getSuppressed()`). With a manual `finally`, the close exception would hide the original one.
+
+@@ snippet | resource | hot
+Predict the output.
+```java
+class R implements AutoCloseable {
+    final String n; R(String n) { this.n = n; System.out.println("open " + n); }
+    @Override public void close() { System.out.println("close " + n); }
+}
+//---
+try (R a = new R("A"); R b = new R("B")) {
+    throw new IllegalStateException("fail");
+} catch (IllegalStateException e) {
+    System.out.println("catch");
+} finally {
+    System.out.println("finally");
+}
+```
+= open A
+= open B
+= close B
+= close A
+= catch
+= finally
+Resources close in reverse order **before** `catch` and `finally` run.
+
+@@ mcq | exception
+What is true about multi-catch `catch (IOException | SQLException e)`?
+* `e` is implicitly final and the types must not be subclasses of each other
+- `e` can be reassigned to another exception
+- It catches only the first listed type
+- It requires both exceptions to be unchecked
+Multi-catch removes duplicated handling code. Listing a parent and child together is a compile error.
+
+@@ desc | exception,mock
+How do you create a custom exception, and should it be checked or unchecked?
+~
+```java
+public class InsufficientBalanceException extends RuntimeException {
+    public InsufficientBalanceException(String msg, Throwable cause) { super(msg, cause); }
+}
+```
+Use **unchecked** for programming errors and business rule violations handled centrally (common in Spring apps). Use **checked** when the caller can realistically recover and should be forced to think about it. Keep the cause and add useful context in the message.
+
+@@ line | exception | hot
+What is exception chaining and why does it matter?
+= Wrapping a low-level exception as the cause of a higher-level one (`new ServiceException("...", e)`), which preserves the original stack trace for debugging.
+
+@@ desc | exception,excboot | hot
+What are good exception handling practices in a production service?
+~
+- Catch only what you can handle; let the rest reach a global handler.
+- Never swallow exceptions or catch `Throwable`.
+- Log once, with context, at the boundary; avoid log-and-rethrow duplicates.
+- Do not use exceptions for normal control flow.
+- Preserve the cause and do not expose stack traces or SQL to API clients.
+- Restore the interrupt flag when catching `InterruptedException`.
+
+@@ mcq | override,exception
+A parent method declares `throws IOException`. Which override is **invalid**?
+* `throws Exception`
+- `throws FileNotFoundException`
+- No `throws` clause
+- `throws IllegalArgumentException`
+An override may throw narrower or no checked exceptions, and any unchecked ones, but never a broader checked exception.
+
+@@ line | exception | hot
+What is the difference between `NoClassDefFoundError` and `ClassNotFoundException`?
+= `ClassNotFoundException` is a checked exception from explicit loading by name; `NoClassDefFoundError` means a class present at compile time cannot be loaded or initialised at runtime.
+
+@@ desc | exception,jvm
+What causes `StackOverflowError` and `OutOfMemoryError`? How do you investigate them?
+~
+- `StackOverflowError`: usually unbounded or very deep recursion. Read the repeating frames; fix the base case or use iteration.
+- `OutOfMemoryError`: heap exhausted by leaks or oversized loads, or Metaspace, direct memory or thread limits. Read the message, capture a heap dump (`-XX:+HeapDumpOnOutOfMemoryError`) and analyse retained objects in Eclipse MAT or VisualVM.
+
+Raising limits hides a leak; it does not fix it.
+
+@@ snippet | exception
+What is the output?
+```java
+try {
+    try { throw new RuntimeException("A"); }
+    finally { System.out.println("inner finally"); }
+} catch (RuntimeException e) {
+    System.out.println("caught " + e.getMessage());
+}
+```
+= inner finally
+= caught A
+The inner `finally` runs while the exception travels outward to the matching `catch`.
+
+@@ word | exception
+Which unchecked exception signals that a method received an invalid argument?
+= IllegalArgumentException
+Use `IllegalStateException` instead when the object is in the wrong state for the call.
+
+@@ mcq | exception
+What happens to an uncaught exception thrown in a thread other than `main`?
+* That thread terminates and its uncaught exception handler is invoked
+- The whole JVM always stops immediately
+- The exception is passed to the `main` thread
+- It is ignored and the thread continues
+Exceptions do not cross threads. With `ExecutorService.submit`, the exception is stored in the `Future` and appears only when you call `get()`.

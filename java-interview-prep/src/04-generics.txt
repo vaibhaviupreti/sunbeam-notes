@@ -1,0 +1,147 @@
+# Generics, enums, I/O and serialization
+
+@@ line | generics | hot
+What problem do generics solve?
+= They give compile-time type safety and remove casts, so type errors are found by the compiler instead of as `ClassCastException` at runtime.
+
+@@ desc | erasure | hot
+What is type erasure and what limitations does it cause?
+~
+The compiler checks generic types and then replaces type parameters with their bounds (or `Object`), inserting casts and bridge methods. At runtime `List<String>` and `List<Integer>` are the same class.
+
+Limitations: no `new T()`, no `new T[]`, no `instanceof List<String>`, no primitives as type arguments, no static fields of type `T`, and two methods cannot differ only by generic type.
+
+@@ snippet | erasure
+What is the output?
+```java
+List<String> a = new ArrayList<>();
+List<Integer> b = new ArrayList<>();
+System.out.println(a.getClass() == b.getClass());
+System.out.println(a.getClass().getSimpleName());
+```
+= true
+= ArrayList
+Type arguments are erased, so both objects are plain `ArrayList` at runtime.
+
+@@ desc | generics | hot
+Explain `? extends T`, `? super T` and the PECS rule.
+~
+- `List<? extends Number>`: some subtype of `Number`. You can **read** `Number`; you cannot add (except `null`).
+- `List<? super Integer>`: `Integer` or a supertype. You can **add** `Integer`; reads give only `Object`.
+
+**PECS: Producer Extends, Consumer Super.** Example: `copy(List<? super T> dest, List<? extends T> src)`.
+
+@@ mcq | generics | hot
+Why is `List<Integer>` not assignable to `List<Number>`?
+* Generics are invariant, otherwise a `Double` could be added to the integer list
+- `Integer` does not extend `Number`
+- Type erasure removes `Integer` at compile time
+- Lists cannot hold subclasses
+Invariance protects type safety. Use `List<? extends Number>` when you only need to read.
+
+@@ snippet | generics
+Does this compile?
+```java
+List<? extends Number> nums = new ArrayList<Integer>();
+nums.add(10);
+```
+= Compilation error
+The compiler does not know which subtype the list holds, so adding any non-null value is unsafe.
+
+@@ snippet | generics
+Arrays are covariant. What happens?
+```java
+Object[] arr = new String[1];
+arr[0] = 42;
+System.out.println(arr[0]);
+```
+= throws ArrayStoreException
+Arrays check element types at runtime, so this compiles but fails. Generics move the same check to compile time.
+
+@@ line | generics
+How do you write a generic method that returns the larger of two comparable values?
+= `static <T extends Comparable<? super T>> T max(T a, T b) { return a.compareTo(b) >= 0 ? a : b; }`
+`? super T` accepts types whose superclass implements `Comparable`.
+
+@@ desc | enum | hot
+What can a Java `enum` do beyond listing constants?
+~
+Enums are full classes: they can have fields, constructors (always private), methods, per-constant behaviour and implement interfaces. They provide `values()`, `valueOf()`, `ordinal()` and `name()`, are safe in `switch`, and work with `EnumMap` and `EnumSet`. They cannot extend another class because they already extend `java.lang.Enum`.
+
+@@ snippet | enum
+What is the output?
+```java
+enum Op {
+    ADD { int apply(int a, int b) { return a + b; } },
+    MUL { int apply(int a, int b) { return a * b; } };
+    abstract int apply(int a, int b);
+}
+//---
+for (Op op : Op.values()) System.out.println(op + " " + op.ordinal() + " " + op.apply(3, 4));
+```
+= ADD 0 7
+= MUL 1 12
+Each constant can override an abstract method, which replaces a `switch` on the type.
+
+@@ mcq | enum
+How should an enum be stored in a database with JPA?
+* `@Enumerated(EnumType.STRING)`
+- `@Enumerated(EnumType.ORDINAL)`
+- As the `hashCode()` value
+- As a serialized byte array
+`ORDINAL` breaks existing data if constants are reordered or inserted. The name stays meaningful and stable unless renamed.
+
+@@ line | enum,singleton | hot
+Why is a single-element enum considered the safest singleton?
+= The JVM guarantees one instance, lazy thread-safe class initialisation, and protection against reflection and serialization creating copies.
+
+@@ desc | serial,mock | hot
+What is serialization? Explain `Serializable`, `serialVersionUID` and `transient`.
+~
+Serialization converts an object graph into bytes; deserialization rebuilds it. A class opts in with the marker interface `Serializable`. `serialVersionUID` identifies the class version; a mismatch throws `InvalidClassException`. `transient` and `static` fields are not serialized.
+
+Security: never deserialize untrusted data with Java serialization. Prefer JSON or Protobuf for service communication.
+
+@@ snippet | serial
+What survives the round trip?
+```java
+class U implements Serializable { String name = "amit"; transient String pwd = "secret"; static int count = 5; }
+//---
+ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+try (ObjectOutputStream out = new ObjectOutputStream(bytes)) { out.writeObject(new U()); }
+U.count = 9;
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+    U u = (U) in.readObject();
+    System.out.println(u.name + " " + u.pwd + " " + U.count);
+}
+```
+= amit null 9
+`transient` is restored as the default value. A static field belongs to the class and keeps its current value.
+
+@@ mcq | serial
+A `Serializable` class has a field whose type is **not** serializable and not transient. What happens?
+* `NotSerializableException` at runtime when serialized
+- Compilation error
+- The field is silently skipped
+- The field is converted to a String
+The whole reachable object graph must be serializable, unless a field is `transient` or custom `writeObject` logic handles it.
+
+@@ line | serial,nio
+What is the difference between byte streams and character streams?
+= Byte streams (`InputStream`, `OutputStream`) handle raw binary data; character streams (`Reader`, `Writer`) handle text and apply a character encoding.
+
+@@ desc | nio
+How do you read a large text file without loading it all into memory?
+~
+Stream it line by line and close the stream.
+```java
+try (Stream<String> lines = Files.lines(Path.of("app.log"), StandardCharsets.UTF_8)) {
+    long errors = lines.filter(l -> l.contains("ERROR")).count();
+}
+```
+`Files.readAllLines` loads the whole file. `BufferedReader` is the equivalent classic approach.
+
+@@ word | datetime | hot
+Which Java 8 class represents a point on the UTC timeline, suitable for storing event timestamps?
+= Instant
+`LocalDateTime` has no time zone; `ZonedDateTime` adds zone rules. The `java.time` types are immutable and thread-safe, unlike `Date` and `SimpleDateFormat`.

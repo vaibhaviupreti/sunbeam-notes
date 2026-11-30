@@ -1,0 +1,113 @@
+# SQL and databases
+
+@@ desc | dbtnotes,rapid,mysql | hot
+Explain the SQL join types.
+~
+- **INNER**: matching rows only.
+- **LEFT**: all left rows, `NULL` where no match.
+- **RIGHT**: the mirror of left.
+- **FULL OUTER**: all rows from both (not native in MySQL; combine with `UNION`).
+- **CROSS**: every combination.
+- **Self join**: a table joined to itself, for example employee and manager.
+
+@@ line | mysql,sqlq | hot
+`WHERE` vs `HAVING`.
+= `WHERE` filters rows before grouping; `HAVING` filters groups after aggregation.
+
+@@ desc | sqlq,q240 | hot
+Write a query for the second highest salary.
+~
+```
+SELECT MAX(salary) FROM emp
+WHERE salary < (SELECT MAX(salary) FROM emp);
+```
+For the Nth highest, use a window function:
+```
+SELECT DISTINCT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM emp
+) t WHERE r = 3;
+```
+
+@@ mcq | mysql,sqlq | hot
+Salaries are 100, 90, 90, 80. What ranks does `DENSE_RANK()` (descending) give?
+* 1, 2, 2, 3
+- 1, 2, 2, 4
+- 1, 2, 3, 4
+- 1, 1, 2, 3
+`DENSE_RANK` leaves no gaps after ties. `RANK` gives 1,2,2,4 and `ROW_NUMBER` gives unique 1 to 4.
+
+@@ desc | sqlq | hot
+How do you find and delete duplicate emails, keeping the lowest id?
+~
+```
+SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;
+
+DELETE u FROM users u
+JOIN users k ON u.email = k.email AND u.id > k.id;
+```
+The delete syntax shown is MySQL. Then add a unique constraint to prevent new duplicates.
+
+@@ desc | index,mysql | hot
+How does an index work, and what does it cost?
+~
+Usually a **B+ tree** keeping key values sorted, so lookups and range scans avoid reading the whole table. Costs: storage and slower inserts, updates and deletes. In InnoDB the **clustered** index (primary key) stores the rows; secondary indexes store the primary key. A **covering** index answers a query without reading the row.
+
+@@ mcq | index | hot
+With a composite index on `(last_name, first_name, city)`, which query can use it best?
+* `WHERE last_name = ? AND first_name = ?`
+- `WHERE first_name = ?`
+- `WHERE city = ?`
+- `WHERE first_name = ? AND city = ?`
+Composite indexes follow the **leftmost prefix** rule: the leading column must be constrained for an efficient seek.
+
+@@ desc | index,mysql
+A query is slow although an index exists. Why might it not be used?
+~
+A function on the indexed column, a leading wildcard (`LIKE '%x'`), type mismatch causing conversion, low selectivity, wrong composite column order, or stale statistics. Check the plan with `EXPLAIN` or `EXPLAIN ANALYZE`.
+
+@@ desc | dbtnotes,mysql | hot
+Explain normalization up to 3NF, and when to denormalize.
+~
+- **1NF**: atomic values, no repeating groups.
+- **2NF**: 1NF and no partial dependency on part of a composite key.
+- **3NF**: 2NF and no transitive dependency between non-key columns.
+
+Denormalize selectively for read performance (reporting, summaries), accepting extra work to keep copies consistent.
+
+@@ desc | acid | hot
+What are the ACID properties?
+~
+**Atomicity**: all or nothing. **Consistency**: constraints stay valid. **Isolation**: concurrent transactions do not interfere beyond the chosen level. **Durability**: committed data survives crashes.
+
+@@ line | dbtnotes,mysql | hot
+Differentiate `DELETE`, `TRUNCATE` and `DROP`.
+= `DELETE` removes selected rows and can be rolled back; `TRUNCATE` removes all rows quickly (DDL in MySQL, auto-committed); `DROP` removes the table itself.
+
+@@ line | rapid,dbtnotes
+Primary key vs unique key.
+= A primary key identifies a row, is `NOT NULL` and there is one per table; unique keys can be several and usually allow `NULL`.
+
+@@ line | mysql,rapid
+`UNION` vs `UNION ALL`.
+= `UNION` removes duplicates, which costs extra work; `UNION ALL` keeps all rows and is faster.
+
+@@ mcq | mysql,rapid | hot
+What does `SELECT COUNT(bonus) FROM emp` count?
+* Rows where `bonus` is not `NULL`
+- All rows
+- The sum of bonuses
+- Only distinct bonuses
+`COUNT(*)` counts rows; `COUNT(column)` skips `NULL`. Compare with `NULL` using `IS NULL`, never `= NULL`.
+
+@@ line | mysqliso,acid
+What is a database deadlock and how should the application react?
+= Transactions wait on each other's locks; the database aborts one, so the application should retry it and acquire locks in a consistent order with short transactions.
+
+@@ desc | mongo,redis
+SQL vs NoSQL: how do you choose?
+~
+Relational databases offer a fixed schema, joins and strong transactions: good for orders and payments. NoSQL families (document, key-value, column, graph) offer flexible models and horizontal scaling for particular access patterns. Choose from consistency needs, query patterns and scale, not fashion.
+
+@@ line | sysd,mysql
+Differentiate replication, partitioning and sharding.
+= Replication copies data for availability and reads; partitioning splits a table within one database; sharding distributes partitions across database servers.

@@ -1,0 +1,152 @@
+# JVM, memory and garbage collection
+
+@@ desc | jvm,n_jvm | hot
+Describe the JVM architecture.
+~
+- **Class loader subsystem**: loading, linking (verify, prepare, resolve), initialisation.
+- **Runtime data areas**: heap and method area (shared); stack, PC register and native stack (per thread).
+- **Execution engine**: interpreter, JIT compilers, garbage collector.
+- **Native interface** to platform libraries.
+
+@@ desc | jvm,mock | hot
+Compare stack and heap memory.
+~
+| Point | Stack | Heap |
+| Holds | Frames: local variables, references | Objects and arrays |
+| Scope | One per thread | Shared |
+| Reclaimed | When the method returns | By the garbage collector |
+| Error | `StackOverflowError` | `OutOfMemoryError` |
+
+The JIT may avoid a heap allocation when escape analysis proves an object does not escape.
+
+@@ line | jvm | hot
+What replaced PermGen in Java 8?
+= Metaspace, which stores class metadata in native memory and grows as needed unless capped with `-XX:MaxMetaspaceSize`.
+
+@@ desc | jvm,n_jvm
+Explain class loader delegation.
+~
+Loaders form a chain: **Bootstrap** (core classes), **Platform**, **Application** (class path). A loader asks its parent first and loads a class only if the parent cannot. This prevents replacing core classes. A class's identity is its name **plus** its loader, which explains some `ClassCastException`s in application servers.
+
+@@ mcq | jvm
+When is a class's static initialiser executed?
+* On first active use, such as creating an instance or accessing a non-constant static member
+- When the JVM starts, for every class on the class path
+- Each time an object is created
+- Only when the garbage collector runs
+Initialisation is lazy. Reading a compile-time constant does not trigger it.
+
+@@ snippet | static,jvm
+What prints?
+```java
+class Lazy {
+    static final String CONST = "c";
+    static String field = "f";
+    static { System.out.println("init"); }
+}
+//---
+System.out.println(Lazy.CONST);
+System.out.println(Lazy.field);
+```
+= c
+= init
+= f
+The constant is inlined at compile time, so `Lazy` is initialised only when the non-constant field is read.
+
+@@ desc | n_gc,mock | hot
+How does garbage collection decide what to remove?
+~
+It traces **reachability** from GC roots (thread stacks, static fields, JNI references). Unreachable objects are garbage, so cycles are collected too. Most collectors then compact or copy survivors to avoid fragmentation. Java does not use reference counting.
+
+@@ desc | gctune,n_gc | hot
+Explain generational collection.
+~
+Most objects die young. The heap has a **young generation** (Eden and two survivor spaces) and an **old generation**. New objects go to Eden; a **minor GC** copies survivors, and objects surviving several cycles are promoted. Old generation collections are less frequent and costlier. Frequent promotion often signals objects being held too long.
+
+@@ desc | gctune | hot
+Compare the main garbage collectors.
+~
+| Collector | Goal | Typical use |
+| Serial | Small footprint | Small heaps, single core |
+| Parallel | Throughput | Batch jobs |
+| G1 (default on servers) | Balanced, pause targets | Most services |
+| ZGC / Shenandoah | Very low pauses | Large heaps, latency-sensitive |
+
+CMS was removed in Java 14.
+
+@@ mcq | gctune,n_gc
+What does calling `System.gc()` do?
+* It requests a collection, which the JVM may ignore
+- It immediately frees all unused memory, guaranteed
+- It frees only the stack
+- It runs finalizers and exits
+Never rely on it; explicit calls can cause unnecessary full GC pauses.
+
+@@ line | n_gc,mock
+Can an object be made eligible for garbage collection while the program runs?
+= Yes, by removing all strong paths to it: dropping references, leaving the scope or removing it from collections.
+
+@@ desc | n_gc | hot
+How can a Java application leak memory despite garbage collection?
+~
+Objects stay reachable though no longer needed: growing static collections, caches without eviction, unremoved listeners, `ThreadLocal` values in pools, unclosed resources, inner class instances holding outer objects, and mutable keys in maps. Find them by comparing heap dumps and following the path to GC roots.
+
+@@ desc | n_gc
+Explain strong, soft, weak and phantom references.
+~
+- **Strong**: never collected while reachable.
+- **Soft**: collected when memory is low (crude caches).
+- **Weak**: collected at the next GC once only weakly reachable (`WeakHashMap`).
+- **Phantom**: used with a queue to run cleanup after the object is dead.
+
+@@ line | jvm | hot
+What is JIT compilation and why does Java "warm up"?
+= The JVM first interprets bytecode, profiles it, and compiles hot paths to optimised native code (C1 then C2), so speed improves after start.
+
+@@ word | jvm
+Which JIT analysis can eliminate an allocation when an object never leaves a method?
+= Escape analysis
+It enables scalar replacement and lock elision.
+
+@@ mcq | gctune
+Which flags set the initial and maximum heap size?
+* `-Xms` and `-Xmx`
+- `-Xss` and `-Xmn`
+- `-XX:MaxMetaspaceSize` and `-Xss`
+- `-Xmin` and `-Xmax`
+`-Xss` sets the thread stack size. In containers, `-XX:MaxRAMPercentage` sizes the heap from the memory limit.
+
+@@ scenario | gctune,n_gc | hot
+Latency spikes appear every few minutes. How do you check whether GC is responsible?
+~
+Enable GC logs (`-Xlog:gc*`) and correlate pause times with latency. Check allocation rate, old generation growth after each collection (a rising floor means a leak) and full GCs. Use JFR for allocation hot spots. Fix allocation or retention first, then tune heap size, pause target or collector.
+
+@@ scenario | jvm
+A container with a 1 GB limit is killed although the heap is capped at 900 MB. Why?
+~
+The process also uses Metaspace, thread stacks, direct buffers, the code cache and GC structures. Heap plus these exceeds the limit and the operating system kills it. Leave headroom (for example `-XX:MaxRAMPercentage=70`) and measure with Native Memory Tracking.
+
+@@ line | jvm
+Which tools capture a heap dump and a thread dump?
+= `jcmd <pid> GC.heap_dump file.hprof` (or `jmap`) and `jcmd <pid> Thread.print` (or `jstack`).
+
+@@ desc | jvm
+What is the difference between bytecode verification, AOT compilation and a GraalVM native image?
+~
+Verification checks that loaded bytecode is type safe. AOT work does compilation or class preparation before run time. A **native image** compiles the application into an executable with fast start and low memory, at the cost of long builds, a closed-world assumption (reflection needs configuration) and possibly lower peak throughput.
+
+@@ mcq | jvm
+Where are `static` field values stored in modern HotSpot?
+* In the heap, alongside the `Class` object
+- On each thread's stack
+- In the PC register
+- In the native method stack
+Class metadata is in Metaspace, while static variables have lived in the heap since Java 8 (with the `Class` mirror).
+
+@@ mcq | jvm,n_jvm
+Which memory area is private to each thread?
+* The JVM stack
+- The heap
+- Metaspace
+- The string pool
+Each thread has its own stack and PC register. The other areas are shared by all threads.

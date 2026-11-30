@@ -1,0 +1,168 @@
+# Modern Java (9 to 25)
+
+@@ desc | jdk25,jtut | hot
+Which important features arrived after Java 8? Group them by LTS release.
+~
+- **Java 11**: `var` (10), new String methods, HTTP Client, running single source files, collection factories (9), modules (9).
+- **Java 17**: switch expressions, text blocks, records, pattern matching for `instanceof`, sealed classes.
+- **Java 21**: virtual threads, record patterns, pattern matching for switch, sequenced collections, generational ZGC.
+- **Java 25**: scoped values, compact source files and instance main methods, flexible constructor bodies.
+
+@@ line | var
+Where can `var` be used?
+= Only for local variables with an initialiser (including loop variables and lambda parameters), not for fields, method parameters or return types.
+
+@@ mcq | var
+Which declaration compiles?
+* `var list = new ArrayList<String>();`
+- `var x;`
+- `var y = null;`
+- `var z = {1, 2};`
+The compiler must infer one static type from the initialiser. `var` is type inference, not dynamic typing.
+
+@@ desc | records | hot
+What is a record, and what are its limitations?
+~
+A concise, shallowly immutable data carrier: `record Point(int x, int y) {}` generates private final fields, a canonical constructor, accessors (`x()`, `y()`), `equals`, `hashCode` and `toString`. It can validate in a compact constructor, add methods and implement interfaces.
+
+Limits: implicitly final, cannot extend a class, no extra instance fields. A mutable component (such as a list) still needs a defensive copy. Records are ideal for DTOs, not JPA entities.
+
+@@ snippet | records | hot
+What is the output?
+```java
+record Range(int lo, int hi) {
+    Range { if (lo > hi) { int t = lo; lo = hi; hi = t; } }
+}
+//---
+Range r = new Range(9, 2);
+System.out.println(r);
+System.out.println(r.equals(new Range(2, 9)));
+System.out.println(r.lo());
+```
+= Range[lo=2, hi=9]
+= true
+= 2
+The compact constructor can adjust parameters before they are assigned to the fields.
+
+@@ desc | sealed | hot
+What are sealed classes and why are they useful?
+~
+A `sealed` class or interface restricts who may extend it using `permits`. Each permitted subclass must be `final`, `sealed` or `non-sealed`. The compiler then knows every subtype, so a `switch` can be **exhaustive** without `default`, and adding a new subtype produces compile errors where it is not handled.
+
+@@ snippet | switchpm,sealed,recpat | hot
+Pattern matching with records: what prints?
+```java
+sealed interface Shape permits Circle, Rect { }
+record Circle(int r) implements Shape { }
+record Rect(int w, int h) implements Shape { }
+//---
+Shape s = new Rect(3, 4);
+String out = switch (s) {
+    case Circle(int r) -> "circle " + r;
+    case Rect(int w, int h) when w == h -> "square " + w;
+    case Rect(int w, int h) -> "area " + (w * h);
+};
+System.out.println(out);
+```
+= area 12
+Record patterns deconstruct values, `when` adds a guard, and sealing makes the switch exhaustive.
+
+@@ snippet | swexpr
+Switch expression: what prints?
+```java
+int day = 6;
+String type = switch (day) {
+    case 6, 7 -> "weekend";
+    default -> { String t = "week"; yield t + "day"; }
+};
+System.out.println(type);
+```
+= weekend
+Arrow cases do not fall through, and `yield` returns a value from a block.
+
+@@ mcq | swexpr
+In a classic `switch` with `case X:` labels and no `break`, what happens?
+* Execution falls through into the next case
+- Compilation fails
+- The switch exits automatically
+- Only `default` runs next
+Arrow syntax (`->`) removes accidental fall-through.
+
+@@ snippet | textblk
+Text block: what prints?
+```java
+String json = """
+    {
+      "id": 1
+    }""";
+System.out.println(json);
+System.out.println(json.lines().count());
+```
+= {
+=   "id": 1
+= }
+= 3
+Common leading indentation is removed, based on the least indented line.
+
+@@ desc | vthreads | hot
+What are virtual threads, and when should you use them?
+~
+Lightweight threads managed by the JVM and mounted on a small pool of **carrier** (platform) threads. When a virtual thread blocks on I/O, it unmounts and frees the carrier, so millions can exist.
+
+Use them for high-concurrency, **I/O-bound** work with simple blocking code (thread per request). They do not speed up CPU-bound work. Do not pool them; limit scarce resources with a `Semaphore` or connection pool.
+```java
+try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
+    ex.submit(() -> callRemoteService());
+}
+```
+In Spring Boot 3.2+, set `spring.threads.virtual.enabled=true`.
+
+@@ snippet | vthreads
+What is the output?
+```java
+try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
+    List<Future<Integer>> fs = new ArrayList<>();
+    for (int i = 1; i <= 100; i++) { int n = i; fs.add(ex.submit(() -> n)); }
+    int sum = 0;
+    for (var f : fs) sum += f.get();
+    System.out.println(sum);
+}
+Thread t = Thread.ofVirtual().start(() -> { });
+t.join();
+System.out.println(t.isVirtual());
+```
+= 5050
+= true
+Closing the executor waits for its tasks. Each task gets its own virtual thread.
+
+@@ desc | pinning,vthreads | hot
+What is virtual thread pinning?
+~
+A pinned virtual thread cannot unmount from its carrier while blocked, reducing scalability. In Java 21, blocking inside a `synchronized` block or method pins it; the common workaround was `ReentrantLock`. **JDK 24 (JEP 491)** removed pinning for `synchronized` in almost all cases. Native calls (JNI or foreign functions) can still pin. Detect it with Java Flight Recorder.
+
+@@ line | scoped
+What problem do scoped values solve compared with `ThreadLocal`?
+= They share immutable data with a bounded lifetime down a call chain, which is safer and cheaper than mutable `ThreadLocal`, especially with many virtual threads. They became final in Java 25.
+
+@@ word | gatherers
+Which Java 24 feature lets you write custom intermediate stream operations?
+= Stream Gatherers
+`stream.gather(Gatherers.windowFixed(3))` is a built-in example.
+
+@@ line | jdk25
+What is an LTS release?
+= A Long-Term Support version that vendors maintain for years; recent ones are Java 8, 11, 17, 21 and 25.
+
+@@ desc | jtut
+What is the Java Platform Module System?
+~
+Introduced in Java 9. A `module-info.java` declares what a module `requires` and which packages it `exports`. It gives strong encapsulation, reliable configuration and smaller custom runtimes with `jlink`. Many applications stay on the class path, but you meet modules through reflection access errors fixed with `--add-opens`.
+
+@@ scenario | jdk25,boot | hot
+Your team wants to upgrade a Java 8 Spring Boot 2 application. What is your plan?
+~
+1. Update the build tool, plugins and libraries; add tests around critical paths.
+2. Move to Java 17 or later while still on the latest Boot 2.7; fix removed JDK modules (JAXB, etc.) and illegal reflective access.
+3. Move to Spring Boot 3: Java 17 minimum and `javax.*` to `jakarta.*`; update Spring Security configuration.
+4. Run `jdeps` and OpenRewrite recipes to automate changes.
+5. Compare performance and GC behaviour, release gradually, and plan the next step (Java 21/25, Boot 4).
